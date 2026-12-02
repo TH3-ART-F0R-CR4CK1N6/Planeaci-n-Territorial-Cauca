@@ -1,0 +1,102 @@
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), banner=$('pt-brand-banner');
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
+const defaults=[...banner.querySelectorAll('img')].map(im=>({name:im.alt,src:im.getAttribute('src'),fallback:im.getAttribute('onerror')?.match(/this\.src='([^']+)'/)?.[1]||''}));
+const clone=v=>JSON.parse(JSON.stringify(v));
+let published=clone(defaults),draft=[],ready=false,active=false,busy=false,dirty=false,epoch=0;
+const cfg=window.PLANNER_SUPABASE||{};
+let reader=null;
+const safeUrl=v=>{
+ if(typeof v!=='string')return false;
+ if(/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v))return v.length<=180000;
+ try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&v.length<=2048;}catch{return false;}
+};
+function validLogo(l){return l&&typeof l.name==='string'&&l.name.trim()&&l.name.length<=150&&safeUrl(l.src);}
+function sanitize(list){if(!Array.isArray(list)||list.length>24||!list.every(validLogo))throw Error('La configuración de logos contiene datos no válidos.');return list.map(l=>({name:l.name,src:l.src,fallback:safeUrl(l.fallback)?l.fallback:''}));}
+function message(text,error=false){$('pt-brand-status').textContent=text;$('pt-brand-status').classList.toggle('is-error',error);}
+function image(l,publicView){
+ const img=el('img');img.alt=l.name;img.decoding='async';img.referrerPolicy='no-referrer';
+ let tried=false;
+ img.addEventListener('error',()=>{if(!tried&&l.fallback&&l.fallback!==l.src){tried=true;img.src=l.fallback;}else{img.hidden=true;if(publicView){img.parentElement?.remove();banner.hidden=!banner.children.length;}else img.parentElement?.append(el('small','Imagen no disponible'));}});
+ img.src=l.src;return img;
+}
+function renderBanner(list){
+ banner.replaceChildren(...list.map(l=>{const cell=el('div',null,'institutional-banner__logo');cell.append(image(l,true));return cell;}));banner.hidden=!list.length;
+}
+function button(label,action,cls='btn-secondary'){const b=el('button',label,'btn btn-sm '+cls);b.type='button';b.addEventListener('click',action);b.disabled=busy||!ready;return b;}
+function markDirty(){dirty=true;message('Cambios sin publicar. Guarda para aplicarlos a todos los visitantes.');renderEditor();}
+function swap(i,j){if(j<0||j>=draft.length)return;[draft[i],draft[j]]=[draft[j],draft[i]];markDirty();}
+function setControls(){['pt-brand-add','pt-brand-save','pt-brand-reload','pt-brand-reset','pt-brand-file','pt-brand-name','pt-brand-url'].forEach(id=>$(id).disabled=busy||(!ready&&id!=='pt-brand-reload'));$('pt-brand-save').disabled=busy||!ready||!dirty;}
+function renderEditor(){
+ const root=$('pt-brand-list');root.replaceChildren();$('pt-brand-count').textContent=draft.length+' / 24 logos';
+ if(!draft.length)root.append(el('p','Sin logos. El banner se ocultará al publicar.'));
+ draft.forEach((l,i)=>{
+ const row=el('article',null,'pt-logo-edit'),thumb=el('div',null,'pt-logo-preview');thumb.append(image(l,false));
+ const body=el('div',null,'pt-logo-body');body.append(el('strong',l.name),el('small','Posición '+(i+1)));
+ const actions=el('div',null,'btn-row');
+ const up=button('↑',()=>swap(i,i-1)),down=button('↓',()=>swap(i,i+1));up.setAttribute('aria-label','Subir '+l.name);down.setAttribute('aria-label','Bajar '+l.name);up.disabled=up.disabled||i===0;down.disabled=down.disabled||i===draft.length-1;
+ const file=el('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;
+ file.addEventListener('change',()=>{if(file.files[0])operate(async()=>{const src=await encodeImage(file.files[0]);draft[i]={name:l.name,src,fallback:''};markDirty();});});
+ actions.append(up,down,button('Reemplazar',()=>file.click()),button('Quitar',()=>{draft.splice(i,1);markDirty();},'btn-danger'),file);
+ body.append(actions);row.append(thumb,body);root.append(row);
+ });setControls();
+}
+async function encodeImage(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('Selecciona PNG, JPG o WEBP de hasta 5 MB.');
+ const bitmap=await createImageBitmap(file);
+ try{if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>40000000)throw Error('La imagen es demasiado grande.');
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ for(const size of [640,480,320]){
+ const scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ for(const q of [.86,.72,.55]){const result=canvas.toDataURL('image/webp',q);if(safeUrl(result))return result;}
+ }
+ throw Error('No fue posible comprimir esta imagen. Usa una versión más pequeña.');
+ }finally{bitmap.close();}
+}
+async function loadPublic(){
+ if(!reader)throw Error('No se cargó la conexión a Supabase.');
+ const {data,error}=await reader.from('pt_branding').select('logos').eq('id','main').maybeSingle();if(error)throw error;
+ return data?sanitize(data.logos):clone(defaults);
+}
+async function reload(){
+ const token=++epoch;ready=false;renderEditor();
+ try{const next=await loadPublic();if(token!==epoch||!active)return;published=next;draft=clone(next);dirty=false;ready=true;renderBanner(published);message('Configuración cargada. Puedes agregar, reemplazar o quitar logos.');}
+ catch(e){if(token===epoch&&active)message('No se pudo cargar la configuración. Ejecuta upgrade-v4-branding.sql en Supabase y pulsa Recargar. '+(e.message||''),true);}
+ finally{if(token===epoch)renderEditor();}
+}
+async function operate(fn){
+ if(busy||!ready||!active)return;busy=true;const token=epoch;renderEditor();
+ try{await fn();}catch(e){if(token===epoch)message(e.message||'No se pudo completar la operación.',true);}
+ finally{busy=false;if(token===epoch&&active)renderEditor();}
+}
+$('pt-brand-form').addEventListener('submit',e=>{e.preventDefault();const token=epoch;operate(async()=>{
+ if(draft.length>=24)throw Error('Máximo 24 logos.');
+ const name=$('pt-brand-name').value.trim(),file=$('pt-brand-file').files[0],url=$('pt-brand-url').value.trim();
+ if(!name)throw Error('Escribe el nombre de la institución.');
+ if(!file&&!url)throw Error('Selecciona una imagen o una URL HTTPS.');
+ const src=file?await encodeImage(file):url;if(!safeUrl(src)||(!file&&!src.startsWith('https://')))throw Error('Usa una URL HTTPS válida.');
+ if(token!==epoch||!active)return;
+ draft.push({name,src,fallback:''});e.target.reset();markDirty();
+ });});
+$('pt-brand-save').addEventListener('click',()=>{const token=epoch;operate(async()=>{
+ const payload=sanitize(draft);if(new TextEncoder().encode(JSON.stringify(payload)).length>2100000)throw Error('Las imágenes superan el espacio disponible. Reduce el tamaño o número de logos.');
+ const c=await window.PTCloud.getClient();const {data:user,error:authError}=await c.auth.getUser();if(authError||!user.user)throw Error('Vuelve a iniciar sesión.');
+ if(token!==epoch||!active)return;
+ const {error}=await c.from('pt_branding').upsert({id:'main',logos:payload,updated_by:user.user.id,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;
+ published=payload;renderBanner(published);if(token!==epoch||!active)return;dirty=false;message('Cambios publicados. Los visitantes verán los nuevos logos al cargar la página.');
+ });});
+$('pt-brand-reload').addEventListener('click',()=>{if(!busy&&(!dirty||confirm('¿Descartar los cambios sin publicar?')))reload();});
+$('pt-brand-reset').addEventListener('click',()=>{if(!busy&&ready&&confirm('¿Restaurar los ocho logos originales en el borrador?')){draft=clone(defaults);markDirty();}});
+function syncAdmin(){
+ const now=window.PTCloud?.isAdmin()===true;
+ $('pt-brand-lock').hidden=now;$('pt-brand-work').hidden=!now;
+ if(now===active)return;active=now;epoch++;ready=false;dirty=false;draft=[];$('pt-brand-form').reset();
+ if(active)reload();else renderEditor();
+}
+window.addEventListener('pt-admin-change',syncAdmin);
+try{if(cfg.url&&cfg.publishableKey&&window.supabase)reader=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'pt-brand-public-reader'}});}catch(e){console.warn('Branding:',e.message);}
+renderBanner(defaults);loadPublic().then(next=>{if(!active){published=next;renderBanner(next);}}).catch(()=>{/* Mantiene los logos originales si la migración está pendiente. */});
+syncAdmin();
+})();
