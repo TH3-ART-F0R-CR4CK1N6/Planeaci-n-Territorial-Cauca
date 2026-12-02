@@ -195,6 +195,7 @@
     txt('admin-indicator',adminUser?'Administrador conectado':client?'Acceso administrativo':'Supabase sin configurar');
     txt('admin-user',adminUser ? adminUser.email || 'Administrador' : '');
     ['admin-login-btn','admin-save','admin-load','admin-signout'].forEach(id=>$(id).disabled=busy);
+    window.dispatchEvent(new CustomEvent('pt-admin-change'));
   };
   const withBusy = async fn => {
     if (busy) return;
@@ -304,18 +305,12 @@
     updateSaveBadge('Respaldo cargado · cambios pendientes de guardar');
     message('admin-status','Respaldo cargado. Última actualización: '+new Date(data.updated_at).toLocaleString('es-CO'));
   }));
-  // Navegación visual sin modificar los módulos ni sus eventos originales.
-  const navLinks = Array.from(document.querySelectorAll('.dashboard-nav a'));
-  const sections = navLinks.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries=>{
-      const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-      if(!visible.length)return;
-      navLinks.forEach(a=>{
-        if(a.hash==='#'+visible[0].target.id)a.setAttribute('aria-current','location');
-        else a.removeAttribute('aria-current');
-      });
-    },{rootMargin:'-90px 0px -60% 0px'});
-    sections.forEach(s=>observer.observe(s));
-  }
+  window.PTCloud = Object.freeze({
+    isAdmin: () => !!adminUser,
+    getClient: async () => {
+      if (!client || !adminUser) throw Error('Inicia sesión como administrador.');
+      await verifyAdmin(adminUser);
+      return client;
+    }
+  });
 })();
