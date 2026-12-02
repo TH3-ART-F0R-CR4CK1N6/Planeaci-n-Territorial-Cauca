@@ -25,10 +25,10 @@
   const palette = ['#265b43','#4c8c68','#b07a36','#507d93','#866c9f','#b8634c','#7a984c','#52766f','#c39751','#718096'];
   let book = null, dataset = [], headers = [], summary = null, readId = 0;
 
-  function clearSurvey() {
+  function clearSurvey(resetInput = true) {
     readId++;
     book = null; dataset = []; headers = []; summary = null;
-    $('survey-file').value = '';
+    if (resetInput) $('survey-file').value = '';
     $('survey-sheet').disabled = true; $('survey-question').disabled = true;
     $('survey-type').disabled = true; $('survey-export').disabled = true;
     setOptions('survey-sheet', []); setOptions('survey-question', []);
@@ -116,6 +116,8 @@
     try {
       const ws = book.Sheets[$('survey-sheet').value];
       if (!ws || !ws['!ref']) throw Error('La hoja está vacía.');
+      const range = XLSX.utils.decode_range(ws['!ref']);
+      if (range.e.c - range.s.c + 1 > 250) throw Error('La hoja supera el límite de 250 columnas.');
       const rows = XLSX.utils.sheet_to_json(ws,{header:1,defval:'',blankrows:false,raw:false});
       if (rows.length < 2) throw Error('Se requiere una fila de encabezados y al menos una respuesta.');
       if (rows.length > 20001 || ws['!fullref']) throw Error('La hoja supera el límite de 20.000 filas de respuestas. Divide el archivo.');
@@ -139,7 +141,7 @@
   }
   async function loadSurvey(file) {
     if (!file) return;
-    clearSurvey();
+    clearSurvey(false);
     const token = ++readId;
     if (!/\.(xlsx|xls|csv)$/i.test(file.name)) { message('survey-status','Selecciona un archivo XLSX, XLS o CSV.',true); return; }
     if (file.size > 10*1024*1024) { message('survey-status','El archivo supera 10 MB.',true); return; }
@@ -175,7 +177,7 @@
   $('survey-sheet').addEventListener('change',selectSheet);
   $('survey-question').addEventListener('change',drawSurvey);
   $('survey-type').addEventListener('change',drawSurvey);
-  $('survey-clear').addEventListener('click',clearSurvey);
+  $('survey-clear').addEventListener('click',()=>clearSurvey());
   $('survey-export').addEventListener('click',downloadSummary);
   const zone = $('survey-drop');
   ['dragenter','dragover'].forEach(event=>zone.addEventListener(event,e=>{e.preventDefault();zone.classList.add('is-dragging');}));
@@ -228,6 +230,10 @@
   try {
     if (config.url && config.publishableKey && window.supabase) {
       if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(config.url) || /^sb_secret_/.test(config.publishableKey)) throw Error('Configura una URL de Supabase y una clave pública válida.');
+      if (config.publishableKey.split('.').length === 3) {
+        const claims=JSON.parse(atob(config.publishableKey.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+        if(claims.role !== 'anon') throw Error('Usa únicamente la clave pública anon o publishable.');
+      } else if(!config.publishableKey.startsWith('sb_publishable_')) throw Error('Usa una clave pública publishable válida.');
       client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
       client.auth.onAuthStateChange((event)=>{
         if (event==='SIGNED_OUT') { adminUser=null;resetCloudView();setAdminView(); }
