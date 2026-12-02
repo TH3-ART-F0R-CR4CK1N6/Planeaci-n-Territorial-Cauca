@@ -1144,23 +1144,45 @@
     @media(max-width:580px) { .survey-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .survey-kpis .card{padding:12px;} .survey-donut-layout{grid-template-columns:1fr;} .survey-chart-card,.survey-table-card{padding:14px;} }
     @media print { .dashboard-nav,.survey-controls,#mod-admin,#survey-clear,#survey-export { display:none !important; } }
 
+  
+/* Workspace 2027: interfaz de módulos independientes */
+:root{--pt-sidebar:258px;--pt-bg:#f3f6f4;--pt-ink:#183d2b}
+html,body{background:var(--pt-bg)}
+.pt-sidebar{position:fixed;inset:0 auto 0 0;width:var(--pt-sidebar);background:linear-gradient(170deg,#153e2e,#102e23);color:#fff;z-index:105;display:flex;flex-direction:column;overflow-y:auto;padding:20px 13px}
+.pt-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white;font-weight:800;line-height:1.2;font-size:15px;margin:0 4px 23px}
+.pt-brand small{display:block;color:#a9d0b6;font-size:10px;letter-spacing:1.2px;margin-top:6px}
+.pt-brand-mark{display:grid;place-items:center;background:#e6f3e9;color:#153e2e;border-radius:11px;width:40px;height:40px;flex:none;font-weight:900}
+.pt-nav-group{margin:0 0 17px}.pt-nav-heading{color:#a9cbb6;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:8px 10px}
+.pt-sidebar nav a{display:flex;align-items:center;gap:10px;color:#dbe9df;text-decoration:none;font-size:14px;font-weight:600;padding:10px;border-radius:8px;margin:2px 0}
+.pt-sidebar nav a svg{flex:none;color:#b2d3be}.pt-sidebar nav a:hover,.pt-sidebar nav a[aria-current]{background:#34664c;color:#fff}.pt-sidebar nav a[aria-current]{box-shadow:inset 3px 0 #b6d8b9}
+.pt-sidebar-foot{margin-top:auto;border-top:1px solid #446452;padding:16px 8px 0;color:#d2e7d7;font-size:12px;display:flex;align-items:center;gap:7px}.pt-session-dot{width:8px;height:8px;border-radius:50%;background:#9cd2aa;flex:none}
+.pt-topbar{position:sticky;top:0;z-index:100;margin-left:var(--pt-sidebar);display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #dde6de;padding:13px clamp(14px,2.5vw,32px);min-height:66px}
+.pt-topbar small{display:block;font-size:10px;font-weight:800;color:#63786b;letter-spacing:1px}.pt-topbar strong{font-size:17px;color:var(--pt-ink)}.pt-top-tag{margin-left:auto;border-radius:8px;background:#e8f2e8;color:#265b43;padding:6px 12px;font-weight:800;font-size:12px}
+.pt-menu-btn,.pt-overlay{display:none}.page-grid{margin:0 0 0 var(--pt-sidebar);max-width:none;padding:clamp(14px,2.4vw,32px);gap:20px;overflow:visible}
+.hero-block{gap:12px;padding:16px}.hero-top-row{padding:clamp(18px,2.7vw,32px);border-radius:14px}.hero-top-row h1{max-width:850px}.hero-actions{align-self:center}
+body:not(.pt-home) .hero-top-row,body:not(.pt-home) .institutional-banner,body:not(.pt-home) .season-strip{display:none}
+body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:none;border:none}
+.sede-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sede-btn{padding:10px 12px;box-shadow:none}.sede-btn-title{font-size:1rem}
+.pt-executive,.pt-module-stack{display:flex;flex-direction:column;gap:16px}
+.pt-section-title p{color:#52665b;font-size:.91rem}.pt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pt-kpi{border-top:3px solid #91b29c;display:flex;flex-direction:column;gap:7px;padding:18px}.pt-kpi strong{font-size:clamp(1.6rem,2.8vw,2.35rem);line-height:1.15;color:#194b34;font-variant-numeric:tabular-nums}.pt-kpi small{font-size:.8rem;color:#617367}
+.pt-exec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.pt-chart{display:flex;flex-direction:column;gap:12px}.pt-chart h3{font-size:1.1rem}
+.pt-metric-row{margin:10px 0 14px}.pt-metric-label{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;margin-bottom:6px;overflow-wrap:anywhere}.pt-metric-label strong{white-space:nowrap}.pt-track{height:11px;background:#e7efe7;border-radius:20px;overflow:hidden}.pt-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#286849,#7eac89);transition:width .25s}
+.pt-resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pt-mini{background:#f2f7f2;border:1px solid #e0e9e0;border-radius:9px;padding:11px;display:flex;flex-direction:column;gap:4px}.pt-mini span{font-size:.85rem}.pt-mini strong{font-size:1.3rem;color:#265b43}
+.pt-task{padding:10px 0;border-bottom:1px solid #e2e9e2;display:flex;flex-direction:column;gap:4px}.pt-task strong{font-size:.86rem}.pt-task small,.pt-record small{color:#63756a;font-size:.78rem}
+.pt-locked{padding:24px;border:1px dashed #b1c7b6;background:#f4f8f4;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pt-question{border:1px solid #d4e2d6;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px;margin:0}.pt-question legend{font-size:.8rem;font-weight:800;color:#265b43}.pt-question button{align-self:flex-end}.pt-record{border-bottom:1px solid #e1e8e1;padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere}.pt-record>div:first-child{display:flex;flex-direction:column;gap:4px;flex:1 1 160px}.pt-record a{text-decoration:none}.pt-result-card{border:1px solid #dfe8df;border-radius:10px;padding:12px}
+[data-pt-view][hidden]{display:none!important}.module-section{scroll-margin-top:80px}.institutional-banner{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1450px){.institutional-banner{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:1100px){.pt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-exec-grid{grid-template-columns:1fr}.sede-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.pt-sidebar{transform:translateX(-100%);transition:transform .2s ease}.pt-menu-open .pt-sidebar{transform:translateX(0)}.pt-menu-open .pt-overlay{display:block;position:fixed;inset:0;border:0;background:#0e251c88;z-index:104}.pt-menu-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dce5dc;background:white;color:#265b43;border-radius:9px;cursor:pointer}.page-grid,.pt-topbar{margin-left:0}.sede-bar{grid-template-columns:1fr}.sede-btn{padding:9px 12px}.hero-block{padding:12px}}
+@media(max-width:480px){.institutional-banner{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-kpi{padding:12px}.pt-kpis{gap:8px}.pt-top-tag{display:none}.pt-metric-label{flex-wrap:wrap}.pt-record .btn-row{width:100%}}
+@media print{.pt-sidebar,.pt-topbar,.pt-overlay{display:none!important}.page-grid{margin:0;padding:0}}
+
   </style>
 </head>
 <body>
-  <nav class="dashboard-nav" aria-label="Navegación principal">
-  <div class="dashboard-nav-inner">
-    <a class="dashboard-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">PT</span><span>Planeación Territorial <small>Cauca · 2027</small></span></a>
-    <div class="dashboard-links">
-      <a href="#mod-aliados">Aliados</a>
-      <a href="#mod-emprendimientos">Emprendimientos</a>
-      <a href="#mod-cronograma">Cronograma</a>
-      <a href="#mod-checklist">Checklist</a>
-      <a href="#mod-calculadora">Recursos</a>
-      <a href="#mod-encuestas">Encuestas</a>
-      <a href="#mod-admin" class="dashboard-admin-link">Administración</a>
-    </div>
-  </div>
-</nav>
+  <aside class="pt-sidebar" aria-label="Menú principal"><a href="#mod-inicio" class="pt-brand" data-pt-link="mod-inicio" data-title="Vista general"><span class="pt-brand-mark">PT</span><span>Planeación Territorial<small>CAUCA · 2027</small></span></a><nav><div class="pt-nav-group"><div class="pt-nav-heading">GENERAL</div><a href="#mod-inicio" data-pt-link="mod-inicio" data-title="Vista general"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Vista general</span></a></div><div class="pt-nav-group"><div class="pt-nav-heading">PLANEACIÓN</div><a href="#mod-aliados" data-pt-link="mod-aliados" data-title="Instituciones"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13 M8 21v-5h8v5 M3 21h18"/></svg><span>Instituciones</span></a><a href="#mod-emprendimientos" data-pt-link="mod-emprendimientos" data-title="Emprendimientos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3z M8 7V3h8v4 M3 12h18"/></svg><span>Emprendimientos</span></a><a href="#mod-cronograma" data-pt-link="mod-cronograma" data-title="Cronograma"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18"/></svg><span>Cronograma</span></a><a href="#mod-checklist" data-pt-link="mod-checklist" data-title="Checklist"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12 M9 12h12 M9 18h12 M3 6l1 1 2-2 M3 12l1 1 2-2 M3 18l1 1 2-2"/></svg><span>Checklist</span></a><a href="#mod-calculadora" data-pt-link="mod-calculadora" data-title="Recursos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4z M7 7h10 M8 12h1 M15 12h1 M8 16h1 M15 16h1"/></svg><span>Recursos</span></a></div><div class="pt-nav-group"><div class="pt-nav-heading">GESTIÓN Y ANÁLISIS</div><a href="#mod-encuestas" data-pt-link="mod-encuestas" data-title="Análisis de Excel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V7 M17 17V4"/></svg><span>Análisis de Excel</span></a><a href="#mod-crear-encuestas" data-pt-link="mod-crear-encuestas" data-title="Crear encuestas"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"/></svg><span>Crear encuestas</span></a><a href="#mod-evidencias" data-pt-link="mod-evidencias" data-title="Evidencias"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/></svg><span>Evidencias</span></a></div><div class="pt-nav-group"><div class="pt-nav-heading">CONFIGURACIÓN</div><a href="#mod-admin" data-pt-link="mod-admin" data-title="Administración"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><span>Administración</span></a></div></nav><div class="pt-sidebar-foot"><span class="pt-session-dot"></span><span id="pt-session">Modo consulta local</span></div></aside><button type="button" class="pt-overlay" id="pt-overlay" aria-label="Cerrar menú"></button><div class="pt-topbar"><button type="button" id="pt-menu" class="pt-menu-btn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18 M3 12h18 M3 18h18"/></svg></button><div><small>ESPACIO DE TRABAJO</small><strong id="pt-view-title">Vista general</strong></div><span class="pt-top-tag">Ciclo 2027</span></div>
   <div class="page-grid" id="inicio">
     <!-- HEADER & ALMANAC -->
     <header class="hero-block">
@@ -1215,12 +1237,19 @@
     </header>
 
     <!-- LIVE EXECUTIVE SUMMARY STRIP (1 Pale-leaf highlight card) -->
-    <section aria-label="Resumen operativo de la sede activa">
-      <div class="kpi-grid" id="top-kpi-grid"></div>
-    </section>
+    <section id="mod-inicio" data-pt-view aria-label="Resumen ejecutivo" class="pt-executive">
+  <div class="pt-section-title"><div><span class="kicker">Vista ejecutiva · Todas las sedes</span><h2>Panorama territorial</h2><p>Indicadores calculados a partir del plan actual; no representan asistencia verificada.</p></div></div>
+  <div class="pt-kpis">
+    <div class="card pt-kpi"><span class="mono-label">Aforo proyectado</span><strong id="pt-global-personas">—</strong><small>Total de las tres sedes</small></div><div class="card pt-kpi"><span class="mono-label">Stands registrados</span><strong id="pt-global-stands">—</strong><small>Emprendimientos</small></div><div class="card pt-kpi"><span class="mono-label">Delegaciones confirmadas</span><strong id="pt-global-aliados">—</strong><small>Registros por sede</small></div><div class="card pt-kpi"><span class="mono-label">Avance operativo</span><strong id="pt-global-check">—</strong><small>Tareas completadas / total</small></div>
+  </div>
+  <div class="pt-exec-grid"><div class="card pt-chart"><h3>Aforo proyectado por sede</h3><p class="survey-muted">Comparación de la capacidad prevista.</p><div id="pt-site-chart"></div></div><div class="card pt-chart"><h3>Cumplimiento de alistamiento</h3><p class="survey-muted">Porcentaje de tareas completadas.</p><div id="pt-progress-chart"></div></div></div>
+  <div class="pt-section-title"><div><span class="kicker">Sede seleccionada</span><h2 id="pt-exec-sede">—</h2></div></div>
+  <div class="kpi-grid" id="top-kpi-grid"></div>
+  <div class="pt-exec-grid"><div class="card pt-chart"><h3>Recursos previstos</h3><div id="pt-resources" class="pt-resource-grid"></div><button type="button" class="btn btn-secondary" onclick="scrollToModule('mod-calculadora')">Ver calculadora</button></div><div class="card pt-chart"><h3>Tareas pendientes prioritarias</h3><div id="pt-pending"></div><button type="button" class="btn btn-secondary" onclick="scrollToModule('mod-checklist')">Abrir checklist</button></div></div>
+</section>
 
     <!-- MÓDULO 1: DELEGACIONES Y ASISTENTES POR ALIADO -->
-    <section class="module-section" id="mod-aliados">
+    <section class="module-section" data-pt-view id="mod-aliados">
       <div class="section-header">
         <div class="section-title-group">
           <span class="kicker">Módulo 01 · Articulación Interinstitucional</span>
@@ -1332,7 +1361,7 @@
     </section>
 
     <!-- MÓDULO 2: CARACTERIZACIÓN DE EMPRENDIMIENTOS -->
-    <section class="module-section" id="mod-emprendimientos">
+    <section class="module-section" data-pt-view id="mod-emprendimientos">
       <div class="section-header">
         <div class="section-title-group">
           <span class="kicker">Módulo 02 · Tejido Productivo y Comunitario</span>
@@ -1490,7 +1519,7 @@
     </section>
 
     <!-- MÓDULO 3: CRONOGRAMA POR MOMENTOS Y 2 SALAS TEMÁTICAS -->
-    <section class="module-section" id="mod-cronograma">
+    <section class="module-section" data-pt-view id="mod-cronograma">
       <div class="section-header">
         <div class="section-title-group">
           <span class="kicker">Módulo 03 · Estructura de la Jornada</span>
@@ -1623,7 +1652,7 @@
     </section>
 
     <!-- MÓDULO 4: CHECKLIST DINÁMICO Y OPERATIVO -->
-    <section class="module-section" id="mod-checklist">
+    <section class="module-section" data-pt-view id="mod-checklist">
       <div class="section-header">
         <div class="section-title-group">
           <span class="kicker">Módulo 04 · Control de Ejecución por Fases</span>
@@ -1711,7 +1740,7 @@
     </section>
 
     <!-- MÓDULO 5: CALCULADORA DE RECURSOS E INSUMOS EN TIEMPO REAL -->
-    <section class="module-section" id="mod-calculadora">
+    <section class="module-section" data-pt-view id="mod-calculadora">
       <div class="section-header">
         <div class="section-title-group">
           <span class="kicker">Módulo 05 · Dimensionamiento Logístico Automático</span>
@@ -1782,7 +1811,7 @@
     </section>
 
 
-    <section class="module-section" id="mod-encuestas" aria-labelledby="survey-heading">
+    <section class="module-section" data-pt-view id="mod-encuestas" aria-labelledby="survey-heading">
       <div class="section-header"><div class="section-title-group">
         <span class="kicker">Módulo 06 · Inteligencia de datos</span>
         <h2 id="survey-heading">Análisis de encuestas</h2>
@@ -1817,7 +1846,7 @@
         </div>
       </div>
     </section>
-    <section class="module-section" id="mod-admin" aria-labelledby="admin-heading">
+    <section class="module-section" data-pt-view id="mod-admin" aria-labelledby="admin-heading">
       <div class="section-header"><div class="section-title-group">
         <span class="kicker">Módulo 07 · Gestión segura</span>
         <h2 id="admin-heading">Administración del planeador</h2>
@@ -1847,6 +1876,23 @@
       </div>
     </section>
 
+<section class="module-section" data-pt-view id="mod-crear-encuestas" aria-labelledby="pt-builder-heading">
+  <div class="section-header"><div><span class="kicker">Gestión y análisis</span><h2 id="pt-builder-heading">Creador de encuestas</h2><p class="section-desc">Diseña formularios de selección única, publica un enlace y consulta los resultados.</p></div></div>
+  <div class="pt-locked" id="pt-survey-lock"><h3>Acceso administrativo requerido</h3><p>Inicia sesión para crear o publicar encuestas.</p><button type="button" class="btn btn-primary" onclick="scrollToModule('mod-admin')">Ir a administración</button></div>
+  <div id="pt-survey-work" hidden class="pt-module-stack">
+    <div class="pt-exec-grid"><form id="pt-survey-form" class="form-panel"><h3>Nueva encuesta</h3><div class="form-field"><label for="pt-survey-title">Título</label><input id="pt-survey-title" type="text" maxlength="150" required placeholder="Ej. Satisfacción del encuentro"></div><div class="form-field"><label for="pt-survey-sede">Sede</label><select id="pt-survey-sede"><option value="popayan">Popayán</option><option value="elbordo">El Bordo (Patía)</option><option value="santander">Santander de Quilichao</option></select></div><div id="pt-questions" class="pt-module-stack"></div><div class="btn-row"><button type="button" id="pt-add-question" class="btn btn-secondary">+ Añadir pregunta</button><button type="submit" class="btn btn-primary">Guardar borrador</button></div><small>Hasta 12 preguntas y 10 opciones por pregunta. No solicites datos personales.</small></form>
+    <div class="card pt-module-stack"><div class="survey-card-head"><h3>Encuestas guardadas</h3><button id="pt-refresh-surveys" type="button" class="btn btn-secondary btn-sm">Actualizar</button></div><div id="pt-survey-list"></div><p class="survey-muted">Se muestran hasta 100 encuestas recientes. Las respuestas no se editan desde esta vista.</p></div></div>
+    <p id="pt-survey-status" class="dashboard-status" role="status">Crea una encuesta o selecciona sus resultados.</p><div class="card pt-module-stack" id="pt-survey-results"><h3>Resultados de encuestas</h3><p>Selecciona Resultados en una encuesta guardada.</p></div>
+  </div>
+</section>
+<section class="module-section" data-pt-view id="mod-evidencias" aria-labelledby="pt-evidence-heading">
+  <div class="section-header"><div><span class="kicker">Gestión documental</span><h2 id="pt-evidence-heading">Gestor de evidencias</h2><p class="section-desc">Organiza fotografías y documentos PDF por sede y categoría en un almacenamiento privado.</p></div></div>
+  <div class="pt-locked" id="pt-evidence-lock"><h3>Acceso administrativo requerido</h3><p>Inicia sesión para consultar o cargar archivos.</p><button type="button" class="btn btn-primary" onclick="scrollToModule('mod-admin')">Ir a administración</button></div>
+  <div id="pt-evidence-work" hidden class="pt-module-stack">
+    <form id="pt-evidence-form" class="form-panel"><div class="form-grid"><div class="form-field"><label for="pt-evidence-sede">Sede</label><select id="pt-evidence-sede"><option value="popayan">Popayán</option><option value="elbordo">El Bordo (Patía)</option><option value="santander">Santander de Quilichao</option></select></div><div class="form-field"><label for="pt-evidence-category">Categoría</label><select id="pt-evidence-category"><option value="fotografias">Fotografías</option><option value="actas">Actas</option><option value="asistencia">Asistencia</option><option value="logistica">Logística</option><option value="informes">Informes</option><option value="otros">Otros</option></select></div><div class="form-field is-full"><label for="pt-evidence-file">Archivo (JPG, PNG, WEBP o PDF; máximo 10 MB)</label><input id="pt-evidence-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></div></div><div class="btn-row"><button class="btn btn-primary" type="submit">Subir evidencia</button><button class="btn btn-secondary" type="button" id="pt-refresh-evidence">Actualizar carpeta</button></div><small>Solo carga archivos institucionales que tengas autorización para almacenar.</small></form>
+    <p id="pt-evidence-status" class="dashboard-status" role="status">Selecciona una carpeta.</p><div class="card pt-module-stack"><h3>Archivos de la carpeta</h3><div id="pt-evidence-list"></div></div>
+  </div>
+</section>
     <footer class="page-footer">
       <div>
         <strong>Fuentes base del planificador:</strong> Informes de Evaluación I–VI Encuentros de Saberes y Emprendimientos Sociales (FEDECAFE – UNAD ZCSUR, 2024–2026), registros de asistencia por stands y Acta de Reunión de Aliados del 13 de noviembre de 2026 (Proyección Plan de Capacitación y Encuentros 2027).
@@ -2076,6 +2122,7 @@
        NAVIGATION & SEDE SWITCHING
        ========================================================================= */
     function scrollToModule(id) {
+      if (window.PTShowView) { window.PTShowView(id); return; }
       const target = document.getElementById(id);
       if (target) {
         target.scrollIntoView({ behavior: `smooth`, block: `start` });
@@ -2239,6 +2286,7 @@
     }
 
     function renderTopKPIs() {
+      if (window.PTRenderExecutive) window.PTRenderExecutive();
       const container = document.getElementById(`top-kpi-grid`);
       if (!container) return;
       const sede = getActiveSede();
@@ -3350,5 +3398,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/supabase-config.js"></script>
   <script defer src="assets/dashboard.js"></script>
+  <script defer src="assets/workspace.js"></script>
 </body>
 </html>
