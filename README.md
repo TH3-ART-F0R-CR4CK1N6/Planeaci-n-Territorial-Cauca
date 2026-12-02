@@ -1,2 +1,2 @@
-# Planeaci-n-Territorial-Cauca
+# Planeación-Territorial-Cauca
 Test modificaciones web + integración de BD
