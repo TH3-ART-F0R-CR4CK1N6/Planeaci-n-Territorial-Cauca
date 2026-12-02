@@ -1084,10 +1084,84 @@
       .table-wrap { overflow: visible; }
     }
 
+  
+    /* Dashboard: navegación persistente, encuestas y panel administrativo. */
+    [hidden] { display:none !important; }
+    .dashboard-nav { position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid #dce5dc; box-shadow:0 2px 12px #153e2e0b; }
+    .dashboard-nav-inner { max-width:1500px; margin:auto; padding:10px clamp(12px,3vw,42px); display:flex; align-items:center; gap:20px; }
+    .dashboard-brand { display:flex; align-items:center; gap:9px; color:#234a36; font-weight:800; white-space:nowrap; text-decoration:none; line-height:1.2; }
+    .dashboard-brand small { display:block; color:#52665b; font-weight:600; font-size:.72rem; margin-top:3px; }
+    .brand-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:#265b43; color:#fff; letter-spacing:.03em; }
+    .dashboard-links { display:flex; align-items:center; gap:3px; overflow-x:auto; flex:1; justify-content:flex-end; padding:3px; scrollbar-width:thin; }
+    .dashboard-links a { white-space:nowrap; text-decoration:none; color:#41574b; font-size:.84rem; font-weight:700; padding:8px 10px; border-radius:8px; }
+    .dashboard-links a:hover,.dashboard-links a[aria-current] { background:#e1f1e5; color:#19472e; }
+    .dashboard-links .dashboard-admin-link { background:#265b43; color:white; }
+    .dashboard-links .dashboard-admin-link:hover,.dashboard-links .dashboard-admin-link[aria-current] { background:#153e2e; color:#fff; }
+    #inicio,.module-section { scroll-margin-top:84px; }
+    .survey-controls { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; }
+    .survey-drop { border:2px dashed #a8c3ad; background:#f5faf5; border-radius:14px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:#265b43; }
+    .survey-drop.is-dragging { background:#e1f1e5; border-color:#265b43; }
+    .survey-drop label { font-size:1.06rem; }
+    .survey-drop span,.survey-muted { color:#52665b; font-size:.82rem; }
+    .survey-drop input { max-width:100%; font:inherit; font-size:.85rem; }
+    .survey-drop input::file-selector-button { background:#265b43; color:#fff; border:0; padding:8px 12px; border-radius:7px; font:inherit; font-weight:700; cursor:pointer; margin-right:8px; }
+    .survey-settings,.admin-form { display:flex; flex-direction:column; gap:12px; }
+    .dashboard-status { background:#f1f6f1; color:#28533c; border:1px solid #dce5dc; border-radius:9px; padding:10px 12px; font-size:.88rem; max-width:none; overflow-wrap:anywhere; }
+    .dashboard-status.is-error { background:#fce9e5; border-color:#efc4bb; color:#84251e; }
+    .survey-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .survey-kpis .card { border-top:3px solid #91b29c; padding:18px; }
+    .survey-results { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; align-items:start; }
+    .survey-chart-card,.survey-table-card { display:flex; flex-direction:column; gap:14px; }
+    .survey-card-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+    #survey-chart { display:flex; flex-direction:column; gap:13px; min-height:100px; }
+    .survey-bar-row { display:flex; flex-direction:column; gap:5px; }
+    .survey-bar-label { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.88rem; overflow-wrap:anywhere; }
+    .survey-bar-label strong { flex-shrink:0; font-variant-numeric:tabular-nums; }
+    .survey-track { height:12px; border-radius:99px; background:#eaf0e9; overflow:hidden; }
+    .survey-fill { height:100%; border-radius:99px; transition:width .22s ease; }
+    .survey-donut-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:18px; align-items:center; }
+    .survey-donut { width:100%; max-width:230px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; margin:auto; }
+    .survey-donut-center { width:62%; height:62%; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.75rem; color:#52665b; }
+    .survey-donut-center strong { font-size:clamp(1rem,2.2vw,1.7rem); color:#23362d; }
+    .survey-legend { display:flex; flex-direction:column; gap:8px; }
+    .survey-legend-item { display:grid; grid-template-columns:12px minmax(0,1fr) auto; gap:6px; align-items:center; font-size:.8rem; overflow-wrap:anywhere; }
+    .survey-swatch { width:10px; height:10px; border-radius:3px; }
+    .survey-table-card th,.survey-table-card td { padding:9px; }
+    .admin-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:18px; }
+    .admin-layout .card { display:flex; flex-direction:column; gap:14px; }
+    .admin-intro { background:#f2f7f1; }
+    .admin-lock { display:grid; place-items:center; background:#dceee0; color:#265b43; width:52px; height:52px; border-radius:13px; }
+    .admin-layout p { margin-top:5px; }
+    .admin-layout a { color:#265b43; font-weight:700; }
+    input[type="email"],input[type="password"] { width:100%; min-height:44px; padding:.55rem .75rem; border:1px solid #c9d6cb; border-radius:9px; font:inherit; background:#fff; color:#23362d; }
+    @media(max-width:1200px) { .dashboard-links { justify-content:flex-start; } }
+    @media(max-width:850px) {
+      .dashboard-nav-inner { flex-direction:column; gap:4px; align-items:stretch; }
+      .dashboard-links { margin:0 -4px; }
+      #inicio,.module-section { scroll-margin-top:120px; }
+      .survey-results,.survey-controls,.admin-layout { grid-template-columns:1fr; }
+    }
+    @media(max-width:580px) { .survey-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .survey-kpis .card{padding:12px;} .survey-donut-layout{grid-template-columns:1fr;} .survey-chart-card,.survey-table-card{padding:14px;} }
+    @media print { .dashboard-nav,.survey-controls,#mod-admin,#survey-clear,#survey-export { display:none !important; } }
+
   </style>
 </head>
 <body>
-  <div class="page-grid">
+  <nav class="dashboard-nav" aria-label="Navegación principal">
+  <div class="dashboard-nav-inner">
+    <a class="dashboard-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">PT</span><span>Planeación Territorial <small>Cauca · 2027</small></span></a>
+    <div class="dashboard-links">
+      <a href="#mod-aliados">Aliados</a>
+      <a href="#mod-emprendimientos">Emprendimientos</a>
+      <a href="#mod-cronograma">Cronograma</a>
+      <a href="#mod-checklist">Checklist</a>
+      <a href="#mod-calculadora">Recursos</a>
+      <a href="#mod-encuestas">Encuestas</a>
+      <a href="#mod-admin" class="dashboard-admin-link">Administración</a>
+    </div>
+  </div>
+</nav>
+  <div class="page-grid" id="inicio">
     <!-- HEADER & ALMANAC -->
     <header class="hero-block">
       <div class="hero-top-row">
@@ -1138,14 +1212,6 @@
       <!-- Sede Switcher -->
       <div class="sede-bar" id="sede-bar" role="tablist" aria-label="Seleccionar sede 2027"></div>
 
-      <!-- Quick Jump Bar -->
-      <nav class="jump-nav" aria-label="Accesos rápidos a módulos">
-        <button type="button" class="jump-pill" onclick="scrollToModule('mod-aliados')"><span class="jump-num">01</span> Delegaciones y Aliados</button>
-        <button type="button" class="jump-pill" onclick="scrollToModule('mod-emprendimientos')"><span class="jump-num">02</span> Emprendimientos</button>
-        <button type="button" class="jump-pill" onclick="scrollToModule('mod-cronograma')"><span class="jump-num">03</span> Cronograma y Salas</button>
-        <button type="button" class="jump-pill" onclick="scrollToModule('mod-checklist')"><span class="jump-num">04</span> Checklist Operativo</button>
-        <button type="button" class="jump-pill" onclick="scrollToModule('mod-calculadora')"><span class="jump-num">05</span> Calculadora de Recursos</button>
-      </nav>
     </header>
 
     <!-- LIVE EXECUTIVE SUMMARY STRIP (1 Pale-leaf highlight card) -->
@@ -1715,6 +1781,72 @@
       </div>
     </section>
 
+
+    <section class="module-section" id="mod-encuestas" aria-labelledby="survey-heading">
+      <div class="section-header"><div class="section-title-group">
+        <span class="kicker">Módulo 06 · Inteligencia de datos</span>
+        <h2 id="survey-heading">Análisis de encuestas</h2>
+        <p class="section-desc">Importa las respuestas de una encuesta, selecciona una pregunta y visualiza la distribución de respuestas sin configurar una base de datos.</p>
+      </div><button class="btn btn-secondary" id="survey-clear" type="button">Limpiar análisis</button></div>
+      <div class="survey-controls">
+        <div class="survey-drop" id="survey-drop">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+          <label for="survey-file">Seleccionar o arrastrar archivo</label>
+          <input type="file" id="survey-file" accept=".xlsx,.xls,.csv">
+          <span>Excel o CSV · hasta 10 MB</span>
+        </div>
+        <div class="survey-settings">
+          <div class="form-field"><label for="survey-sheet">Hoja del archivo</label><select id="survey-sheet" disabled></select></div>
+          <div class="form-field"><label for="survey-question">Pregunta o columna</label><select id="survey-question" disabled></select></div>
+          <div class="form-field"><label for="survey-type">Visualización</label><select id="survey-type" disabled><option value="bar">Barras horizontales</option><option value="donut">Gráfica de dona</option></select></div>
+        </div>
+      </div>
+      <p class="dashboard-status" id="survey-status" role="status" aria-live="polite">Cargando analizador…</p>
+      <p class="survey-muted">La primera fila debe contener los encabezados. Cada fila siguiente representa una respuesta. Evita seleccionar columnas con nombres, identificaciones o correos si vas a compartir los resultados.</p>
+      <div class="survey-kpis">
+        <div class="card"><span class="mono-label">Filas de respuestas</span><div class="kpi-value" id="survey-total">—</div></div>
+        <div class="card"><span class="mono-label">Respuestas válidas</span><div class="kpi-value" id="survey-valid">—</div></div>
+        <div class="card"><span class="mono-label">Sin respuesta</span><div class="kpi-value" id="survey-empty">—</div></div>
+        <div class="card"><span class="mono-label">Categorías únicas</span><div class="kpi-value" id="survey-categories">—</div></div>
+      </div>
+      <div class="survey-results">
+        <div class="card survey-chart-card"><h3 id="survey-chart-title">Selecciona un archivo para comenzar</h3><div id="survey-chart" aria-live="polite"></div></div>
+        <div class="card survey-table-card"><div class="survey-card-head"><h3>Distribución de respuestas</h3><button type="button" class="btn btn-secondary btn-sm" id="survey-export" disabled>Descargar CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Respuesta</th><th>Cantidad</th><th>% válido</th></tr></thead><tbody id="survey-table-body"></tbody></table></div>
+          <p class="survey-muted">Los porcentajes se calculan sobre las respuestas no vacías.</p>
+        </div>
+      </div>
+    </section>
+    <section class="module-section" id="mod-admin" aria-labelledby="admin-heading">
+      <div class="section-header"><div class="section-title-group">
+        <span class="kicker">Módulo 07 · Gestión segura</span>
+        <h2 id="admin-heading">Administración del planeador</h2>
+        <p class="section-desc">Acceso reservado a administradores autorizados. Gestiona el respaldo compartido de las tres sedes.</p>
+      </div><span class="tag tag-neutral" id="admin-indicator">Comprobando configuración</span></div>
+      <div class="admin-layout">
+        <div class="card admin-intro">
+          <span class="admin-lock" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/></svg></span>
+          <h3>Acceso institucional</h3><p>Autenticación por correo y contraseña mediante Supabase. Las políticas de acceso de la base de datos restringen la lectura y escritura a usuarios autorizados.</p>
+          <p>El planeador local y las encuestas siguen disponibles sin sesión. Los archivos de encuestas no se incluyen en los respaldos.</p>
+        </div>
+        <div class="card">
+          <div id="admin-unconfigured"><h3>Conexión pendiente</h3><p>Configura el proyecto de Supabase, ejecuta el esquema SQL y registra un administrador. No existe una contraseña predeterminada ni un acceso simulado.</p><p class="survey-muted">Consulta <a href="https://github.com/TH3-ART-F0R-CR4CK1N6/Planeaci-n-Territorial-Cauca/blob/main/SUPABASE.md" target="_blank" rel="noopener noreferrer">la guía de configuración</a> del repositorio.</p></div>
+          <form id="admin-login" class="admin-form" hidden>
+            <h3>Iniciar sesión</h3>
+            <div class="form-field"><label for="admin-email">Correo electrónico</label><input id="admin-email" type="email" autocomplete="username" required placeholder="correo@institucion.edu.co"></div>
+            <div class="form-field"><label for="admin-password">Contraseña</label><input id="admin-password" type="password" autocomplete="current-password" required></div>
+            <button type="submit" id="admin-login-btn" class="btn btn-primary">Ingresar al panel</button>
+          </form>
+          <div id="admin-workspace" class="admin-form" hidden>
+            <h3>Panel de respaldo</h3><p id="admin-user"></p>
+            <p>Guarda el plan actual de todas las sedes o restaura el último respaldo compartido. Cargar un respaldo reemplaza los datos de la sesión actual. Al cerrar sesión se restaura la vista local anterior.</p>
+            <div class="btn-row"><button type="button" class="btn btn-primary" id="admin-save">Guardar en la nube</button><button type="button" class="btn btn-secondary" id="admin-load">Cargar respaldo</button><button type="button" class="btn btn-danger" id="admin-signout">Cerrar sesión</button></div>
+          </div>
+          <p class="dashboard-status" id="admin-status" role="status" aria-live="polite">Configuración pendiente.</p>
+        </div>
+      </div>
+    </section>
+
     <footer class="page-footer">
       <div>
         <strong>Fuentes base del planificador:</strong> Informes de Evaluación I–VI Encuentros de Saberes y Emprendimientos Sociales (FEDECAFE – UNAD ZCSUR, 2024–2026), registros de asistencia por stands y Acta de Reunión de Aliados del 13 de noviembre de 2026 (Proyección Plan de Capacitación y Encuentros 2027).
@@ -1897,6 +2029,7 @@
     }
 
     async function persistState() {
+      if (window.__plannerCloudMode) { updateSaveBadge('Cambios pendientes de guardar en Supabase'); return; }
       updateSaveBadge(`Guardando cambios…`);
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
@@ -3213,5 +3346,9 @@
 
     initApp();
   </script>
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/supabase-config.js"></script>
+  <script defer src="assets/dashboard.js"></script>
 </body>
 </html>
