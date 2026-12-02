@@ -251,7 +251,16 @@
       const email=$('admin-email').value.trim(), password=$('admin-password').value;
       $('admin-password').value='';
       const {data,error}=await client.auth.signInWithPassword({email,password});
-      if (error) throw Error('No se pudo iniciar sesión. Verifica tus credenciales.');
+      if (error) {
+        const code = error.code || '';
+        if (code === 'invalid_credentials') throw Error('Correo o contraseña incorrectos. Verifica las credenciales del usuario en Supabase.');
+        if (code === 'email_not_confirmed') throw Error('El correo no está confirmado. Revisa Authentication > Users en Supabase.');
+        if (code === 'email_provider_disabled') throw Error('El acceso por correo está deshabilitado en Supabase.');
+        if (error.name === 'AuthRetryableFetchError' || /failed to fetch|network/i.test(error.message || '')) throw Error('No se pudo conectar con Supabase. Revisa la conexión a internet y la URL del proyecto.');
+        if (error.status === 429) throw Error('Demasiados intentos. Intenta más tarde.');
+        if (/invalid api key|no api key/i.test(error.message || '')) throw Error('Supabase rechazó la clave pública. Verifica que pertenezca al proyecto.');
+        throw Error('Supabase rechazó el acceso. Código: ' + (code || error.status || error.name || 'desconocido') + '. Consulta los registros de Authentication en Supabase.');
+      }
       try { adminUser=await verifyAdmin(data.user); }
       catch(err) { await client.auth.signOut(); throw err; }
       message('admin-status','Sesión administrativa iniciada. El respaldo en la nube es manual.');
