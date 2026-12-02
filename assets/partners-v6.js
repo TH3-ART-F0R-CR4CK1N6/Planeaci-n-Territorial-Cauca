@@ -37,7 +37,7 @@ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>mo
 play.addEventListener('click',()=>{auto=!auto;syncPlay();});
 track.addEventListener('scroll',refreshStatus,{passive:true});
 shell.addEventListener('pointerenter',()=>{hover=true;startTimer();});shell.addEventListener('pointerleave',()=>{hover=false;startTimer();});
-shell.addEventListener('focusin',()=>{focus=true;startTimer();});shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget)){focus=false;startTimer();}});
+track.addEventListener('focusin',()=>{focus=true;startTimer();});track.addEventListener('focusout',e=>{if(!track.contains(e.relatedTarget)){focus=false;startTimer();}});
 document.addEventListener('visibilitychange',startTimer);
 reduced.addEventListener?.('change',()=>{if(reduced.matches)auto=false;syncPlay();});
 new MutationObserver(()=>{track.scrollLeft=0;schedule();}).observe(track,{childList:true,attributes:true,attributeFilter:['hidden']});
