@@ -2,9 +2,8 @@
 'use strict';
 const button=document.getElementById('pt-effects-toggle'),banner=document.getElementById('pt-brand-banner');
 if(!button||!banner)return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let enabled=!reduced.matches;
-// Activo al abrir la página, excepto con movimiento reducido. El botón permite apagarlo durante esta visita.
+let enabled=true;
+// Activado en cada carga. Solo el usuario puede apagarlo mediante el botón.
 const layer=document.createElement('div');layer.className='pt-cursor-layer';layer.setAttribute('aria-hidden','true');
 const halo=document.createElement('div');halo.className='pt-cursor-halo';layer.append(halo);
 const pool=Array.from({length:22},()=>{const node=document.createElement('div');node.className='pt-cursor-particle';layer.append(node);return {node,x:0,y:0,t:-1};});
@@ -23,6 +22,5 @@ window.addEventListener('pointermove',move,{passive:true,capture:true});
 if(!window.PointerEvent)window.addEventListener('mousemove',move,{passive:true,capture:true});
 document.documentElement.addEventListener('pointerleave',stop);window.addEventListener('blur',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-reduced.addEventListener?.('change',()=>{if(reduced.matches){enabled=false;sync();}});
 sync();
 })();
