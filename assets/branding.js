@@ -37,8 +37,8 @@ function renderEditor(){
  const actions=el('div',null,'btn-row');
  const up=button('↑',()=>swap(i,i-1)),down=button('↓',()=>swap(i,i+1));up.setAttribute('aria-label','Subir '+l.name);down.setAttribute('aria-label','Bajar '+l.name);up.disabled=up.disabled||i===0;down.disabled=down.disabled||i===draft.length-1;
  const file=el('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;
- file.addEventListener('change',()=>{if(file.files[0])operate(async()=>{const src=await encodeImage(file.files[0]);draft[i]={name:l.name,src,fallback:''};markDirty();});});
- actions.append(up,down,button('Reemplazar',()=>file.click()),button('Quitar',()=>{draft.splice(i,1);markDirty();},'btn-danger'),file);
+ file.addEventListener('change',()=>{const selected=file.files[0],token=epoch;if(selected)operate(async()=>{const src=await encodeImage(selected);if(token!==epoch||!active)return;draft[i]={name:l.name,src,fallback:''};markDirty();});});
+ actions.append(up,down,button('Reemplazar',()=>file.click()),button('Renombrar',()=>{const name=prompt('Nombre de la institución',l.name);if(name===null)return;const clean=name.trim();if(!clean||clean.length>150){message('Escribe un nombre de hasta 150 caracteres.',true);return;}draft[i]={...l,name:clean};markDirty();}),button('Quitar',()=>{draft.splice(i,1);markDirty();},'btn-danger'),file);
  body.append(actions);row.append(thumb,body);root.append(row);
  });setControls();
 }
@@ -69,7 +69,7 @@ async function reload(){
 async function operate(fn){
  if(busy||!ready||!active)return;busy=true;const token=epoch;renderEditor();
  try{await fn();}catch(e){if(token===epoch)message(e.message||'No se pudo completar la operación.',true);}
- finally{busy=false;if(token===epoch&&active)renderEditor();}
+ finally{busy=false;if(active)renderEditor();}
 }
 $('pt-brand-form').addEventListener('submit',e=>{e.preventDefault();const token=epoch;operate(async()=>{
  if(draft.length>=24)throw Error('Máximo 24 logos.');
