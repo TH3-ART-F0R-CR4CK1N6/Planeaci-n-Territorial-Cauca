@@ -14,10 +14,10 @@
 .hero-subtitle{max-width:660px}
 .hero-actions{grid-column:1/-1;justify-content:flex-start;position:relative;z-index:1}
 .pt-hero-art{width:100%;max-width:320px;justify-self:center;align-self:center;overflow:visible;filter:drop-shadow(0 14px 28px #0b28195c)}
-.pt-hero-orbit{transform-box:fill-box;transform-origin:center;animation:pt-orbit 36s linear infinite}
-.pt-hero-spark{transform-box:fill-box;transform-origin:center;animation:pt-spark 4s ease-in-out infinite}
+.pt-hero-orbit{transform-box:fill-box;transform-origin:center;animation:pt-orbit 4s ease-out 1}
+.pt-hero-spark{transform-box:fill-box;transform-origin:center;animation:pt-spark 4s ease-in-out 1}
 .pt-hero-spark:nth-of-type(even){animation-delay:-2s}
-.pt-hero-land{transform-origin:center;animation:pt-land 7s ease-in-out infinite}
+.pt-hero-land{transform-origin:center;animation:pt-land 4s ease-in-out 1}
 @keyframes pt-orbit{to{transform:rotate(360deg)}}
 @keyframes pt-spark{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes pt-land{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -78,3 +78,5 @@
 @media(max-width:480px){.pt-topbar .pt-top-tag{display:none}.pt-quick-grid{gap:8px}.pt-kpi-icon{width:36px;height:36px}.pt-kpis .pt-kpi{padding:13px}.pt-kpi:after{display:none}}
 @media(prefers-reduced-motion:reduce){.pt-hero-orbit,.pt-hero-spark,.pt-hero-land,.pt-fill,.pt-view-enter{animation:none!important}.pt-ring-value,.pt-kpi,.pt-quick-link,.pt-quick-arrow,.institutional-banner__logo,.institutional-banner__logo img,.pt-sidebar nav a svg{transition:none!important}.pt-kpi:hover,.pt-quick-link:hover,.institutional-banner__logo:hover{transform:none}}
 @media print{.pt-hero-art,.pt-quick-section{display:none!important}.pt-kpi:nth-child(4){background:white;color:#14432a}.pt-kpi:nth-child(4) strong,.pt-kpi:nth-child(4) small,.pt-kpi:nth-child(4) .mono-label{color:#14432a}}
+
+body:not(.pt-home) .pt-ally-head{display:none}
