@@ -1,0 +1,31 @@
+/* V6: carrusel de aliados sin dependencias externas. */
+.pt-ally-shell{min-width:0;width:100%}
+.pt-ally-shell .institutional-banner{gap:12px;align-items:stretch;justify-content:center;padding:10px 6px;background:transparent;min-width:0}
+.pt-ally-shell .pt-ally-card{height:142px;min-width:0;max-width:240px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 12px 10px;text-decoration:none;color:#14432a;border:1px solid #e1e5d6;box-shadow:0 2px 8px #14432a07;isolation:isolate;flex:1 1 132px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pt-ally-card img{flex:1;min-height:0;max-height:84px;object-fit:contain;width:100%;transition:transform .25s}
+.pt-ally-caption{display:flex;justify-content:center;align-items:center;gap:5px;max-width:100%;font-size:.72rem;font-weight:600;line-height:1.22;text-align:center}
+.pt-ally-caption>span:first-child{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pt-ally-external{display:grid;place-items:center;flex:0 0 19px;height:19px;border-radius:50%;background:#e9efd8;font-size:13px;transition:background .25s,transform .25s}
+a.pt-ally-card:hover .pt-ally-external,a.pt-ally-card:focus-visible .pt-ally-external{background:#b7d954;transform:translate(1px,-1px)}
+a.pt-ally-card:hover,a.pt-ally-card:focus-visible{border-color:#9dbd64;box-shadow:0 8px 20px #14432a18;transform:translateY(-3px)}
+a.pt-ally-card:focus-visible{outline:3px solid #80a83c;outline-offset:2px}
+.pt-logo-fallback{font-family:var(--font-headline);font-size:.87rem;text-align:center}
+.pt-logo-missing .pt-ally-caption>span:first-child{display:none}
+.pt-ally-shell.is-carousel .institutional-banner{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a8be84 transparent;scroll-padding-inline:6px;padding-bottom:12px}
+.pt-ally-shell.is-carousel .pt-ally-card{flex:0 0 var(--pt-ally-width,150px);max-width:none;scroll-snap-align:start}
+.pt-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 8px}
+.pt-carousel-controls[hidden]{display:none!important}
+.pt-carousel-nav{display:flex;align-items:center;gap:7px}
+.pt-carousel-button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #dbe2ce;background:#fffefa;color:#14432a;cursor:pointer;font-size:20px;transition:background .2s,transform .2s}
+.pt-carousel-button:hover:not(:disabled){background:#e3edcb;transform:translateY(-1px)}
+.pt-carousel-button:disabled{opacity:.35;cursor:default}
+.pt-carousel-button:focus-visible,.pt-carousel-play:focus-visible{outline:3px solid #80a83c;outline-offset:2px}
+.pt-carousel-progress{font-size:.77rem;color:#536653;font-weight:500}
+.pt-carousel-play{font:inherit;font-size:.76rem;padding:7px 12px;border-radius:99px;border:1px solid #dbe2ce;background:#fffefa;color:#14432a;cursor:pointer}
+.pt-carousel-play:hover{background:#e3edcb}
+.pt-carousel-play[aria-pressed=true]{background:#e3edcb;border-color:#a8be84}
+.pt-logo-site{overflow-wrap:anywhere;color:#536653}
+body:not(.pt-home) .pt-ally-shell{display:none}
+@media(max-width:640px){.pt-ally-shell .pt-ally-card{height:118px;padding:10px 8px 7px}.pt-ally-card img{max-height:64px}.pt-ally-caption{font-size:.66rem}.pt-carousel-progress{font-size:.7rem}.pt-carousel-play{font-size:.68rem;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.pt-ally-shell .pt-ally-card,.pt-ally-card img,.pt-ally-external,.pt-carousel-button{transition:none!important;transform:none!important}}
+@media print{.pt-ally-shell.is-carousel .institutional-banner{flex-wrap:wrap;overflow:visible}.pt-carousel-controls{display:none!important}}
