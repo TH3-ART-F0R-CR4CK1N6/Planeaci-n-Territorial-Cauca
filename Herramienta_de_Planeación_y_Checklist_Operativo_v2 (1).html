@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Planeador Operativo — Encuentros de Saberes y Emprendimientos Sociales 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy palette (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9dedc;
+      --on-error-container: #7c1d1b;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-input: 1px solid var(--outline);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+      --surface-input: #fffdf9;
+
+      /* 3. Shared tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .tabular-fig {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Header & Almanac Strip */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 520px;
+    }
+    .hero-subtitle {
+      color: var(--on-surface-variant);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-top: var(--space-xs);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Almanac 2027 Cycle Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: 0;
+      cursor: default;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .season-cell.is-peak:hover {
+      transform: translateY(-2px);
+    }
+    .season-cell.is-active-sede {
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    /* Sede Selector Pills & Quick Nav */
+    .sede-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sede-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: inherit;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .sede-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+      background: var(--surface-container);
+    }
+    .sede-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .sede-btn.is-active .mono-label,
+    .sede-btn.is-active .sede-sub {
+      color: var(--primary-container);
+    }
+    .sede-btn-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .sede-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) 0;
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .jump-pill:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .jump-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Cards & Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .mono-label,
+    .card.is-leaf-highlight .kpi-caption {
+      color: var(--on-primary-container);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Section Architecture */
+    .module-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-desc {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      max-width: 66ch;
+    }
+
+    /* Split Asymmetric Layouts */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-split-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Form Controls */
+    .form-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .form-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-field.is-full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+    .req-mark {
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--border-input);
+      background: var(--surface-input);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 0.7rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Inline feedback */
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+    }
+    .inline-msg.is-visible { display: block; }
+    .inline-msg.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .inline-msg.is-success {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Tables & Lists */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+    .filter-bar .form-field {
+      flex: 1 1 160px;
+    }
+
+    /* Participant Sub-list inside Emprendimiento Form */
+    .participant-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .participant-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Emprendimiento Card Grid */
+    .card-wrapper { container-type: inline-size; }
+    .emp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .emp-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+    }
+    .emp-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .emp-participants-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+
+    /* Capacity Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-ochre {
+      background: var(--tertiary);
+    }
+
+    /* Cronograma & Salas Simultáneas */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: 135px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .timeline-item.is-salas {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+    }
+    .timeline-time {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--tertiary);
+    }
+    .salas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sala-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Checklist */
+    .checklist-phase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .phase-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .phase-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .check-list-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .check-row.is-done {
+      opacity: 0.78;
+    }
+    .check-row.is-done .check-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Calculator Output Cards */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .calc-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .calc-breakdown {
+      margin-top: var(--space-xs);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chart-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Mobile & Container Queries */
+    @container (max-width: 480px) {
+      .participant-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 880px) {
+      .workspace-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .form-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: var(--space-xs); }
+      .check-row { grid-template-columns: auto minmax(0, 1fr); }
+      .check-row-actions { grid-column: 1 / -1; justify-self: end; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & ALMANAC -->
+    <header class="hero-block">
+      <div class="hero-top-row">
+        <div class="hero-title-wrap">
+          <span class="kicker">Planeación Territorial Cauca · Ciclo 2027</span>
+          <h1>Encuentros de Saberes y Emprendimientos Sociales</h1>
+          <p class="hero-subtitle">
+            Herramienta operativa y calculadora en tiempo real para coordinar delegaciones, caracterización de emprendimientos (mínimo 2 participantes), salas temáticas simultáneas y logística por sede en Popayán, El Bordo y Santander de Quilichao.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportarResumenCSV()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar Plan (.CSV)
+          </button>
+          <button type="button" id="btn-reset-sede" class="btn btn-danger" onclick="resetearSedeActual(this)">
+            Restablecer sede
+          </button>
+        </div>
+      </div>
+
+      <!-- Canopy 12-Month Almanac Strip -->
+      <div class="season-strip" aria-label="Calendario anual de encuentros 2027">
+        <div class="season-meta">
+          <span class="mono-label">Almanaque de Encuentros 2027</span>
+          <span id="almanac-caption" style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Meses ocre: preparación y convocatoria · Meses verdes: jornada territorial (clic para cambiar sede)
+          </span>
+        </div>
+        <div class="season-cells" id="season-cells"></div>
+      </div>
+
+      <!-- Sede Switcher -->
+      <div class="sede-bar" id="sede-bar" role="tablist" aria-label="Seleccionar sede 2027"></div>
+
+      <!-- Quick Jump Bar -->
+      <nav class="jump-nav" aria-label="Accesos rápidos a módulos">
+        <button type="button" class="jump-pill" onclick="scrollToModule('mod-aliados')"><span class="jump-num">01</span> Delegaciones y Aliados</button>
+        <button type="button" class="jump-pill" onclick="scrollToModule('mod-emprendimientos')"><span class="jump-num">02</span> Emprendimientos</button>
+        <button type="button" class="jump-pill" onclick="scrollToModule('mod-cronograma')"><span class="jump-num">03</span> Cronograma y Salas</button>
+        <button type="button" class="jump-pill" onclick="scrollToModule('mod-checklist')"><span class="jump-num">04</span> Checklist Operativo</button>
+        <button type="button" class="jump-pill" onclick="scrollToModule('mod-calculadora')"><span class="jump-num">05</span> Calculadora de Recursos</button>
+      </nav>
+    </header>
+
+    <!-- LIVE EXECUTIVE SUMMARY STRIP (1 Pale-leaf highlight card) -->
+    <section aria-label="Resumen operativo de la sede activa">
+      <div class="kpi-grid" id="top-kpi-grid"></div>
+    </section>
+
+    <!-- MÓDULO 1: DELEGACIONES Y ASISTENTES POR ALIADO -->
+    <section class="module-section" id="mod-aliados">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="kicker">Módulo 01 · Articulación Interinstitucional</span>
+          <h2>Control de Delegaciones y Asistentes por Aliado</h2>
+          <p class="section-desc">
+            Cree, edite o actualice manualmente cada institución aliada, su vocero o representación, cupos asignados, asistentes confirmados y estado de confirmación. Los cambios actualizan automáticamente la calculadora de insumos y la lista de responsables del checklist.
+          </p>
+        </div>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Form: Create / Edit Ally -->
+        <form class="form-panel" id="aliado-form" onsubmit="guardarAliado(event)" novalidate>
+          <div class="form-panel-header">
+            <h3 id="aliado-form-title">Agregar nuevo aliado</h3>
+            <button type="button" id="aliado-cancel-btn" class="btn btn-secondary btn-sm" style="display: none;" onclick="cancelarEdicionAliado()">Cancelar edición</button>
+          </div>
+          <input type="hidden" id="aliado-edit-id" value="">
+
+          <div class="form-grid">
+            <div class="form-field is-full">
+              <label for="aliado-nombre">Nombre de la institución o aliado <span class="req-mark">*</span></label>
+              <input type="text" id="aliado-nombre" required placeholder="Ej. Secretaría de Desarrollo Municipal">
+            </div>
+
+            <div class="form-field is-full">
+              <label for="aliado-representacion">Representación institucional / delegado <span class="req-mark">*</span></label>
+              <input type="text" id="aliado-representacion" required placeholder="Ej. Coordinación de Proyectos Productivos">
+            </div>
+
+            <div class="form-field">
+              <label for="aliado-rol">Rol en el encuentro</label>
+              <select id="aliado-rol">
+                <option value="Co-organizador">Co-organizador</option>
+                <option value="Aliado técnico">Aliado técnico</option>
+                <option value="Acompañante / Verificación">Acompañante / Verificación</option>
+                <option value="Apoyo logístico / Cultural">Apoyo logístico / Cultural</option>
+                <option value="Ente territorial invitado">Ente territorial invitado</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="aliado-estado">Estado de confirmación</label>
+              <select id="aliado-estado">
+                <option value="Confirmado">Confirmado</option>
+                <option value="En gestión">En gestión</option>
+                <option value="Por confirmar">Por confirmar</option>
+                <option value="No asiste">No asiste</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="aliado-cupos">Cupos asignados</label>
+              <input type="number" id="aliado-cupos" min="1" max="500" value="4">
+            </div>
+
+            <div class="form-field">
+              <label for="aliado-asistentes">Asistentes asignados</label>
+              <input type="number" id="aliado-asistentes" min="0" max="500" value="4">
+            </div>
+
+            <div class="form-field is-full">
+              <label for="aliado-notas">Aporte o compromiso operativo</label>
+              <input type="text" id="aliado-notas" placeholder="Ej. Moderación sala, refrigerios, transporte veredal">
+            </div>
+          </div>
+
+          <div id="aliado-msg" class="inline-msg" role="status" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="submit" id="aliado-submit-btn" class="btn btn-primary">Guardar aliado</button>
+          </div>
+        </form>
+
+        <!-- List & Filter: Allies -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="filter-bar">
+            <div class="form-field">
+              <label for="aliado-filtro-buscar">Buscar institución o delegado</label>
+              <input type="text" id="aliado-filtro-buscar" placeholder="Filtrar por nombre…" oninput="renderAliados()">
+            </div>
+            <div class="form-field" style="max-width: 210px;">
+              <label for="aliado-filtro-estado">Filtrar por estado</label>
+              <select id="aliado-filtro-estado" onchange="renderAliados()">
+                <option value="Todos">Todos los estados</option>
+                <option value="Confirmado">Confirmado</option>
+                <option value="En gestión">En gestión</option>
+                <option value="Por confirmar">Por confirmar</option>
+                <option value="No asiste">No asiste</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aliado y Representación</th>
+                  <th>Cupos / Asistentes</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="aliados-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: CARACTERIZACIÓN DE EMPRENDIMIENTOS -->
+    <section class="module-section" id="mod-emprendimientos">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="kicker">Módulo 02 · Tejido Productivo y Comunitario</span>
+          <h2>Caracterización de Emprendimientos (Mínimo 2 Participantes)</h2>
+          <p class="section-desc">
+            Configure dinámicamente la meta de stands y administre los emprendimientos sociales y cafeteros con su categoría productiva, municipio de origen y al menos dos participantes obligatorios por iniciativa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dynamic Stand Count Configurator -->
+      <div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-lg); align-items: end;">
+        <div class="form-field">
+          <label for="meta-stands-input">Meta configurable de emprendimientos (stands proyectados)</label>
+          <div style="display: flex; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="ajustarMetaStands(-1)" aria-label="Disminuir meta en 1">−1</button>
+            <input type="number" id="meta-stands-input" min="1" max="150" value="30" oninput="actualizarMetaStands(this.value)">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="ajustarMetaStands(1)" aria-label="Aumentar meta en 1">+1</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="calc-base-modo">Base de emprendimientos para calculadora de insumos</label>
+          <select id="calc-base-modo" onchange="cambiarModoCalculoStands(this.value)">
+            <option value="registrados">Usar emprendimientos registrados exactamente</option>
+            <option value="meta">Usar meta proyectada de stands</option>
+          </select>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="mono-label">Cobertura de caracterización</span>
+            <span id="emp-coverage-text" class="tabular-fig" style="font-size: 1rem;">0 / 30</span>
+          </div>
+          <div class="progress-track">
+            <div id="emp-coverage-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <span id="emp-participants-summary" style="font-size: 0.85rem; color: var(--on-surface-variant);">0 participantes asignados</span>
+        </div>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Form: Add / Edit Emprendimiento -->
+        <form class="form-panel card-wrapper" id="emp-form" onsubmit="guardarEmprendimiento(event)" novalidate>
+          <div class="form-panel-header">
+            <h3 id="emp-form-title">Registrar emprendimiento</h3>
+            <button type="button" id="emp-cancel-btn" class="btn btn-secondary btn-sm" style="display: none;" onclick="cancelarEdicionEmp()">Cancelar</button>
+          </div>
+          <input type="hidden" id="emp-edit-id" value="">
+
+          <div class="form-grid">
+            <div class="form-field is-full">
+              <label for="emp-nombre">Nombre del emprendimiento o experiencia <span class="req-mark">*</span></label>
+              <input type="text" id="emp-nombre" required placeholder="Ej. Café Espíritu de Paz">
+            </div>
+
+            <div class="form-field">
+              <label for="emp-tipo">Enfoque del emprendimiento</label>
+              <select id="emp-tipo">
+                <option value="Cafetero / Derivados">Cafetero / Derivados</option>
+                <option value="Social / Comunitario">Social / Comunitario</option>
+                <option value="Mixto Intercultural">Mixto Intercultural</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="emp-categoria">Categoría productiva</label>
+              <select id="emp-categoria">
+                <option value="Café Especial y Derivados">Café Especial y Derivados</option>
+                <option value="Agroindustria y Alimentos">Agroindustria y Alimentos</option>
+                <option value="Artesanías y Tejidos">Artesanías y Tejidos</option>
+                <option value="Cosmética Natural y Bioactivos">Cosmética Natural y Bioactivos</option>
+                <option value="Saberes Culturales y Educación">Saberes Culturales y Educación</option>
+                <option value="Economía Circular y Subproductos">Economía Circular y Subproductos</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="emp-municipio">Municipio de origen</label>
+              <select id="emp-municipio">
+                <option value="Popayán">Popayán</option>
+                <option value="El Bordo (Patía)">El Bordo (Patía)</option>
+                <option value="Santander de Quilichao">Santander de Quilichao</option>
+                <option value="Timbío">Timbío</option>
+                <option value="Sotará">Sotará</option>
+                <option value="Cajibío">Cajibío</option>
+                <option value="Caldono">Caldono</option>
+                <option value="Miranda">Miranda</option>
+                <option value="Totoró">Totoró</option>
+                <option value="Páez">Páez</option>
+                <option value="Buenos Aires">Buenos Aires</option>
+                <option value="Corinto">Corinto</option>
+                <option value="Guapi">Guapi</option>
+                <option value="La Sierra">La Sierra</option>
+                <option value="Otro municipio del Cauca">Otro municipio del Cauca</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="emp-entidad">Entidad que acompaña</label>
+              <select id="emp-entidad"></select>
+            </div>
+
+            <!-- Mandatory >= 2 participants -->
+            <div class="form-field is-full">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <label style="margin: 0;">Participantes asignados <span class="req-mark">(mínimo 2 obligatorios)</span></label>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="agregarFilaParticipanteForm()">+ Añadir otro</button>
+              </div>
+              <div class="participant-box" id="emp-participants-inputs"></div>
+            </div>
+          </div>
+
+          <div id="emp-msg" class="inline-msg" role="status" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="submit" id="emp-submit-btn" class="btn btn-primary">Guardar emprendimiento</button>
+            <button type="button" class="btn btn-tertiary btn-sm" onclick="generarCuposRapidos(5)">+5 stands de muestra</button>
+          </div>
+        </form>
+
+        <!-- Emprendimientos Filter + Cards -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="filter-bar">
+            <div class="form-field">
+              <label for="emp-filtro-buscar">Buscar emprendimiento o participante</label>
+              <input type="text" id="emp-filtro-buscar" placeholder="Nombre, municipio o persona…" oninput="renderEmprendimientos()">
+            </div>
+            <div class="form-field" style="max-width: 190px;">
+              <label for="emp-filtro-tipo">Tipo</label>
+              <select id="emp-filtro-tipo" onchange="renderEmprendimientos()">
+                <option value="Todos">Todos los tipos</option>
+                <option value="Cafetero / Derivados">Cafetero / Derivados</option>
+                <option value="Social / Comunitario">Social / Comunitario</option>
+                <option value="Mixto Intercultural">Mixto Intercultural</option>
+              </select>
+            </div>
+            <div class="form-field" style="max-width: 210px;">
+              <label for="emp-filtro-cat">Categoría productiva</label>
+              <select id="emp-filtro-cat" onchange="renderEmprendimientos()">
+                <option value="Todas">Todas las categorías</option>
+                <option value="Café Especial y Derivados">Café Especial y Derivados</option>
+                <option value="Agroindustria y Alimentos">Agroindustria y Alimentos</option>
+                <option value="Artesanías y Tejidos">Artesanías y Tejidos</option>
+                <option value="Cosmética Natural y Bioactivos">Cosmética Natural y Bioactivos</option>
+                <option value="Saberes Culturales y Educación">Saberes Culturales y Educación</option>
+                <option value="Economía Circular y Subproductos">Economía Circular y Subproductos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="emp-grid" id="emp-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: CRONOGRAMA POR MOMENTOS Y 2 SALAS TEMÁTICAS -->
+    <section class="module-section" id="mod-cronograma">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="kicker">Módulo 03 · Estructura de la Jornada</span>
+          <h2>Cronograma por Momentos y Salas Temáticas Simultáneas (30 min)</h2>
+          <p class="section-desc">
+            Gestione los momentos clave del evento: Bienvenida, Exposición libre de stands, Actos culturales y las 2 Salas Temáticas simultáneas de 30 minutos lideradas por las comunidades con moderador experto.
+          </p>
+        </div>
+      </div>
+
+      <!-- Simultaneous Thematic Rooms Configurator -->
+      <div class="salas-grid">
+        <div class="sala-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="tag tag-green">Sala A · 30 min simultánea</span>
+            <span class="mono-label">Caso de Éxito</span>
+          </div>
+          <h3>Sala A: Ejemplos de Vida y Caso de Éxito</h3>
+          <div class="form-grid">
+            <div class="form-field is-full">
+              <label for="salaA-titulo">Tema o experiencia central</label>
+              <input type="text" id="salaA-titulo" oninput="actualizarSala('salaA')">
+            </div>
+            <div class="form-field">
+              <label for="salaA-lider">Líder comunitario / expositor</label>
+              <input type="text" id="salaA-lider" oninput="actualizarSala('salaA')">
+            </div>
+            <div class="form-field">
+              <label for="salaA-moderador">Moderador experto</label>
+              <input type="text" id="salaA-moderador" oninput="actualizarSala('salaA')">
+            </div>
+            <div class="form-field">
+              <label for="salaA-ubicacion">Espacio / salón</label>
+              <input type="text" id="salaA-ubicacion" oninput="actualizarSala('salaA')">
+            </div>
+            <div class="form-field">
+              <label for="salaA-capacidad">Aforo estimado (sillas)</label>
+              <input type="number" id="salaA-capacidad" min="10" max="200" oninput="actualizarSala('salaA')">
+            </div>
+          </div>
+        </div>
+
+        <div class="sala-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="tag tag-ochre">Sala B · 30 min simultánea</span>
+            <span class="mono-label">Interés General</span>
+          </div>
+          <h3>Sala B: Formación Técnica (INVIMA / Mercadeo / Transformación)</h3>
+          <div class="form-grid">
+            <div class="form-field is-full">
+              <label for="salaB-titulo">Tema de interés general</label>
+              <input type="text" id="salaB-titulo" oninput="actualizarSala('salaB')">
+            </div>
+            <div class="form-field">
+              <label for="salaB-lider">Vocero comunitario co-líder</label>
+              <input type="text" id="salaB-lider" oninput="actualizarSala('salaB')">
+            </div>
+            <div class="form-field">
+              <label for="salaB-moderador">Moderador experto</label>
+              <input type="text" id="salaB-moderador" oninput="actualizarSala('salaB')">
+            </div>
+            <div class="form-field">
+              <label for="salaB-ubicacion">Espacio / salón</label>
+              <input type="text" id="salaB-ubicacion" oninput="actualizarSala('salaB')">
+            </div>
+            <div class="form-field">
+              <label for="salaB-capacidad">Aforo estimado (sillas)</label>
+              <input type="number" id="salaB-capacidad" min="10" max="200" oninput="actualizarSala('salaB')">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Timeline + Form -->
+      <div class="workspace-split">
+        <form class="form-panel" id="crono-form" onsubmit="guardarMomento(event)" novalidate>
+          <div class="form-panel-header">
+            <h3 id="crono-form-title">Agregar momento a la agenda</h3>
+            <button type="button" id="crono-cancel-btn" class="btn btn-secondary btn-sm" style="display: none;" onclick="cancelarEdicionMomento()">Cancelar</button>
+          </div>
+          <input type="hidden" id="crono-edit-id" value="">
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="crono-inicio">Hora inicio <span class="req-mark">*</span></label>
+              <input type="time" id="crono-inicio" value="08:00" required>
+            </div>
+            <div class="form-field">
+              <label for="crono-fin">Hora fin <span class="req-mark">*</span></label>
+              <input type="time" id="crono-fin" value="08:30" required>
+            </div>
+            <div class="form-field is-full">
+              <label for="crono-momento">Nombre del momento o bloque <span class="req-mark">*</span></label>
+              <input type="text" id="crono-momento" required placeholder="Ej. Acto cultural de apertura">
+            </div>
+            <div class="form-field">
+              <label for="crono-tipo">Tipo de bloque</label>
+              <select id="crono-tipo">
+                <option value="Registro / Logística">Registro / Logística</option>
+                <option value="Bienvenida">Bienvenida</option>
+                <option value="Exposición libre">Exposición libre</option>
+                <option value="Actos culturales">Actos culturales</option>
+                <option value="Salas temáticas (30 min)">Salas temáticas (30 min)</option>
+                <option value="Cierre y evaluación">Cierre y evaluación</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="crono-lugar">Espacio / ubicación</label>
+              <input type="text" id="crono-lugar" placeholder="Ej. Plazoleta principal">
+            </div>
+            <div class="form-field is-full">
+              <label for="crono-responsable">Responsable institucional / artístico</label>
+              <input type="text" id="crono-responsable" placeholder="Ej. UNAD, Comité de Cafeteros y Fundación Colombina">
+            </div>
+            <div class="form-field is-full">
+              <label for="crono-desc">Detalle operativo</label>
+              <textarea id="crono-desc" placeholder="Actividades clave, moderación o notas de transición"></textarea>
+            </div>
+          </div>
+
+          <div id="crono-msg" class="inline-msg" role="status" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="submit" id="crono-submit-btn" class="btn btn-primary">Guardar momento</button>
+          </div>
+        </form>
+
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4: CHECKLIST DINÁMICO Y OPERATIVO -->
+    <section class="module-section" id="mod-checklist">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="kicker">Módulo 04 · Control de Ejecución por Fases</span>
+          <h2>Checklist Operativo Parametrizado por Responsables</h2>
+          <p class="section-desc">
+            Seguimiento integral de tareas para Antes (publicidad e invitaciones), Durante (mobiliario, sonido, microfonía, proyección y refrigerios) y Después (agradecimientos, constancias en 5 días y evaluación).
+          </p>
+        </div>
+        <div style="min-width: 240px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span class="mono-label">Avance total del checklist</span>
+            <span id="check-progress-pct" class="tabular-fig">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="check-progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase selector + Filters -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); align-items: center;">
+        <div class="checklist-phase-tabs" id="check-phase-tabs">
+          <button type="button" class="phase-pill is-active" onclick="setChecklistPhase('todas')">Todas las fases</button>
+          <button type="button" class="phase-pill" onclick="setChecklistPhase('antes')">Antes (Convocatoria)</button>
+          <button type="button" class="phase-pill" onclick="setChecklistPhase('durante')">Durante (Operación)</button>
+          <button type="button" class="phase-pill" onclick="setChecklistPhase('despues')">Después (Cierre)</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+          <div class="form-field" style="min-width: 200px;">
+            <label for="check-filtro-resp">Filtrar por responsable</label>
+            <select id="check-filtro-resp" onchange="renderChecklist()"></select>
+          </div>
+          <div class="form-field" style="min-width: 170px;">
+            <label for="check-filtro-estado">Filtrar por estado</label>
+            <select id="check-filtro-estado" onchange="renderChecklist()">
+              <option value="Todos">Todos</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="progreso">En progreso</option>
+              <option value="completado">Completado</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Form: Add Checklist Task -->
+        <form class="form-panel" id="check-form" onsubmit="guardarTareaChecklist(event)" novalidate>
+          <h3 id="check-form-title">Agregar tarea operativa</h3>
+          <div class="form-grid">
+            <div class="form-field is-full">
+              <label for="check-tarea">Descripción de la tarea <span class="req-mark">*</span></label>
+              <input type="text" id="check-tarea" required placeholder="Ej. Verificar 2 micrófonos inalámbricos para Sala B">
+            </div>
+            <div class="form-field">
+              <label for="check-fase">Fase del evento</label>
+              <select id="check-fase">
+                <option value="antes">Antes (Publicidad / Invitaciones)</option>
+                <option value="durante">Durante (Montaje / Audio / Refrigerios)</option>
+                <option value="despues">Después (Agradecimientos / Evaluación)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="check-prioridad">Prioridad</label>
+              <select id="check-prioridad">
+                <option value="Alta">Alta</option>
+                <option value="Media" selected>Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
+            <div class="form-field is-full">
+              <label for="check-responsable">Responsable institucional</label>
+              <select id="check-responsable"></select>
+            </div>
+          </div>
+          <div id="check-msg" class="inline-msg" role="status" aria-live="polite"></div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Añadir al checklist</button>
+          </div>
+        </form>
+
+        <!-- Checklist items -->
+        <div class="check-list-items" id="check-list-items"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: CALCULADORA DE RECURSOS E INSUMOS EN TIEMPO REAL -->
+    <section class="module-section" id="mod-calculadora">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="kicker">Módulo 05 · Dimensionamiento Logístico Automático</span>
+          <h2>Calculadora de Recursos e Insumos en Tiempo Real</h2>
+          <p class="section-desc">
+            Los requerimientos de mobiliario, refrigerios, sonido, microfonía, proyección y acreditación QR se recalculan instantáneamente a partir de los aliados y emprendimientos configurados en los módulos 01 y 02.
+          </p>
+        </div>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Parameters panel -->
+        <div class="form-panel">
+          <h3>Parámetros logísticos de cálculo</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Ajuste los coeficientes según las condiciones físicas de la sede (espacio cerrado vs. abierto, raciones y público flotante).
+          </p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="param-mesas-stand">Mesas por stand</label>
+              <input type="number" id="param-mesas-stand" min="1" max="4" value="1" oninput="actualizarParamCalc()">
+            </div>
+            <div class="form-field">
+              <label for="param-sillas-stand">Sillas base por stand</label>
+              <input type="number" id="param-sillas-stand" min="2" max="6" value="2" oninput="actualizarParamCalc()">
+            </div>
+            <div class="form-field">
+              <label for="param-mesas-log">Mesas registro / salas</label>
+              <input type="number" id="param-mesas-log" min="0" max="20" value="4" oninput="actualizarParamCalc()">
+            </div>
+            <div class="form-field">
+              <label for="param-publico">Público flotante / SENA</label>
+              <input type="number" id="param-publico" min="0" max="500" value="25" oninput="actualizarParamCalc()">
+            </div>
+            <div class="form-field">
+              <label for="param-ref-persona">Refrigerios por persona</label>
+              <input type="number" id="param-ref-persona" min="1" max="4" value="2" oninput="actualizarParamCalc()">
+            </div>
+            <div class="form-field">
+              <label for="param-contingencia">Margen contingencia (%)</label>
+              <input type="number" id="param-contingencia" min="0" max="40" value="10" oninput="actualizarParamCalc()">
+            </div>
+            <div class="form-field is-full">
+              <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" id="param-espacio-abierto" onchange="actualizarParamCalc()">
+                <span>Requiere carpas / toldos (evento al aire libre, 1 carpa cada 2 stands)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="calc-formula-note" style="background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded); font-size: 0.85rem;"></div>
+        </div>
+
+        <!-- Live Outputs & Visualization -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="calc-grid" id="calc-output-cards"></div>
+
+          <div class="chart-box">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
+              <h3>Distribución de Aforo y Categorías Productivas</h3>
+              <span class="mono-label" id="chart-total-label">Actualización en vivo</span>
+            </div>
+            <div id="svg-viz-container" style="min-height: 190px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div>
+        <strong>Fuentes base del planificador:</strong> Informes de Evaluación I–VI Encuentros de Saberes y Emprendimientos Sociales (FEDECAFE – UNAD ZCSUR, 2024–2026), registros de asistencia por stands y Acta de Reunión de Aliados del 13 de noviembre de 2026 (Proyección Plan de Capacitación y Encuentros 2027).
+      </div>
+      <div class="mono-label" id="save-status-badge">Estado sincronizado</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA & INITIAL PRESETS (Grounded in Cauca 2024-2027 sources)
+       ========================================================================= */
+    const MESES_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function createBaseChecklist(sedeNombre, temaSalaB) {
+      return [
+        { id: `chk-1`, fase: `antes`, tarea: `Diseñar y difundir piezas promocionales e invitaciones oficiales (${sedeNombre})`, responsable: `UNAD`, prioridad: `Alta`, estado: `completado` },
+        { id: `chk-2`, fase: `antes`, tarea: `Enviar invitación formal a Secretarías de Desarrollo Municipal y Gobernación del Cauca`, responsable: `Comité de Cafeteros - FNC`, prioridad: `Alta`, estado: `progreso` },
+        { id: `chk-3`, fase: `antes`, tarea: `Confirmar apoyo de transporte comunitario y delegaciones rurales desde municipios`, responsable: `Comité de Cafeteros - FNC`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-4`, fase: `antes`, tarea: `Generar códigos QR personales para marcación automática de ingreso y salida por bloque`, responsable: `UNAD`, prioridad: `Media`, estado: `pendiente` },
+        { id: `chk-5`, fase: `antes`, tarea: `Confirmar moderador experto y comunidad líder para Sala A (Caso de Éxito) y Sala B (${temaSalaB})`, responsable: `Smurfit Westrock`, prioridad: `Alta`, estado: `progreso` },
+        { id: `chk-6`, fase: `durante`, tarea: `Recepción, montaje de stands (mesas, sillas, manteles) y verificación de 2 participantes por stand`, responsable: `SENA`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-7`, fase: `durante`, tarea: `Instalación de sonido central, consola, 2 micrófonos inalámbricos y kits de audio para Salas A y B`, responsable: `Ejército Nacional`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-8`, fase: `durante`, tarea: `Pruebas de videobeam, pantallas de proyección y puntos eléctricos en tarima y 2 salas temáticas`, responsable: `UNAD`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-9`, fase: `durante`, tarea: `Distribución de catering, refrigerios AM/PM y puntos de hidratación para expositores y delegados`, responsable: `Emcaservicios`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-10`, fase: `durante`, tarea: `Ejecutar presentación artística/cultural y actividad dinámica de cierre para sostener asistencia`, responsable: `Fundación Colombina`, prioridad: `Media`, estado: `pendiente` },
+        { id: `chk-11`, fase: `despues`, tarea: `Enviar recordatorios, agradecimientos institucionales y comunicado post-evento a aliados`, responsable: `Misión ONU`, prioridad: `Media`, estado: `pendiente` },
+        { id: `chk-12`, fase: `despues`, tarea: `Emitir y enviar constancias automatizadas de participación dentro de los 5 días posteriores`, responsable: `UNAD`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-13`, fase: `despues`, tarea: `Consolidar evaluación de impacto social/económico, galería de evidencias y acta de lecciones aprendidas`, responsable: `UNAD`, prioridad: `Alta`, estado: `pendiente` }
+      ];
+    }
+
+    function createBaseCronograma(temaSalaB, liderSalaA, modSalaA, modSalaB) {
+      return [
+        { id: `cr-1`, horaInicio: `08:00`, horaFin: `08:30`, momento: `Llegada de delegaciones y montaje de stands`, tipo: `Registro / Logística`, lugar: `Zona de Stands y Acceso`, responsable: `UNAD · SENA · Expositores`, descripcion: `Acreditación con QR personal, asignación de stands y verificación de mínimo 2 participantes por emprendimiento.` },
+        { id: `cr-2`, horaInicio: `08:30`, horaFin: `09:30`, momento: `Bienvenida y Apertura Institucional`, tipo: `Bienvenida`, lugar: `Auditorio / Tarima Central`, responsable: `UNAD · Comité de Cafeteros - FNC · Aliados`, descripcion: `Himno Nacional, saludos de bienvenida (UNAD, FNC, Smurfit Westrock, Misión ONU, SENA, Secretarías Municipales) y encuadre de la jornada.` },
+        { id: `cr-3`, horaInicio: `09:30`, horaFin: `11:00`, momento: `Exposición libre de saberes y emprendimientos`, tipo: `Exposición libre`, lugar: `Corredor de Stands`, responsable: `Comunidades expositoras · Red de Aliados`, descripcion: `Recorrido abierto por los stands sociales y cafeteros, intercambio de saberes, muestras productivas y articulación de redes.` },
+        { id: `cr-4`, horaInicio: `11:00`, horaFin: `11:30`, momento: `Actos culturales e interculturalidad`, tipo: `Actos culturales`, lugar: `Tarima Central`, responsable: `Fundación Colombina (Orquesta Tinka) · Grupos comunitarios`, descripcion: `Muestra artística y cultural territorial para fortalecer el tejido intercultural entre municipios del Cauca.` },
+        { id: `cr-5`, horaInicio: `11:30`, horaFin: `12:00`, momento: `2 Salas Temáticas Simultáneas (30 minutos)`, tipo: `Salas temáticas (30 min)`, lugar: `Sala A (Caso de Éxito) y Sala B (${temaSalaB})`, responsable: `${liderSalaA} (${modSalaA}) / ${modSalaB}`, descripcion: `Sesiones paralelas de 30 minutos lideradas por las comunidades con moderador experto.` },
+        { id: `cr-6`, horaInicio: `12:00`, horaFin: `12:45`, momento: `Dinámica de cierre, conclusiones y registro QR de salida`, tipo: `Cierre y evaluación`, lugar: `Auditorio / Tarima Central`, responsable: `UNAD · Comité de Cafeteros - FNC`, descripcion: `Actividad dinámica participativa para retener aforo al cierre, síntesis de acuerdos y marcación QR para envío de constancias.` }
+      ];
+    }
+
+    function buildDefaultSedes() {
+      return {
+        popayan: {
+          id: `popayan`,
+          nombre: `Popayán`,
+          encuentroNum: `VII Encuentro`,
+          fecha: `2027-03-19`,
+          fechaDisplay: `19 de marzo de 2027`,
+          mesIndex: 2,
+          sedeFisica: `Instalaciones Comité Departamental de Cafeteros del Cauca`,
+          ejeCentral: `Ejemplos de vida · Gerencia y Mercadeo`,
+          temaSalaB: `Marketing digital, gerencia y escalabilidad de negocios tradicionales`,
+          metaEmprendimientos: 30,
+          calcBaseMode: `registrados`,
+          aliados: [
+            { id: `al-1`, nombre: `UNAD`, representacion: `Néstor Vallejo · H. Eduardo Ariza (ZCSUR CEAD Popayán)`, rol: `Co-organizador`, cupos: 12, asistentes: 10, estado: `Confirmado`, notas: `Convocatoria académica, QR y constancias` },
+            { id: `al-2`, nombre: `Comité de Cafeteros - FNC`, representacion: `Roberto Castrillón · Juan Carlos Alegría · Danilo Vivas`, rol: `Co-organizador`, cupos: 10, asistentes: 8, estado: `Confirmado`, notas: `Sede física y convocatoria cafetera` },
+            { id: `al-3`, nombre: `Smurfit Westrock`, representacion: `Juan Camilo Garrido · Silvia Casamachín · Dixón Aranda`, rol: `Aliado técnico`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Acompañamiento a comunidades productivas` },
+            { id: `al-4`, nombre: `Fundación Colombina`, representacion: `Delegación Fundación Tinka`, rol: `Apoyo logístico / Cultural`, cupos: 15, asistentes: 12, estado: `Confirmado`, notas: `Presentación artística Orquesta Tinka` },
+            { id: `al-5`, nombre: `Misión ONU`, representacion: `Fernando Madrilejos · Tatiana Aguilera`, rol: `Acompañante / Verificación`, cupos: 4, asistentes: 3, estado: `Confirmado`, notas: `Acompañamiento territorial y comunicación` },
+            { id: `al-6`, nombre: `Ejército Nacional`, representacion: `Batallón 3ª Brigada / III División`, rol: `Apoyo logístico / Cultural`, cupos: 8, asistentes: 6, estado: `Confirmado`, notas: `Apoyo de sonido y seguridad perimetral` },
+            { id: `al-7`, nombre: `Emcaservicios`, representacion: `Jorge Manzano · Programa Aguas`, rol: `Aliado técnico`, cupos: 5, asistentes: 4, estado: `En gestión`, notas: `Puntos de hidratación y refrigerios` },
+            { id: `al-8`, nombre: `Secretaría de Desarrollo Municipal`, representacion: `Alcaldía de Popayán · Desarrollo Económico`, rol: `Ente territorial invitado`, cupos: 6, asistentes: 4, estado: `Por confirmar`, notas: `Articulación comercial local` }
+          ],
+          emprendimientos: [
+            { id: `em-1`, nombre: `Café Espíritu de Paz`, tipo: `Cafetero / Derivados`, categoria: `Café Especial y Derivados`, municipio: `Popayán`, entidadAcompana: `Ejército Nacional`, participantes: [{ nombre: `Gildardo Ordóñez`, rol: `Representante` }, { nombre: `Mireya Velasco`, rol: `Tostión y calidad` }] },
+            { id: `em-2`, nombre: `Cafeseda Timbío`, tipo: `Cafetero / Derivados`, categoria: `Café Especial y Derivados`, municipio: `Timbío`, entidadAcompana: `Smurfit Westrock`, participantes: [{ nombre: `Óscar Sandoval`, rol: `Productor` }, { nombre: `Lucía Muñoz`, rol: `Comercialización` }] },
+            { id: `em-3`, nombre: `Sotará Berries`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Sotará`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Lorena Daza`, rol: `Transformación` }, { nombre: `Carlos Imbachí`, rol: `Logística` }] },
+            { id: `em-4`, nombre: `Artesanías El Crucero`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Cajibío`, entidadAcompana: `Smurfit Westrock`, participantes: [{ nombre: `Dayana Trujillo`, rol: `Maestra tejedora` }, { nombre: `Marisol Mosquera`, rol: `Diseño` }] },
+            { id: `em-5`, nombre: `Ancestra Principios Bioactivos`, tipo: `Mixto Intercultural`, categoria: `Cosmética Natural y Bioactivos`, municipio: `Popayán`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Germán Humberto Bejarano`, rol: `Formulación` }, { nombre: `Lina Gisselth Ospina`, rol: `Mercadeo` }] },
+            { id: `em-6`, nombre: `ITAF Saberes y Danzas`, tipo: `Social / Comunitario`, categoria: `Saberes Culturales y Educación`, municipio: `Cajibío`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Andrés Camayo`, rol: `Director cultural` }, { nombre: `Yulieth Valencia`, rol: `Gestora` }, { nombre: `Mateo Trochez`, rol: `Intérprete` }] }
+          ],
+          salasTematicas: {
+            salaA: { titulo: `Caso de Éxito: Escalabilidad de Café Especial y Marca Territorial`, liderComunitario: `Asociación Cafeseda Timbío y Café Espíritu de Paz`, moderadorExperto: `Juan Carlos Alegría (Comité de Cafeteros - FNC)`, duracion: `30 min`, ubicacion: `Salón A — Piso 2`, capacidad: 45 },
+            salaB: { titulo: `Marketing digital, gerencia y huella cultural en negocios rurales`, liderComunitario: `Emprendimiento Ancestra Bioactivos`, moderadorExperto: `Néstor Hernando Vallejo (UNAD ECACEN)`, duracion: `30 min`, ubicacion: `Salón B — Auditorio`, capacidad: 55 }
+          },
+          cronograma: createBaseCronograma(`Marketing digital y mercadeo`, `Cafeseda Timbío`, `Juan Carlos Alegría`, `Néstor Vallejo (UNAD)`),
+          checklist: createBaseChecklist(`Popayán`, `Marketing digital y mercadeo`),
+          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 25, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 10, esEspacioAbierto: false }
+        },
+        elbordo: {
+          id: `elbordo`,
+          nombre: `El Bordo (Patía)`,
+          encuentroNum: `VIII Encuentro`,
+          fecha: `2027-06-25`,
+          fechaDisplay: `25 de junio de 2027`,
+          mesIndex: 5,
+          sedeFisica: `Centro de Integración Regional — El Bordo (Patía)`,
+          ejeCentral: `Ejemplos de vida · Requisitos INVIMA y BMP`,
+          temaSalaB: `INVIMA: caracterización de productores y Buenas Prácticas de Manufactura (BMP)`,
+          metaEmprendimientos: 25,
+          calcBaseMode: `registrados`,
+          aliados: [
+            { id: `al-b1`, nombre: `UNAD`, representacion: `Equipo ZCSUR CEAD Popayán · ECAPMA / ECACEN`, rol: `Co-organizador`, cupos: 10, asistentes: 8, estado: `Confirmado`, notas: `Acompañamiento técnico y registros` },
+            { id: `al-b2`, nombre: `Comité de Cafeteros - FNC`, representacion: `Extensión Rural Sur del Cauca`, rol: `Co-organizador`, cupos: 8, asistentes: 7, estado: `Confirmado`, notas: `Convocatoria caficultores Patía y Mercaderes` },
+            { id: `al-b3`, nombre: `SENA`, representacion: `Instructores Agroindustria y Calidad`, rol: `Aliado técnico`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Asesoría técnica en BPM e INVIMA` },
+            { id: `al-b4`, nombre: `Misión ONU`, representacion: `Equipo territorial Sur del Cauca`, rol: `Acompañante / Verificación`, cupos: 4, asistentes: 3, estado: `Confirmado`, notas: `Seguimiento a proyectos comunitarios` },
+            { id: `al-b5`, nombre: `Emcaservicios`, representacion: `Programa Aguas Cauca`, rol: `Aliado técnico`, cupos: 4, asistentes: 3, estado: `En gestión`, notas: `Agua segura e hidratación` },
+            { id: `al-b6`, nombre: `Secretaría de Desarrollo Municipal`, representacion: `Alcaldía de Patía — El Bordo`, rol: `Ente territorial invitado`, cupos: 6, asistentes: 4, estado: `Por confirmar`, notas: `Gestión de espacio y sonido local` }
+          ],
+          emprendimientos: [
+            { id: `eb-1`, nombre: `Asociación Dulce Vivir`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `El Bordo (Patía)`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Consuelo Conu`, rol: `Líder de producción` }, { nombre: `Adriana Bolaños`, rol: `Empaque y BMP` }] },
+            { id: `eb-2`, nombre: `Café Patía Aroma del Valle`, tipo: `Cafetero / Derivados`, categoria: `Café Especial y Derivados`, municipio: `El Bordo (Patía)`, entidadAcompana: `Comité de Cafeteros - FNC`, participantes: [{ nombre: `Hernán Gómez`, rol: `Caficultor` }, { nombre: `Yésica Ordoñez`, rol: `Control calidad` }] },
+            { id: `eb-3`, nombre: `Frutos y Subproductos de La Sierra`, tipo: `Mixto Intercultural`, categoria: `Economía Circular y Subproductos`, municipio: `La Sierra`, entidadAcompana: `SENA`, participantes: [{ nombre: `Fabián Dorado`, rol: `Transformación` }, { nombre: `Sandra Majín`, rol: `Trazabilidad` }] },
+            { id: `eb-4`, nombre: `Artesanías Las Carmelitas`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Timbío`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Alicia Velasco`, rol: `Artesana` }, { nombre: `Paola Hurtado`, rol: `Ventas` }] },
+            { id: `eb-5`, nombre: `Bebidas Ancestrales del Sur`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `El Bordo (Patía)`, entidadAcompana: `Misión ONU`, participantes: [{ nombre: `Marleny Riascos`, rol: `Sabedora` }, { nombre: `Jhonny Montaño`, rol: `Logística` }] }
+          ],
+          salasTematicas: {
+            salaA: { titulo: `Caso de Éxito: Formalización sanitaria de asociación alimentaria rural`, liderComunitario: `Asociación Dulce Vivir (Patía)`, moderadorExperto: `Danilo Reinaldo Vivas (FNC)`, duracion: `30 min`, ubicacion: `Salón 1 — Centro Regional`, capacidad: 40 },
+            salaB: { titulo: `Requisitos INVIMA, BMP y caracterización de emprendimientos`, liderComunitario: `Comité Agroindustrial Patía – La Sierra`, moderadorExperto: `Jonathan Bermúdez (Especialista INVIMA)`, duracion: `30 min`, ubicacion: `Salón 2 — Sala Múltiple`, capacidad: 50 }
+          },
+          cronograma: createBaseCronograma(`INVIMA y requisitos BMP`, `Asociación Dulce Vivir`, `Danilo Vivas (FNC)`, `Jonathan Bermúdez (INVIMA)`),
+          checklist: createBaseChecklist(`El Bordo (Patía)`, `INVIMA y requisitos BMP`),
+          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 30, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 12, esEspacioAbierto: true }
+        },
+        santander: {
+          id: `santander`,
+          nombre: `Santander de Quilichao`,
+          encuentroNum: `IX Encuentro`,
+          fecha: `2027-09-24`,
+          fechaDisplay: `24 de septiembre de 2027`,
+          mesIndex: 8,
+          sedeFisica: `Instalaciones "La Casona" SENA Santander de Quilichao`,
+          ejeCentral: `Ejemplos de vida · Transformación y Calidad`,
+          temaSalaB: `Formación en transformación, calidad, industrialización y subproductos`,
+          metaEmprendimientos: 50,
+          calcBaseMode: `registrados`,
+          aliados: [
+            { id: `as-1`, nombre: `UNAD`, representacion: `Carlos Andrés Rojas · Néstor Vallejo · CEAD Santander`, rol: `Co-organizador`, cupos: 14, asistentes: 12, estado: `Confirmado`, notas: `Coordinación general y registro QR` },
+            { id: `as-2`, nombre: `Comité de Cafeteros - FNC`, representacion: `Alejandra Buitrón · Marian Meneses · Gerardo Bonilla`, rol: `Co-organizador`, cupos: 10, asistentes: 8, estado: `Confirmado`, notas: `Logística de espacio y caficultores norte` },
+            { id: `as-3`, nombre: `SENA`, representacion: `Claudia Nieto · Jenny Navia · Mauricio Hoyos`, rol: `Co-organizador`, cupos: 12, asistentes: 10, estado: `Confirmado`, notas: `Anfitrión La Casona y asistencia de aprendices` },
+            { id: `as-4`, nombre: `Smurfit Westrock`, representacion: `Juan Camilo Garrido · Ana Gómez · Dixón Aranda`, rol: `Aliado técnico`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Acompañamiento a stands del norte del Cauca` },
+            { id: `as-5`, nombre: `Fundación Colombina`, representacion: `Orquesta Fundación Tinka — Colombina S.A.`, rol: `Apoyo logístico / Cultural`, cupos: 16, asistentes: 14, estado: `Confirmado`, notas: `Presentación cultural de apertura` },
+            { id: `as-6`, nombre: `Misión ONU`, representacion: `Fernando Madrilejos · Equipo Norte Cauca`, rol: `Acompañante / Verificación`, cupos: 4, asistentes: 4, estado: `Confirmado`, notas: `Visibilización y redes de paz` },
+            { id: `as-7`, nombre: `Emcaservicios`, representacion: `Equipo Técnico Zona Norte`, rol: `Aliado técnico`, cupos: 5, asistentes: 4, estado: `En gestión`, notas: `Hidratación y apoyo logístico` },
+            { id: `as-8`, nombre: `Ejército Nacional`, representacion: `Unidad de Acción Integral Norte del Cauca`, rol: `Apoyo logístico / Cultural`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Acompañamiento y sonido` }
+          ],
+          emprendimientos: [
+            { id: `es-1`, nombre: `Hilos Con Historia`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Santander de Quilichao`, entidadAcompana: `SENA`, participantes: [{ nombre: `Margarita Herrera Vargas`, rol: `Líder textil` }, { nombre: `Yohana Hernández`, rol: `Diseño` }] },
+            { id: `es-2`, nombre: `Apiario Las Reinas`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Caldono`, entidadAcompana: `SENA`, participantes: [{ nombre: `Nellys Sofía Suárez Balanta`, rol: `Apicultora` }, { nombre: `Héctor Favio Dicué Rengifo`, rol: `Envasado` }] },
+            { id: `es-3`, nombre: `Multitienda Salud y Vida`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Caldono`, entidadAcompana: `SENA`, participantes: [{ nombre: `Flor Menza`, rol: `Coordinadora` }, { nombre: `Yamileth Orozco`, rol: `Promotora` }] },
+            { id: `es-4`, nombre: `La Casa del Violín Caucano`, tipo: `Social / Comunitario`, categoria: `Saberes Culturales y Educación`, municipio: `Santander de Quilichao`, entidadAcompana: `SENA`, participantes: [{ nombre: `María Deyanira Bocanegra`, rol: `Sabedora cultural` }, { nombre: `Diana Perlaza`, rol: `Gestión cultural` }] },
+            { id: `es-5`, nombre: `FUNTESU Tejidos en Mimbre`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Santander de Quilichao`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Edilma Zambrano`, rol: `Artesana` }, { nombre: `Keily Julieth Carrillo`, rol: `Tejido y ventas` }] },
+            { id: `es-6`, nombre: `Chips La Bendición`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Miranda`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Ángela María Riascos`, rol: `Transformación` }, { nombre: `Valerye Noriana Lozada`, rol: `Empaque` }] },
+            { id: `es-7`, nombre: `Cafinorte Especiales`, tipo: `Cafetero / Derivados`, categoria: `Café Especial y Derivados`, municipio: `Santander de Quilichao`, entidadAcompana: `Comité de Cafeteros - FNC`, participantes: [{ nombre: `Nelson Alirio López`, rol: `Catador` }, { nombre: `Alexis Riascos Montaño`, rol: `Tostión` }] },
+            { id: `es-8`, nombre: `Derivados y Subproductos del Café`, tipo: `Cafetero / Derivados`, categoria: `Economía Circular y Subproductos`, municipio: `Caldono`, entidadAcompana: `Ejército Nacional`, participantes: [{ nombre: `Elvia Rosales`, rol: `Innovación` }, { nombre: `Duván Zapata Gómez`, rol: `Abonos y derivados` }] }
+          ],
+          salasTematicas: {
+            salaA: { titulo: `Caso de Éxito: De la unidad familiar a la transformación asociativa`, liderComunitario: `Apiario Las Reinas y Hilos Con Historia`, moderadorExperto: `Carlos Andrés Rojas (UNAD Santander)`, duracion: `30 min`, ubicacion: `Salón La Casona 1`, capacidad: 60 },
+            salaB: { titulo: `Transformación, calidad, procesos y aprovechamiento de subproductos`, liderComunitario: `Colectivo Cafinorte y Derivados`, moderadorExperto: `Claudia Nieto (SENA) y H. Eduardo Ariza (UNAD)`, duracion: `30 min`, ubicacion: `Salón La Casona 2`, capacidad: 60 }
+          },
+          cronograma: createBaseCronograma(`Transformación y subproductos`, `Apiario Las Reinas`, `Carlos Andrés Rojas (UNAD)`, `Claudia Nieto (SENA)`),
+          checklist: createBaseChecklist(`Santander de Quilichao`, `Transformación y subproductos`),
+          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 40, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 10, esEspacioAbierto: true }
+        }
+      };
+    }
+
+    let appState = {
+      activeSedeId: `popayan`,
+      sedes: buildDefaultSedes()
+    };
+
+    let activeCheckPhase = `todas`;
+
+    /* =========================================================================
+       STATE PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    function updateSaveBadge(texto) {
+      const badge = document.getElementById(`save-status-badge`);
+      if (badge) badge.textContent = texto;
+    }
+
+    async function persistState() {
+      updateSaveBadge(`Guardando cambios…`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          updateSaveBadge(`Cambios guardados en sesión`);
+        } catch (err) {
+          console.warn(`Error al guardar estado:`, err);
+          updateSaveBadge(`Guardado local temporal`);
+        }
+      } else {
+        updateSaveBadge(`Modo vista local`);
+      }
+    }
+
+    function getActiveSede() {
+      return appState.sedes[appState.activeSedeId] || appState.sedes.popayan;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function uid(prefix) {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function showInlineMsg(elId, text, isError) {
+      const box = document.getElementById(elId);
+      if (!box) return;
+      box.textContent = text;
+      box.className = `inline-msg is-visible ${isError ? `is-error` : `is-success`}`;
+      clearTimeout(box._timer);
+      box._timer = setTimeout(function() {
+        box.classList.remove(`is-visible`);
+      }, 4500);
+    }
+
+    /* =========================================================================
+       NAVIGATION & SEDE SWITCHING
+       ========================================================================= */
+    function scrollToModule(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function seleccionarSede(sedeId) {
+      if (!appState.sedes[sedeId]) return;
+      appState.activeSedeId = sedeId;
+      cancelarEdicionAliado();
+      cancelarEdicionEmp();
+      cancelarEdicionMomento();
+      renderAll();
+      persistState();
+    }
+
+    function resetearSedeActual(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `¿Confirmar reinicio?`;
+        clearTimeout(btn._armTimer);
+        btn._armTimer = setTimeout(function() {
+          btn.dataset.armed = `false`;
+          btn.classList.remove(`is-armed`);
+          btn.textContent = `Restablecer sede`;
+        }, 4000);
+        return;
+      }
+      const defaults = buildDefaultSedes();
+      const id = appState.activeSedeId;
+      if (defaults[id]) {
+        appState.sedes[id] = cloneData(defaults[id]);
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `Restablecer sede`;
+      cancelarEdicionAliado();
+      cancelarEdicionEmp();
+      cancelarEdicionMomento();
+      renderAll();
+      persistState();
+    }
+
+    /* =========================================================================
+       RENDER HEADER, ALMANAC & TOP KPIs
+       ========================================================================= */
+    function renderAlmanacAndSedes() {
+      const cellsWrap = document.getElementById(`season-cells`);
+      const sedeBar = document.getElementById(`sede-bar`);
+      const activeSede = getActiveSede();
+
+      const peakMap = { 2: `popayan`, 5: `elbordo`, 8: `santander` };
+      const prepMonths = [1, 4, 7, 10]; // Feb, May, Ago, Nov (reunión aliados)
+
+      if (cellsWrap) {
+        cellsWrap.innerHTML = MESES_ES.map(function(m, idx) {
+          const peakSede = peakMap[idx];
+          if (peakSede) {
+            const isSel = peakSede === activeSede.id ? `is-active-sede` : ``;
+            const label = appState.sedes[peakSede].nombre;
+            return `<button type="button" class="season-cell is-peak ${isSel}" title="Cambiar a ${escapeHtml(label)}" onclick="seleccionarSede('${peakSede}')">${m}</button>`;
+          }
+          const isPrep = prepMonths.indexOf(idx) !== -1 ? `is-prep` : ``;
+          return `<span class="season-cell ${isPrep}">${m}</span>`;
+        }).join(``);
+      }
+
+      if (sedeBar) {
+        const order = [`popayan`, `elbordo`, `santander`];
+        sedeBar.innerHTML = order.map(function(id) {
+          const s = appState.sedes[id];
+          const isAct = id === activeSede.id ? `is-active` : ``;
+          const totalEmps = s.emprendimientos.length;
+          const confirmados = s.aliados.filter(function(a) { return a.estado === `Confirmado`; }).length;
+          return `
+            <button type="button" class="sede-btn ${isAct}" role="tab" aria-selected="${id === activeSede.id}" onclick="seleccionarSede('${id}')">
+              <span class="mono-label">${escapeHtml(s.encuentroNum)} · ${escapeHtml(s.fechaDisplay)}</span>
+              <span class="sede-btn-title">${escapeHtml(s.nombre)}</span>
+              <span class="sede-sub">${escapeHtml(s.sedeFisica)}</span>
+              <span class="sede-sub" style="margin-top: 4px;">${confirmados}/${s.aliados.length} aliados confirmados · ${totalEmps} stands caracterizados</span>
+            </button>
+          `;
+        }).join(``);
+      }
+    }
+
+    function computeMetrics(sede) {
+      const aliadosActivos = sede.aliados.filter(function(a) { return a.estado !== `No asiste`; });
+      const aliadosConfirmados = sede.aliados.filter(function(a) { return a.estado === `Confirmado`; });
+      const totalCuposAliados = aliadosActivos.reduce(function(acc, a) { return acc + (Number(a.cupos) || 0); }, 0);
+      const totalAsistentesAliados = aliadosActivos.reduce(function(acc, a) { return acc + (Number(a.asistentes) || 0); }, 0);
+
+      const numEmpsRegistrados = sede.emprendimientos.length;
+      const participantesEmpRegistrados = sede.emprendimientos.reduce(function(acc, e) {
+        return acc + (Array.isArray(e.participantes) ? e.participantes.length : 2);
+      }, 0);
+
+      const usarMeta = sede.calcBaseMode === `meta`;
+      const standsCalculados = usarMeta ? Math.max(0, Number(sede.metaEmprendimientos) || 0) : numEmpsRegistrados;
+      const avgPart = numEmpsRegistrados > 0 ? (participantesEmpRegistrados / numEmpsRegistrados) : 2;
+      const participantesEmpCalculados = usarMeta
+        ? Math.max(standsCalculados * 2, Math.round(standsCalculados * avgPart))
+        : participantesEmpRegistrados;
+
+      const p = sede.calcParams;
+      const publicoFlotante = Number(p.publicoFlotante) || 0;
+      const totalPersonas = totalAsistentesAliados + participantesEmpCalculados + publicoFlotante;
+
+      const mesasStands = standsCalculados * (Number(p.mesasPorStand) || 1);
+      const mesasTotales = mesasStands + (Number(p.mesasLogistica) || 0);
+
+      const sillasStands = Math.max(standsCalculados * (Number(p.sillasPorStand) || 2), participantesEmpCalculados);
+      const sillasAuditorio = totalAsistentesAliados + publicoFlotante;
+      const sillasTotales = sillasStands + sillasAuditorio;
+
+      const carpas = p.esEspacioAbierto ? Math.ceil(standsCalculados / 2) : 0;
+
+      const racionesBase = totalPersonas * (Number(p.refrigeriosPorPersona) || 1);
+      const factorCont = 1 + ((Number(p.contingenciaRefrigeriosPct) || 0) / 100);
+      const refrigeriosTotales = Math.ceil(racionesBase * factorCont);
+      const hidratacionLitros = Math.ceil(totalPersonas * 0.6 * factorCont);
+
+      const microfonosCentrales = 2;
+      const kitsSalas = 2; // Sala A + Sala B simultáneas
+      const proyectores = 3; // Tarima + Sala A + Sala B
+      const codigosQR = totalAsistentesAliados + participantesEmpCalculados;
+
+      const checkDone = sede.checklist.filter(function(c) { return c.estado === `completado`; }).length;
+      const checkTotal = sede.checklist.length;
+      const checkPct = checkTotal > 0 ? Math.round((checkDone / checkTotal) * 100) : 0;
+
+      return {
+        aliadosActivosCount: aliadosActivos.length,
+        aliadosConfirmadosCount: aliadosConfirmados.length,
+        totalCuposAliados,
+        totalAsistentesAliados,
+        numEmpsRegistrados,
+        participantesEmpRegistrados,
+        standsCalculados,
+        participantesEmpCalculados,
+        publicoFlotante,
+        totalPersonas,
+        mesasStands,
+        mesasTotales,
+        sillasStands,
+        sillasAuditorio,
+        sillasTotales,
+        carpas,
+        refrigeriosTotales,
+        hidratacionLitros,
+        microfonosCentrales,
+        kitsSalas,
+        proyectores,
+        codigosQR,
+        checkDone,
+        checkTotal,
+        checkPct
+      };
+    }
+
+    function renderTopKPIs() {
+      const container = document.getElementById(`top-kpi-grid`);
+      if (!container) return;
+      const sede = getActiveSede();
+      const m = computeMetrics(sede);
+
+      container.innerHTML = `
+        <div class="card is-leaf-highlight">
+          <span class="mono-label">Aforo Total Proyectado</span>
+          <div class="kpi-value">${m.totalPersonas}</div>
+          <div class="kpi-caption">${m.participantesEmpCalculados} emprendedores · ${m.totalAsistentesAliados} delegados · ${m.publicoFlotante} público</div>
+        </div>
+        <div class="card">
+          <span class="mono-label">Delegaciones Aliadas</span>
+          <div class="kpi-value">${m.aliadosConfirmadosCount} / ${sede.aliados.length}</div>
+          <div class="kpi-caption">${m.totalAsistentesAliados} asistentes en ${m.totalCuposAliados} cupos asignados</div>
+        </div>
+        <div class="card">
+          <span class="mono-label">Emprendimientos (Stands)</span>
+          <div class="kpi-value">${m.numEmpsRegistrados} / ${sede.metaEmprendimientos}</div>
+          <div class="kpi-caption">${m.participantesEmpRegistrados} participantes asignados (≥2 c/u)</div>
+        </div>
+        <div class="card">
+          <span class="mono-label">Alistamiento Operativo</span>
+          <div class="kpi-value">${m.checkPct}%</div>
+          <div class="kpi-caption">${m.checkDone} de ${m.checkTotal} tareas del checklist completadas</div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MODULE 1: ALIADOS (CRUD MANUAL)
+       ========================================================================= */
+    function renderAliados() {
+      const sede = getActiveSede();
+      const tbody = document.getElementById(`aliados-tbody`);
+      if (!tbody) return;
+
+      const q = (document.getElementById(`aliado-filtro-buscar`)?.value || ``).trim().toLowerCase();
+      const est = document.getElementById(`aliado-filtro-estado`)?.value || `Todos`;
+
+      const filtrados = sede.aliados.filter(function(a) {
+        const matchText = !q || a.nombre.toLowerCase().includes(q) || a.representacion.toLowerCase().includes(q) || a.rol.toLowerCase().includes(q);
+        const matchEst = est === `Todos` || a.estado === est;
+        return matchText && matchEst;
+      });
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">
+              No hay aliados que coincidan con el filtro actual. Agregue uno desde el panel izquierdo o limpie la búsqueda.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtrados.map(function(a) {
+          let tagClass = `tag-neutral`;
+          if (a.estado === `Confirmado`) tagClass = `tag-green`;
+          else if (a.estado === `En gestión` || a.estado === `Por confirmar`) tagClass = `tag-ochre`;
+          else if (a.estado === `No asiste`) tagClass = `tag-error`;
+
+          return `
+            <tr>
+              <td>
+                <div style="font-weight: 700; color: var(--on-surface);">${escapeHtml(a.nombre)}</div>
+                <div style="font-size: 0.85rem; color: var(--on-surface-variant);">${escapeHtml(a.representacion)}</div>
+                <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                  <span class="mono-label">${escapeHtml(a.rol)}</span>
+                  ${a.notas ? `<span style="font-size: 0.8rem; color: var(--tertiary);">· ${escapeHtml(a.notas)}</span>` : ``}
+                </div>
+              </td>
+              <td>
+                <div class="tabular-fig" style="font-size: 1.05rem;">${Number(a.asistentes) || 0} / ${Number(a.cupos) || 0}</div>
+                <div style="font-size: 0.78rem; color: var(--on-surface-variant);">asistentes / cupos</div>
+              </td>
+              <td>
+                <select aria-label="Cambiar estado de ${escapeHtml(a.nombre)}" onchange="cambiarEstadoAliado('${a.id}', this.value)" style="min-height: 36px; font-size: 0.82rem; padding: 4px 28px 4px 8px;">
+                  <option value="Confirmado" ${a.estado === `Confirmado` ? `selected` : ``}>Confirmado</option>
+                  <option value="En gestión" ${a.estado === `En gestión` ? `selected` : ``}>En gestión</option>
+                  <option value="Por confirmar" ${a.estado === `Por confirmar` ? `selected` : ``}>Por confirmar</option>
+                  <option value="No asiste" ${a.estado === `No asiste` ? `selected` : ``}>No asiste</option>
+                </select>
+                <div style="margin-top: 4px;"><span class="tag ${tagClass}">${escapeHtml(a.estado)}</span></div>
+              </td>
+              <td>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="editarAliado('${a.id}')">Editar</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="eliminarAliado('${a.id}', this)">Eliminar</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      syncInstitutionalDropdowns();
+    }
+
+    function guardarAliado(event) {
+      event.preventDefault();
+      const editId = document.getElementById(`aliado-edit-id`)?.value || ``;
+      const nombre = (document.getElementById(`aliado-nombre`)?.value || ``).trim();
+      const representacion = (document.getElementById(`aliado-representacion`)?.value || ``).trim();
+      const rol = document.getElementById(`aliado-rol`)?.value || `Co-organizador`;
+      const estado = document.getElementById(`aliado-estado`)?.value || `Confirmado`;
+      const cupos = Math.max(1, parseInt(document.getElementById(`aliado-cupos`)?.value || `1`, 10));
+      const asistentes = Math.max(0, parseInt(document.getElementById(`aliado-asistentes`)?.value || `0`, 10));
+      const notas = (document.getElementById(`aliado-notas`)?.value || ``).trim();
+
+      if (!nombre || !representacion) {
+        showInlineMsg(`aliado-msg`, `Ingrese el nombre de la institución y su representación o delegado responsable.`, true);
+        return;
+      }
+
+      const sede = getActiveSede();
+      if (editId) {
+        const idx = sede.aliados.findIndex(function(a) { return a.id === editId; });
+        if (idx !== -1) {
+          sede.aliados[idx] = { id: editId, nombre, representacion, rol, estado, cupos, asistentes, notas };
+          showInlineMsg(`aliado-msg`, `Aliado "${nombre}" actualizado correctamente.`, false);
+        }
+      } else {
+        sede.aliados.unshift({ id: uid(`al`), nombre, representacion, rol, estado, cupos, asistentes, notas });
+        showInlineMsg(`aliado-msg`, `Nuevo aliado "${nombre}" agregado al plan.`, false);
+      }
+
+      cancelarEdicionAliado(true);
+      renderAll();
+      persistState();
+    }
+
+    function editarAliado(id) {
+      const sede = getActiveSede();
+      const ally = sede.aliados.find(function(a) { return a.id === id; });
+      if (!ally) return;
+
+      document.getElementById(`aliado-edit-id`).value = ally.id;
+      document.getElementById(`aliado-nombre`).value = ally.nombre;
+      document.getElementById(`aliado-representacion`).value = ally.representacion;
+      document.getElementById(`aliado-rol`).value = ally.rol;
+      document.getElementById(`aliado-estado`).value = ally.estado;
+      document.getElementById(`aliado-cupos`).value = ally.cupos;
+      document.getElementById(`aliado-asistentes`).value = ally.asistentes;
+      document.getElementById(`aliado-notas`).value = ally.notas || ``;
+
+      document.getElementById(`aliado-form-title`).textContent = `Editando aliado: ${ally.nombre}`;
+      document.getElementById(`aliado-submit-btn`).textContent = `Actualizar aliado`;
+      document.getElementById(`aliado-cancel-btn`).style.display = `inline-flex`;
+      scrollToModule(`mod-aliados`);
+    }
+
+    function cancelarEdicionAliado(keepMsg) {
+      const form = document.getElementById(`aliado-form`);
+      if (form) form.reset();
+      const editInput = document.getElementById(`aliado-edit-id`);
+      if (editInput) editInput.value = ``;
+      const cuposInput = document.getElementById(`aliado-cupos`);
+      if (cuposInput) cuposInput.value = `4`;
+      const asistInput = document.getElementById(`aliado-asistentes`);
+      if (asistInput) asistInput.value = `4`;
+
+      const title = document.getElementById(`aliado-form-title`);
+      if (title) title.textContent = `Agregar nuevo aliado`;
+      const btn = document.getElementById(`aliado-submit-btn`);
+      if (btn) btn.textContent = `Guardar aliado`;
+      const cancel = document.getElementById(`aliado-cancel-btn`);
+      if (cancel) cancel.style.display = `none`;
+      if (!keepMsg) {
+        const msg = document.getElementById(`aliado-msg`);
+        if (msg) msg.classList.remove(`is-visible`);
+      }
+    }
+
+    function cambiarEstadoAliado(id, nuevoEstado) {
+      const sede = getActiveSede();
+      const ally = sede.aliados.find(function(a) { return a.id === id; });
+      if (!ally) return;
+      ally.estado = nuevoEstado;
+      renderAll();
+      persistState();
+    }
+
+    function eliminarAliado(id, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `¿Confirmar?`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `Eliminar`;
+          }
+        }, 3500);
+        return;
+      }
+      const sede = getActiveSede();
+      sede.aliados = sede.aliados.filter(function(a) { return a.id !== id; });
+      renderAll();
+      persistState();
+    }
+
+    function syncInstitutionalDropdowns() {
+      const sede = getActiveSede();
+      const baseEntities = [
+        `UNAD`, `Comité de Cafeteros - FNC`, `Smurfit Westrock`, `Fundación Colombina`,
+        `Misión ONU`, `Ejército Nacional`, `Emcaservicios`, `SENA`,
+        `Secretaría de Desarrollo Municipal`, `Expositores / Comunidad`, `Independiente`
+      ];
+      const allyNames = sede.aliados.map(function(a) { return a.nombre; });
+      const uniqueNames = [];
+      allyNames.concat(baseEntities).forEach(function(n) {
+        if (n && uniqueNames.indexOf(n) === -1) uniqueNames.push(n);
+      });
+
+      const empEntidad = document.getElementById(`emp-entidad`);
+      if (empEntidad) {
+        const prev = empEntidad.value;
+        empEntidad.innerHTML = uniqueNames.map(function(n) {
+          return `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`;
+        }).join(``);
+        if (prev && uniqueNames.indexOf(prev) !== -1) empEntidad.value = prev;
+      }
+
+      const checkResp = document.getElementById(`check-responsable`);
+      if (checkResp) {
+        const prevR = checkResp.value;
+        checkResp.innerHTML = uniqueNames.map(function(n) {
+          return `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`;
+        }).join(``);
+        if (prevR && uniqueNames.indexOf(prevR) !== -1) checkResp.value = prevR;
+      }
+
+      const checkFiltroResp = document.getElementById(`check-filtro-resp`);
+      if (checkFiltroResp) {
+        const prevF = checkFiltroResp.value || `Todos`;
+        checkFiltroResp.innerHTML = `<option value="Todos">Todos los responsables</option>` +
+          uniqueNames.map(function(n) {
+            return `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`;
+          }).join(``);
+        checkFiltroResp.value = (prevF === `Todos` || uniqueNames.indexOf(prevF) !== -1) ? prevF : `Todos`;
+      }
+    }
+
+    /* =========================================================================
+       MODULE 2: EMPRENDIMIENTOS (CONFIGURABLE + MIN 2 PARTICIPANTS)
+       ========================================================================= */
+    let formParticipantesTemp = [
+      { nombre: ``, rol: `Representante 1` },
+      { nombre: ``, rol: `Representante 2` }
+    ];
+
+    function renderFormParticipantes() {
+      const wrap = document.getElementById(`emp-participants-inputs`);
+      if (!wrap) return;
+
+      wrap.innerHTML = formParticipantesTemp.map(function(p, i) {
+        const isRequired = i < 2;
+        return `
+          <div class="participant-row">
+            <div class="form-field">
+              <label for="part-nom-${i}">Participante ${i + 1} ${isRequired ? `<span class="req-mark">* obligatorio</span>` : `(adicional)`}</label>
+              <input type="text" id="part-nom-${i}" value="${escapeHtml(p.nombre)}" placeholder="Nombre completo" oninput="syncParticipanteTemp(${i}, 'nombre', this.value)">
+            </div>
+            <div class="form-field">
+              <label for="part-rol-${i}">Rol / contacto</label>
+              <input type="text" id="part-rol-${i}" value="${escapeHtml(p.rol)}" placeholder="Ej. Producción / Cel." oninput="syncParticipanteTemp(${i}, 'rol', this.value)">
+            </div>
+            <div>
+              ${i >= 2 ? `<button type="button" class="btn btn-danger btn-sm" onclick="quitarParticipanteTemp(${i})" aria-label="Quitar participante ${i + 1}">Quitar</button>` : `<span class="tag tag-green" style="margin-bottom: 6px;">Fijo</span>`}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function syncParticipanteTemp(idx, field, val) {
+      if (!formParticipantesTemp[idx]) return;
+      formParticipantesTemp[idx][field] = val;
+    }
+
+    function agregarFilaParticipanteForm() {
+      formParticipantesTemp.push({ nombre: ``, rol: `Apoyo stand` });
+      renderFormParticipantes();
+    }
+
+    function quitarParticipanteTemp(idx) {
+      if (formParticipantesTemp.length <= 2) return;
+      formParticipantesTemp.splice(idx, 1);
+      renderFormParticipantes();
+    }
+
+    function actualizarMetaStands(val) {
+      const sede = getActiveSede();
+      const num = Math.max(1, Math.min(150, parseInt(val || `1`, 10)));
+      sede.metaEmprendimientos = num;
+      renderEmprendimientoHeaderStats();
+      renderTopKPIs();
+      renderCalculadora();
+      persistState();
+    }
+
+    function ajustarMetaStands(delta) {
+      const sede = getActiveSede();
+      const nuevo = Math.max(1, Math.min(150, (Number(sede.metaEmprendimientos) || 1) + delta));
+      sede.metaEmprendimientos = nuevo;
+      const input = document.getElementById(`meta-stands-input`);
+      if (input) input.value = nuevo;
+      renderEmprendimientoHeaderStats();
+      renderTopKPIs();
+      renderCalculadora();
+      persistState();
+    }
+
+    function cambiarModoCalculoStands(modo) {
+      const sede = getActiveSede();
+      sede.calcBaseMode = modo === `meta` ? `meta` : `registrados`;
+      renderTopKPIs();
+      renderCalculadora();
+      persistState();
+    }
+
+    function renderEmprendimientoHeaderStats() {
+      const sede = getActiveSede();
+      const metaInput = document.getElementById(`meta-stands-input`);
+      if (metaInput) metaInput.value = sede.metaEmprendimientos;
+      const modoSel = document.getElementById(`calc-base-modo`);
+      if (modoSel) modoSel.value = sede.calcBaseMode || `registrados`;
+
+      const regCount = sede.emprendimientos.length;
+      const meta = Math.max(1, Number(sede.metaEmprendimientos) || 1);
+      const pct = Math.min(100, Math.round((regCount / meta) * 100));
+      const totalParts = sede.emprendimientos.reduce(function(acc, e) {
+        return acc + (Array.isArray(e.participantes) ? e.participantes.length : 2);
+      }, 0);
+
+      const covText = document.getElementById(`emp-coverage-text`);
+      if (covText) covText.textContent = `${regCount} / ${meta} stands (${pct}%)`;
+      const covBar = document.getElementById(`emp-coverage-bar`);
+      if (covBar) covBar.style.width = `${pct}%`;
+      const partSum = document.getElementById(`emp-participants-summary`);
+      if (partSum) partSum.textContent = `${totalParts} participantes asignados (promedio ${(regCount ? (totalParts / regCount).toFixed(1) : `2.0`)} por stand)`;
+    }
+
+    function renderEmprendimientos() {
+      renderEmprendimientoHeaderStats();
+      const sede = getActiveSede();
+      const grid = document.getElementById(`emp-cards-grid`);
+      if (!grid) return;
+
+      const q = (document.getElementById(`emp-filtro-buscar`)?.value || ``).trim().toLowerCase();
+      const fTipo = document.getElementById(`emp-filtro-tipo`)?.value || `Todos`;
+      const fCat = document.getElementById(`emp-filtro-cat`)?.value || `Todas`;
+
+      const lista = sede.emprendimientos.filter(function(e) {
+        const partText = (e.participantes || []).map(function(p) { return p.nombre; }).join(` `).toLowerCase();
+        const matchQ = !q || e.nombre.toLowerCase().includes(q) || e.municipio.toLowerCase().includes(q) || partText.includes(q);
+        const matchT = fTipo === `Todos` || e.tipo === fTipo;
+        const matchC = fCat === `Todas` || e.categoria === fCat;
+        return matchQ && matchT && matchC;
+      });
+
+      if (lista.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>No hay emprendimientos para este criterio</h3>
+            <p style="color: var(--on-surface-variant);">Registre un nuevo emprendimiento con mínimo 2 participantes en el formulario lateral o ajuste los filtros de búsqueda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = lista.map(function(e) {
+        const tipoTag = e.tipo.indexOf(`Cafetero`) !== -1 ? `tag-ochre` : `tag-green`;
+        const parts = e.participantes || [];
+        return `
+          <article class="emp-card">
+            <div class="emp-card-head">
+              <div>
+                <span class="tag ${tipoTag}">${escapeHtml(e.tipo)}</span>
+                <h3 style="margin-top: 6px;">${escapeHtml(e.nombre)}</h3>
+              </div>
+              <span class="tag tag-neutral">${parts.length} part.</span>
+            </div>
+
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant); display: flex; flex-wrap: wrap; gap: 6px;">
+              <strong>${escapeHtml(e.categoria)}</strong> ·
+              <span>${escapeHtml(e.municipio)}</span> ·
+              <span style="color: var(--tertiary);">Acompaña: ${escapeHtml(e.entidadAcompana)}</span>
+            </div>
+
+            <div class="emp-participants-list">
+              <span class="mono-label" style="font-size: 0.68rem;">Participantes asignados (obligatorio ≥ 2)</span>
+              ${parts.map(function(p, idx) {
+                return `<div><strong>${idx + 1}.</strong> ${escapeHtml(p.nombre)} ${p.rol ? `<span style="color: var(--on-surface-variant);">— ${escapeHtml(p.rol)}</span>` : ``}</div>`;
+              }).join(``)}
+            </div>
+
+            <div class="btn-row" style="margin-top: auto; padding-top: 4px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="editarEmprendimiento('${e.id}')">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarEmprendimiento('${e.id}', this)">Eliminar</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function guardarEmprendimiento(event) {
+      event.preventDefault();
+      const editId = document.getElementById(`emp-edit-id`)?.value || ``;
+      const nombre = (document.getElementById(`emp-nombre`)?.value || ``).trim();
+      const tipo = document.getElementById(`emp-tipo`)?.value || `Social / Comunitario`;
+      const categoria = document.getElementById(`emp-categoria`)?.value || `Agroindustria y Alimentos`;
+      const municipio = document.getElementById(`emp-municipio`)?.value || `Popayán`;
+      const entidadAcompana = document.getElementById(`emp-entidad`)?.value || `UNAD`;
+
+      if (!nombre) {
+        showInlineMsg(`emp-msg`, `Escriba el nombre del emprendimiento o experiencia social.`, true);
+        return;
+      }
+
+      const limpios = formParticipantesTemp
+        .map(function(p) { return { nombre: (p.nombre || ``).trim(), rol: (p.rol || ``).trim() }; })
+        .filter(function(p) { return p.nombre.length > 0; });
+
+      if (limpios.length < 2) {
+        showInlineMsg(`emp-msg`, `Cada emprendimiento requiere al menos 2 participantes obligatorios con nombre completo.`, true);
+        return;
+      }
+
+      const sede = getActiveSede();
+      const payload = {
+        id: editId || uid(`em`),
+        nombre,
+        tipo,
+        categoria,
+        municipio,
+        entidadAcompana,
+        participantes: limpios
+      };
+
+      if (editId) {
+        const idx = sede.emprendimientos.findIndex(function(e) { return e.id === editId; });
+        if (idx !== -1) sede.emprendimientos[idx] = payload;
+        showInlineMsg(`emp-msg`, `Emprendimiento "${nombre}" actualizado (${limpios.length} participantes).`, false);
+      } else {
+        sede.emprendimientos.unshift(payload);
+        showInlineMsg(`emp-msg`, `Emprendimiento "${nombre}" agregado con ${limpios.length} participantes.`, false);
+      }
+
+      cancelarEdicionEmp(true);
+      renderAll();
+      persistState();
+    }
+
+    function editarEmprendimiento(id) {
+      const sede = getActiveSede();
+      const emp = sede.emprendimientos.find(function(e) { return e.id === id; });
+      if (!emp) return;
+
+      document.getElementById(`emp-edit-id`).value = emp.id;
+      document.getElementById(`emp-nombre`).value = emp.nombre;
+      document.getElementById(`emp-tipo`).value = emp.tipo;
+      document.getElementById(`emp-categoria`).value = emp.categoria;
+      document.getElementById(`emp-municipio`).value = emp.municipio;
+      document.getElementById(`emp-entidad`).value = emp.entidadAcompana;
+
+      formParticipantesTemp = cloneData(emp.participantes && emp.participantes.length >= 2
+        ? emp.participantes
+        : [{ nombre: ``, rol: `Representante 1` }, { nombre: ``, rol: `Representante 2` }]);
+      renderFormParticipantes();
+
+      document.getElementById(`emp-form-title`).textContent = `Editando: ${emp.nombre}`;
+      document.getElementById(`emp-submit-btn`).textContent = `Actualizar emprendimiento`;
+      document.getElementById(`emp-cancel-btn`).style.display = `inline-flex`;
+      scrollToModule(`mod-emprendimientos`);
+    }
+
+    function cancelarEdicionEmp(keepMsg) {
+      const form = document.getElementById(`emp-form`);
+      if (form) form.reset();
+      const editInput = document.getElementById(`emp-edit-id`);
+      if (editInput) editInput.value = ``;
+      formParticipantesTemp = [
+        { nombre: ``, rol: `Representante 1` },
+        { nombre: ``, rol: `Representante 2` }
+      ];
+      renderFormParticipantes();
+      const title = document.getElementById(`emp-form-title`);
+      if (title) title.textContent = `Registrar emprendimiento`;
+      const btn = document.getElementById(`emp-submit-btn`);
+      if (btn) btn.textContent = `Guardar emprendimiento`;
+      const cancel = document.getElementById(`emp-cancel-btn`);
+      if (cancel) cancel.style.display = `none`;
+      if (!keepMsg) {
+        const msg = document.getElementById(`emp-msg`);
+        if (msg) msg.classList.remove(`is-visible`);
+      }
+    }
+
+    function eliminarEmprendimiento(id, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `¿Confirmar?`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `Eliminar`;
+          }
+        }, 3500);
+        return;
+      }
+      const sede = getActiveSede();
+      sede.emprendimientos = sede.emprendimientos.filter(function(e) { return e.id !== id; });
+      renderAll();
+      persistState();
+    }
+
+    function generarCuposRapidos(cantidad) {
+      const sede = getActiveSede();
+      const cats = [
+        `Café Especial y Derivados`, `Agroindustria y Alimentos`,
+        `Artesanías y Tejidos`, `Cosmética Natural y Bioactivos`,
+        `Economía Circular y Subproductos`
+      ];
+      const muns = [`Popayán`, `Timbío`, `Sotará`, `Cajibío`, `Caldono`, `Santander de Quilichao`, `El Bordo (Patía)`];
+      const baseIndex = sede.emprendimientos.length + 1;
+      for (let i = 0; i < cantidad; i++) {
+        const n = baseIndex + i;
+        const esCafe = n % 2 === 0;
+        sede.emprendimientos.push({
+          id: uid(`em`),
+          nombre: esCafe ? `Iniciativa Cafetera Territorial #${n}` : `Emprendimiento Comunitario #${n}`,
+          tipo: esCafe ? `Cafetero / Derivados` : `Social / Comunitario`,
+          categoria: cats[n % cats.length],
+          municipio: muns[n % muns.length],
+          entidadAcompana: esCafe ? `Comité de Cafeteros - FNC` : `UNAD`,
+          participantes: [
+            { nombre: `Delegado A Stand #${n}`, rol: `Expositor titular` },
+            { nombre: `Delegado B Stand #${n}`, rol: `Apoyo stand` }
+          ]
+        });
+      }
+      showInlineMsg(`emp-msg`, `Se agregaron ${cantidad} stands caracterizados (2 participantes c/u) al listado de ${sede.nombre}.`, false);
+      renderAll();
+      persistState();
+    }
+
+    /* =========================================================================
+       MODULE 3: CRONOGRAMA Y SALAS TEMÁTICAS SIMULTÁNEAS (30 MIN)
+       ========================================================================= */
+    function renderSalasTematicas() {
+      const sede = getActiveSede();
+      const sA = sede.salasTematicas.salaA;
+      const sB = sede.salasTematicas.salaB;
+
+      const setVal = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v || ``;
+      };
+      setVal(`salaA-titulo`, sA.titulo);
+      setVal(`salaA-lider`, sA.liderComunitario);
+      setVal(`salaA-moderador`, sA.moderadorExperto);
+      setVal(`salaA-ubicacion`, sA.ubicacion);
+      setVal(`salaA-capacidad`, sA.capacidad);
+
+      setVal(`salaB-titulo`, sB.titulo);
+      setVal(`salaB-lider`, sB.liderComunitario);
+      setVal(`salaB-moderador`, sB.moderadorExperto);
+      setVal(`salaB-ubicacion`, sB.ubicacion);
+      setVal(`salaB-capacidad`, sB.capacidad);
+    }
+
+    function actualizarSala(key) {
+      const sede = getActiveSede();
+      const sala = sede.salasTematicas[key];
+      if (!sala) return;
+      sala.titulo = document.getElementById(`${key}-titulo`)?.value || ``;
+      sala.liderComunitario = document.getElementById(`${key}-lider`)?.value || ``;
+      sala.moderadorExperto = document.getElementById(`${key}-moderador`)?.value || ``;
+      sala.ubicacion = document.getElementById(`${key}-ubicacion`)?.value || ``;
+      sala.capacidad = parseInt(document.getElementById(`${key}-capacidad`)?.value || `40`, 10);
+      persistState();
+    }
+
+    function renderCronograma() {
+      renderSalasTematicas();
+      const sede = getActiveSede();
+      const list = document.getElementById(`timeline-list`);
+      if (!list) return;
+
+      const ordenados = cloneData(sede.cronograma).sort(function(a, b) {
+        return (a.horaInicio || ``).localeCompare(b.horaInicio || ``);
+      });
+
+      if (ordenados.length === 0) {
+        list.innerHTML = `<div class="empty-state"><h3>Agenda sin momentos</h3><p>Agregue los momentos del evento desde el formulario lateral.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = ordenados.map(function(m) {
+        const isSalas = m.tipo.indexOf(`Salas temáticas`) !== -1;
+        const tagClass = isSalas ? `tag-green` : (m.tipo === `Actos culturales` ? `tag-ochre` : `tag-neutral`);
+        return `
+          <article class="timeline-item ${isSalas ? `is-salas` : ``}">
+            <div>
+              <div class="timeline-time">${escapeHtml(m.horaInicio)} – ${escapeHtml(m.horaFin)}</div>
+              <span class="tag ${tagClass}" style="margin-top: 6px;">${escapeHtml(m.tipo)}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <h3>${escapeHtml(m.momento)}</h3>
+              <div style="font-size: 0.85rem; color: var(--tertiary); font-weight: 600;">
+                ${escapeHtml(m.responsable)} ${m.lugar ? `· ${escapeHtml(m.lugar)}` : ``}
+              </div>
+              ${m.descripcion ? `<p style="font-size: 0.9rem; color: var(--on-surface-variant);">${escapeHtml(m.descripcion)}</p>` : ``}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="editarMomento('${m.id}')">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarMomento('${m.id}', this)">Eliminar</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function guardarMomento(event) {
+      event.preventDefault();
+      const editId = document.getElementById(`crono-edit-id`)?.value || ``;
+      const horaInicio = document.getElementById(`crono-inicio`)?.value || `08:00`;
+      const horaFin = document.getElementById(`crono-fin`)?.value || `08:30`;
+      const momento = (document.getElementById(`crono-momento`)?.value || ``).trim();
+      const tipo = document.getElementById(`crono-tipo`)?.value || `Bienvenida`;
+      const lugar = (document.getElementById(`crono-lugar`)?.value || ``).trim();
+      const responsable = (document.getElementById(`crono-responsable`)?.value || ``).trim();
+      const descripcion = (document.getElementById(`crono-desc`)?.value || ``).trim();
+
+      if (!momento) {
+        showInlineMsg(`crono-msg`, `Escriba el nombre del momento o actividad de la agenda.`, true);
+        return;
+      }
+
+      const sede = getActiveSede();
+      const payload = { id: editId || uid(`cr`), horaInicio, horaFin, momento, tipo, lugar, responsable: responsable || `Equipo organizador`, descripcion };
+
+      if (editId) {
+        const idx = sede.cronograma.findIndex(function(c) { return c.id === editId; });
+        if (idx !== -1) sede.cronograma[idx] = payload;
+        showInlineMsg(`crono-msg`, `Momento actualizado en el cronograma.`, false);
+      } else {
+        sede.cronograma.push(payload);
+        showInlineMsg(`crono-msg`, `Momento añadido al cronograma de ${sede.nombre}.`, false);
+      }
+
+      cancelarEdicionMomento(true);
+      renderCronograma();
+      persistState();
+    }
+
+    function editarMomento(id) {
+      const sede = getActiveSede();
+      const m = sede.cronograma.find(function(c) { return c.id === id; });
+      if (!m) return;
+      document.getElementById(`crono-edit-id`).value = m.id;
+      document.getElementById(`crono-inicio`).value = m.horaInicio;
+      document.getElementById(`crono-fin`).value = m.horaFin;
+      document.getElementById(`crono-momento`).value = m.momento;
+      document.getElementById(`crono-tipo`).value = m.tipo;
+      document.getElementById(`crono-lugar`).value = m.lugar || ``;
+      document.getElementById(`crono-responsable`).value = m.responsable || ``;
+      document.getElementById(`crono-desc`).value = m.descripcion || ``;
+
+      document.getElementById(`crono-form-title`).textContent = `Editando momento`;
+      document.getElementById(`crono-submit-btn`).textContent = `Actualizar momento`;
+      document.getElementById(`crono-cancel-btn`).style.display = `inline-flex`;
+    }
+
+    function cancelarEdicionMomento(keepMsg) {
+      const form = document.getElementById(`crono-form`);
+      if (form) form.reset();
+      const editInput = document.getElementById(`crono-edit-id`);
+      if (editInput) editInput.value = ``;
+      const title = document.getElementById(`crono-form-title`);
+      if (title) title.textContent = `Agregar momento a la agenda`;
+      const btn = document.getElementById(`crono-submit-btn`);
+      if (btn) btn.textContent = `Guardar momento`;
+      const cancel = document.getElementById(`crono-cancel-btn`);
+      if (cancel) cancel.style.display = `none`;
+      if (!keepMsg) {
+        const msg = document.getElementById(`crono-msg`);
+        if (msg) msg.classList.remove(`is-visible`);
+      }
+    }
+
+    function eliminarMomento(id, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `¿Confirmar?`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `Eliminar`;
+          }
+        }, 3500);
+        return;
+      }
+      const sede = getActiveSede();
+      sede.cronograma = sede.cronograma.filter(function(c) { return c.id !== id; });
+      renderCronograma();
+      persistState();
+    }
+
+    /* =========================================================================
+       MODULE 4: CHECKLIST OPERATIVO PARAMETRIZADO
+       ========================================================================= */
+    function setChecklistPhase(phase) {
+      activeCheckPhase = phase;
+      const tabs = document.querySelectorAll(`#check-phase-tabs .phase-pill`);
+      const map = { todas: 0, antes: 1, durante: 2, despues: 3 };
+      tabs.forEach(function(t, idx) {
+        t.classList.toggle(`is-active`, map[phase] === idx);
+      });
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const sede = getActiveSede();
+      const list = document.getElementById(`check-list-items`);
+      if (!list) return;
+
+      const fResp = document.getElementById(`check-filtro-resp`)?.value || `Todos`;
+      const fEst = document.getElementById(`check-filtro-estado`)?.value || `Todos`;
+
+      const doneTotal = sede.checklist.filter(function(c) { return c.estado === `completado`; }).length;
+      const pct = sede.checklist.length ? Math.round((doneTotal / sede.checklist.length) * 100) : 0;
+      const pctEl = document.getElementById(`check-progress-pct`);
+      if (pctEl) pctEl.textContent = `${pct}% (${doneTotal}/${sede.checklist.length})`;
+      const barEl = document.getElementById(`check-progress-bar`);
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const filtradas = sede.checklist.filter(function(c) {
+        const matchPh = activeCheckPhase === `todas` || c.fase === activeCheckPhase;
+        const matchR = fResp === `Todos` || c.responsable === fResp;
+        const matchE = fEst === `Todos` || c.estado === fEst;
+        return matchPh && matchR && matchE;
+      });
+
+      if (filtradas.length === 0) {
+        list.innerHTML = `<div class="empty-state"><h3>Sin tareas en este filtro</h3><p>Agregue una nueva tarea operativa o cambie los filtros activos.</p></div>`;
+        return;
+      }
+
+      const faseLabel = { antes: `Antes`, durante: `Durante`, despues: `Después` };
+      list.innerHTML = filtradas.map(function(c) {
+        const isDone = c.estado === `completado`;
+        const prioClass = c.prioridad === `Alta` ? `tag-ochre` : `tag-neutral`;
+        const phaseClass = c.fase === `durante` ? `tag-green` : `tag-neutral`;
+
+        return `
+          <div class="check-row ${isDone ? `is-done` : ``}">
+            <input type="checkbox" ${isDone ? `checked` : ``} aria-label="Marcar tarea ${escapeHtml(c.tarea)}" onchange="toggleChecklistItem('${c.id}', this.checked)">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div class="check-title" style="font-weight: 700;">${escapeHtml(c.tarea)}</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <span class="tag ${phaseClass}">${faseLabel[c.fase] || c.fase}</span>
+                <span class="tag ${prioClass}">Prioridad ${escapeHtml(c.prioridad)}</span>
+                <span class="mono-label">Resp: ${escapeHtml(c.responsable)}</span>
+              </div>
+            </div>
+            <div class="btn-row check-row-actions">
+              <select aria-label="Estado de tarea" onchange="cambiarEstadoChecklist('${c.id}', this.value)" style="min-height: 36px; font-size: 0.82rem; padding: 4px 26px 4px 8px; width: auto;">
+                <option value="pendiente" ${c.estado === `pendiente` ? `selected` : ``}>Pendiente</option>
+                <option value="progreso" ${c.estado === `progreso` ? `selected` : ``}>En progreso</option>
+                <option value="completado" ${c.estado === `completado` ? `selected` : ``}>Completado</option>
+              </select>
+              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarChecklistItem('${c.id}', this)">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleChecklistItem(id, checked) {
+      const sede = getActiveSede();
+      const item = sede.checklist.find(function(c) { return c.id === id; });
+      if (!item) return;
+      item.estado = checked ? `completado` : `pendiente`;
+      renderTopKPIs();
+      renderChecklist();
+      persistState();
+    }
+
+    function cambiarEstadoChecklist(id, estado) {
+      const sede = getActiveSede();
+      const item = sede.checklist.find(function(c) { return c.id === id; });
+      if (!item) return;
+      item.estado = estado;
+      renderTopKPIs();
+      renderChecklist();
+      persistState();
+    }
+
+    function guardarTareaChecklist(event) {
+      event.preventDefault();
+      const tarea = (document.getElementById(`check-tarea`)?.value || ``).trim();
+      const fase = document.getElementById(`check-fase`)?.value || `durante`;
+      const prioridad = document.getElementById(`check-prioridad`)?.value || `Media`;
+      const responsable = document.getElementById(`check-responsable`)?.value || `UNAD`;
+
+      if (!tarea) {
+        showInlineMsg(`check-msg`, `Escriba la descripción de la tarea operativa.`, true);
+        return;
+      }
+
+      const sede = getActiveSede();
+      sede.checklist.unshift({
+        id: uid(`chk`),
+        fase,
+        tarea,
+        responsable,
+        prioridad,
+        estado: `pendiente`
+      });
+
+      const tareaInput = document.getElementById(`check-tarea`);
+      if (tareaInput) tareaInput.value = ``;
+      showInlineMsg(`check-msg`, `Tarea asignada a ${responsable} en fase "${fase}".`, false);
+      renderTopKPIs();
+      renderChecklist();
+      persistState();
+    }
+
+    function eliminarChecklistItem(id, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `¿Confirmar?`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `Eliminar`;
+          }
+        }, 3500);
+        return;
+      }
+      const sede = getActiveSede();
+      sede.checklist = sede.checklist.filter(function(c) { return c.id !== id; });
+      renderTopKPIs();
+      renderChecklist();
+      persistState();
+    }
+
+    /* =========================================================================
+       MODULE 5: CALCULADORA DE RECURSOS E INSUMOS EN TIEMPO REAL
+       ========================================================================= */
+    function renderCalcInputs() {
+      const p = getActiveSede().calcParams;
+      const setV = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setV(`param-mesas-stand`, p.mesasPorStand);
+      setV(`param-sillas-stand`, p.sillasPorStand);
+      setV(`param-mesas-log`, p.mesasLogistica);
+      setV(`param-publico`, p.publicoFlotante);
+      setV(`param-ref-persona`, p.refrigeriosPorPersona);
+      setV(`param-contingencia`, p.contingenciaRefrigeriosPct);
+      const cb = document.getElementById(`param-espacio-abierto`);
+      if (cb) cb.checked = Boolean(p.esEspacioAbierto);
+    }
+
+    function actualizarParamCalc() {
+      const sede = getActiveSede();
+      const p = sede.calcParams;
+      p.mesasPorStand = Math.max(1, parseInt(document.getElementById(`param-mesas-stand`)?.value || `1`, 10));
+      p.sillasPorStand = Math.max(2, parseInt(document.getElementById(`param-sillas-stand`)?.value || `2`, 10));
+      p.mesasLogistica = Math.max(0, parseInt(document.getElementById(`param-mesas-log`)?.value || `0`, 10));
+      p.publicoFlotante = Math.max(0, parseInt(document.getElementById(`param-publico`)?.value || `0`, 10));
+      p.refrigeriosPorPersona = Math.max(1, parseInt(document.getElementById(`param-ref-persona`)?.value || `1`, 10));
+      p.contingenciaRefrigeriosPct = Math.max(0, parseInt(document.getElementById(`param-contingencia`)?.value || `0`, 10));
+      p.esEspacioAbierto = Boolean(document.getElementById(`param-espacio-abierto`)?.checked);
+
+      renderTopKPIs();
+      renderCalculadora();
+      persistState();
+    }
+
+    function renderCalculadora() {
+      renderCalcInputs();
+      const sede = getActiveSede();
+      const m = computeMetrics(sede);
+
+      const noteEl = document.getElementById(`calc-formula-note`);
+      if (noteEl) {
+        const modoTxt = sede.calcBaseMode === `meta` ? `Meta proyectada (${m.standsCalculados} stands)` : `Emprendimientos registrados (${m.standsCalculados} stands)`;
+        noteEl.innerHTML = `
+          <strong>Base activa:</strong> ${modoTxt} · ${m.aliadosActivosCount} aliados activos (${m.totalAsistentesAliados} delegados) · ${m.publicoFlotante} público flotante.
+        `;
+      }
+
+      const outEl = document.getElementById(`calc-output-cards`);
+      if (outEl) {
+        outEl.innerHTML = `
+          <div class="calc-card">
+            <span class="mono-label">Mobiliario de Stands y Salas</span>
+            <div class="kpi-value">${m.mesasTotales} mesas · ${m.sillasTotales} sillas</div>
+            <div class="calc-breakdown">
+              <span>• ${m.mesasStands} mesas para stands + ${sede.calcParams.mesasLogistica} mesas registro/salas</span>
+              <span>• ${m.sillasStands} sillas expositores + ${m.sillasAuditorio} sillas auditorio</span>
+              <span>• ${m.carpas > 0 ? `${m.carpas} carpas / toldos (aire libre)` : `0 carpas (sede cubierta)`}</span>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <span class="mono-label">Catering, Refrigerios e Hidratación</span>
+            <div class="kpi-value">${m.refrigeriosTotales} raciones</div>
+            <div class="calc-breakdown">
+              <span>• ${m.totalPersonas} asistentes totales × ${sede.calcParams.refrigeriosPorPersona} por jornada</span>
+              <span>• Incluye +${sede.calcParams.contingenciaRefrigeriosPct}% de margen de contingencia</span>
+              <span>• ${m.hidratacionLitros} L de hidratación recomendada</span>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <span class="mono-label">Sonido, Microfonía y Proyección</span>
+            <div class="kpi-value">${m.kitsSalas + 1} sistemas audio</div>
+            <div class="calc-breakdown">
+              <span>• 1 consola + cabinas zona central (${m.microfonosCentrales} micrófonos inalámbricos)</span>
+              <span>• ${m.kitsSalas} kits autónomos de audio (Salas A y B simultáneas)</span>
+              <span>• ${m.proyectores} videobeams / pantallas (central + 2 salas)</span>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <span class="mono-label">Acreditación QR y Constancias</span>
+            <div class="kpi-value">${m.codigosQR} QR / escarapelas</div>
+            <div class="calc-breakdown">
+              <span>• ${m.participantesEmpCalculados} QR individuales de emprendedores</span>
+              <span>• ${m.totalAsistentesAliados} QR para delegados institucionales</span>
+              <span>• Envío de constancias proyectado ≤ 5 días hábiles</span>
+            </div>
+          </div>
+        `;
+      }
+
+      renderSvgChart(sede, m);
+    }
+
+    function renderSvgChart(sede, m) {
+      const wrap = document.getElementById(`svg-viz-container`);
+      if (!wrap) return;
+
+      // Aggregate category counts
+      const catCounts = {};
+      sede.emprendimientos.forEach(function(e) {
+        catCounts[e.categoria] = (catCounts[e.categoria] || 0) + 1;
+      });
+      const catEntries = Object.keys(catCounts).map(function(k) {
+        return { label: k, value: catCounts[k] };
+      }).sort(function(a, b) { return b.value - a.value; });
+
+      const aforoBars = [
+        { label: `Emprendedores`, value: m.participantesEmpCalculados, color: `var(--data-1)` },
+        { label: `Delegados Aliados`, value: m.totalAsistentesAliados, color: `var(--data-2)` },
+        { label: `Público / SENA`, value: m.publicoFlotante, color: `var(--data-4)` }
+      ];
+      const maxAforo = Math.max(1, m.participantesEmpCalculados, m.totalAsistentesAliados, m.publicoFlotante);
+
+      const catMax = Math.max(1, catEntries.length ? catEntries[0].value : 1);
+      const colorsCat = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-4)`, `var(--secondary)`];
+
+      wrap.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-lg);">
+          <div>
+            <span class="mono-label" style="display: block; margin-bottom: 8px;">Composición del aforo (${m.totalPersonas} pers.)</span>
+            <svg viewBox="0 0 320 132" width="100%" height="132" role="img" aria-label="Gráfico de barras de composición del aforo">
+              ${aforoBars.map(function(b, idx) {
+                const y = 10 + idx * 40;
+                const w = Math.max(8, Math.round((b.value / maxAforo) * 180));
+                return `
+                  <text x="0" y="${y + 15}" fill="var(--on-surface)" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="600">${escapeHtml(b.label)}</text>
+                  <rect x="115" y="${y + 2}" width="${w}" height="18" rx="5" fill="${b.color}"></rect>
+                  <text x="${122 + w}" y="${y + 16}" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">${b.value}</text>
+                `;
+              }).join(``)}
+            </svg>
+          </div>
+
+          <div>
+            <span class="mono-label" style="display: block; margin-bottom: 8px;">Stands por categoría productiva (${sede.emprendimientos.length})</span>
+            ${catEntries.length === 0
+              ? `<p style="font-size: 0.85rem; color: var(--on-surface-variant);">Registre emprendimientos para visualizar su distribución.</p>`
+              : `<svg viewBox="0 0 340 ${Math.max(80, catEntries.length * 28 + 10)}" width="100%" height="${Math.max(80, catEntries.length * 28 + 10)}" role="img" aria-label="Stands por categoría productiva">
+                  ${catEntries.map(function(c, idx) {
+                    const y = 6 + idx * 27;
+                    const w = Math.max(8, Math.round((c.value / catMax) * 140));
+                    const col = colorsCat[idx % colorsCat.length];
+                    const shortLabel = c.label.length > 22 ? c.label.slice(0, 21) + `…` : c.label;
+                    return `
+                      <text x="0" y="${y + 14}" fill="var(--on-surface-variant)" font-family="Nunito Sans, sans-serif" font-size="11.5" font-weight="600">${escapeHtml(shortLabel)}</text>
+                      <rect x="165" y="${y + 2}" width="${w}" height="16" rx="4" fill="${col}"></rect>
+                      <text x="${171 + w}" y="${y + 14}" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11.5" font-weight="600">${c.value}</text>
+                    `;
+                  }).join(``)}
+                </svg>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       EXPORT CSV
+       ========================================================================= */
+    function exportarResumenCSV() {
+      const sede = getActiveSede();
+      const m = computeMetrics(sede);
+      const lines = [];
+      const esc = function(v) { return `"${String(v || ``).replace(/"/g, `""`)}"`; };
+
+      lines.push([`SEDE`, sede.nombre, sede.encuentroNum, sede.fechaDisplay, sede.sedeFisica].map(esc).join(`,`));
+      lines.push([`RESUMEN_INSUMOS`, `Aforo Total: ${m.totalPersonas}`, `Mesas: ${m.mesasTotales}`, `Sillas: ${m.sillasTotales}`, `Refrigerios: ${m.refrigeriosTotales}`, `Carpas: ${m.carpas}`, `Kits Audio: ${m.kitsSalas + 1}`, `Proyectores: ${m.proyectores}`].map(esc).join(`,`));
+      lines.push(``);
+      lines.push([`MODULO`, `NOMBRE`, `DETALLE_1`, `DETALLE_2`, `ESTADO_O_CONTEO`].map(esc).join(`,`));
+
+      sede.aliados.forEach(function(a) {
+        lines.push([`ALIADO`, a.nombre, a.representacion, `${a.asistentes}/${a.cupos} asistentes`, a.estado].map(esc).join(`,`));
+      });
+      sede.emprendimientos.forEach(function(e) {
+        const parts = (e.participantes || []).map(function(p) { return p.nombre; }).join(`; `);
+        lines.push([`EMPRENDIMIENTO`, e.nombre, `${e.tipo} - ${e.categoria}`, e.municipio, `${e.participantes.length} part: ${parts}`].map(esc).join(`,`));
+      });
+      sede.cronograma.forEach(function(c) {
+        lines.push([`CRONOGRAMA`, `${c.horaInicio}-${c.horaFin} ${c.momento}`, c.tipo, c.responsable, c.lugar].map(esc).join(`,`));
+      });
+      sede.checklist.forEach(function(k) {
+        lines.push([`CHECKLIST`, k.fase.toUpperCase(), k.tarea, k.responsable, k.estado].map(esc).join(`,`));
+      });
+
+      const csvContent = lines.join(`\n`);
+      const filename = `plan_encuentro_${sede.id}_2027.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* =========================================================================
+       MASTER RENDER & INIT
+       ========================================================================= */
+    function renderAll() {
+      renderAlmanacAndSedes();
+      renderTopKPIs();
+      renderAliados();
+      renderEmprendimientos();
+      renderCronograma();
+      renderChecklist();
+      renderCalculadora();
+    }
+
+    async function initApp() {
+      renderFormParticipantes();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.sedes && saved.activeSedeId) {
+            appState = saved;
+            updateSaveBadge(`Sesión restaurada`);
+          }
+        } catch (err) {
+          console.warn(`No se pudo restaurar el estado guardado:`, err);
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
