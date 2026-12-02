@@ -923,6 +923,167 @@
         scroll-behavior: auto !important;
       }
     }
+  
+    /* Refinamiento visual del planeador: preserva datos, eventos y almacenamiento. */
+    :root {
+      --background: #f3f5f1;
+      --surface-container-low: #ffffff;
+      --surface-container: #eef2eb;
+      --surface-container-high: #dfe7dc;
+      --on-surface: #23362d;
+      --on-surface-variant: #4b5d53;
+      --secondary: #52665b;
+      --outline: #a1afa3;
+      --outline-variant: #d6e1d7;
+      --primary: #265b43;
+      --primary-container: #e1f1e5;
+      --on-primary-container: #19472e;
+      --tertiary: #885b28;
+      --border-soft: 1px solid #dce5dc;
+      --surface-input: #fff;
+      --shadow-soft: 0 3px 12px rgb(26 54 39 / 0.05);
+      --shadow-soft-hover: 0 7px 22px rgb(26 54 39 / 0.10);
+      --font-headline: 'Nunito Sans', system-ui, sans-serif;
+      --display-size: clamp(1.85rem, 1.2rem + 1.7vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.1rem + .65vw, 1.7rem);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--background); }
+    .page-grid {
+      max-width: 1500px;
+      padding: clamp(16px, 3vw, 42px);
+      gap: 24px;
+    }
+    .hero-block {
+      border: var(--border-soft);
+      border-radius: 22px;
+      background: #fff;
+      padding: clamp(14px, 2.4vw, 30px);
+      box-shadow: var(--shadow-soft);
+      gap: 18px;
+    }
+    .hero-top-row {
+      background: linear-gradient(125deg, #153e2e 0%, #265b43 70%, #347455 100%);
+      border-radius: 16px;
+      padding: clamp(20px, 3.1vw, 38px);
+      gap: 20px;
+      align-items: center;
+    }
+    .hero-title-wrap { gap: 8px; }
+    .hero-top-row h1 { color: #fff; font-weight: 800; letter-spacing: -.025em; }
+    .hero-top-row .kicker { color: #f1d3a5; }
+    .hero-subtitle { color: #e3eee7; max-width: 75ch; }
+    .hero-actions { align-self: flex-start; }
+    .hero-actions .btn-secondary { background: #fff; color: #204b36; }
+    .hero-actions .btn-danger:not(.is-armed) { background: #fce9e5; }
+    .institutional-banner {
+      background: #fff;
+      border-color: #dce5dc;
+      gap: 10px;
+      padding: 10px;
+    }
+    .institutional-banner__logo {
+      height: 112px;
+      padding: 9px;
+      border: 1px solid #edf0ed;
+      border-radius: 10px;
+    }
+    .institutional-banner__logo img { max-width: 100%; max-height: 100%; }
+    .season-strip, .filter-bar { background: #f4f7f3; border: var(--border-soft); padding: 14px; }
+    .season-cells { gap: 6px; }
+    .season-cell { min-width: 35px; }
+    .sede-bar { gap: 12px; }
+    .sede-btn { border: var(--border-soft); background: #f5f8f4; padding: 16px 18px; }
+    .sede-btn.is-active { border-color: var(--primary); box-shadow: 0 5px 16px rgb(38 91 67 / 0.17); }
+    .jump-nav { gap: 8px; padding: 0; }
+    .jump-pill { background: #f5f8f4; border: var(--border-soft); border-radius: 9px; flex: 1 1 auto; justify-content: center; }
+    .jump-pill:hover { background: var(--primary-container); }
+    .jump-num { color: var(--primary); }
+    .kpi-grid { gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
+    .card, .form-panel, .emp-card, .sala-card, .calc-card, .chart-box {
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      border-radius: 14px;
+    }
+    .kpi-grid .card, .calc-card { border-top: 3px solid #91b29c; }
+    .kpi-grid .card.is-leaf-highlight { border-top-color: var(--primary); }
+    .kpi-value { font-weight: 800; letter-spacing: -.035em; }
+    .module-section {
+      border: var(--border-soft);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      padding: clamp(16px, 2.5vw, 30px);
+      gap: 22px;
+      scroll-margin-top: 20px;
+    }
+    .section-header { border-bottom: var(--border-soft); padding-bottom: 17px; }
+    .section-title-group { gap: 7px; }
+    .section-header .kicker { color: var(--primary); }
+    .section-desc { max-width: 90ch; }
+    .workspace-split { grid-template-columns: minmax(280px, .95fr) minmax(0, 2fr); gap: 20px; }
+    .form-panel { background: #f7f9f6; box-shadow: none; }
+    .form-panel-header { padding-bottom: 12px; border-bottom: var(--border-soft); }
+    .form-field { gap: 7px; }
+    input[type="text"], input[type="number"], input[type="time"], select, textarea { border-color: #c9d6cb; }
+    .btn { border-radius: 9px; }
+    .btn-secondary { border: 1px solid #d4e0d5; background: #eef3ed; }
+    .btn-primary { box-shadow: 0 2px 6px rgb(38 91 67 / .14); }
+    .table-wrap { padding: 0; border: var(--border-soft); background: #fff; border-radius: 12px; overflow-x: auto; }
+    th { background: #eaf1e9; color: #345544; padding: 13px 14px; border-bottom: 1px solid #d2dfd4; font-family: var(--font-body); font-size: .78rem; }
+    td { padding: 14px; vertical-align: middle; overflow-wrap: anywhere; }
+    tbody tr:nth-child(even) { background: #f7faf6; }
+    tbody tr:hover { background: #edf4ee; }
+    #mod-aliados .workspace-split { grid-template-columns: minmax(0, 1fr); }
+    #mod-aliados .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #mod-aliados .form-grid .is-full { grid-column: span 2; }
+    #mod-aliados .form-grid .is-full:last-child { grid-column: 1 / -1; }
+    #mod-aliados table { min-width: 760px; }
+    #mod-aliados th:first-child { width: 45%; }
+    #mod-aliados th:nth-child(2) { width: 15%; }
+    #mod-aliados th:nth-child(3) { width: 21%; }
+    #mod-aliados th:nth-child(4) { width: 19%; }
+    #aliados-tbody td:nth-child(3) select { min-width: 135px; }
+    #aliados-tbody td:last-child .btn-row { gap: 6px; }
+    .timeline-item, .check-row { background: #f7faf6; border: var(--border-soft); }
+    .timeline-item.is-salas { border-left: 4px solid var(--primary); background: #e8f3e9; }
+    .timeline-time { font-size: .9rem; color: var(--primary); }
+    .check-row.is-done { background: #eff6ef; }
+    .participant-box, .emp-participants-list { background: #eef4ed; }
+    .page-footer { padding: 16px 4px; }
+    @media (max-width: 1100px) {
+      .workspace-split { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 950px) {
+      .institutional-banner__logo { height: 100px; }
+      #mod-aliados .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #mod-aliados .form-grid .is-full { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: 12px; gap: 16px; }
+      .hero-block, .module-section { padding: 14px; border-radius: 15px; }
+      .hero-top-row { padding: 18px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { flex: 1 1 140px; }
+      .jump-pill { justify-content: flex-start; flex-basis: 100%; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-grid .card { padding: 12px; }
+      #mod-aliados .form-grid { grid-template-columns: 1fr; }
+      .filter-bar .form-field { max-width: none !important; flex-basis: 100%; }
+      .participant-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .institutional-banner__logo { height: 96px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body, .hero-block, .module-section { background: #fff; box-shadow: none; }
+      .hero-top-row { background: #fff; border: 1px solid #dce5dc; }
+      .hero-top-row h1, .hero-top-row .kicker, .hero-subtitle { color: #23362d; }
+      #mod-aliados table { min-width: 0; }
+      .table-wrap { overflow: visible; }
+    }
+
   </style>
 </head>
 <body>
@@ -954,11 +1115,11 @@
            Los demás logos corresponden a sus respectivas instituciones. -->
       <div class="institutional-banner" role="group" aria-label="Logotipos de instituciones aliadas e invitadas">
         <div class="institutional-banner__logo"><img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Logo_de_la_UNAD.svg" alt="UNAD" decoding="async" referrerpolicy="no-referrer"></div>
-        <div class="institutional-banner__logo"><img src="https://pbs.twimg.com/profile_images/1683189340392833037/ur1fL-9A.jpg" alt="Comité de Cafeteros del Cauca – FNC" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="institutional-banner__logo"><img src="https://www.procesionespopayan.com/thumb.php?far=TL&amp;id=605&amp;q=75&amp;w=960" onerror="this.onerror=null;this.src='https://pbs.twimg.com/profile_images/1683189340392833037/ur1fL-9A.jpg';" alt="Comité de Cafeteros del Cauca – FNC" decoding="async" referrerpolicy="no-referrer"></div>
         <div class="institutional-banner__logo"><img src="https://images.seeklogo.com/logo-png/66/1/smurfit-westrock-logo-png_seeklogo-660193.png" alt="Smurfit Westrock" decoding="async" referrerpolicy="no-referrer"></div>
         <div class="institutional-banner__logo"><img src="https://afecolombia.org/wp-content/uploads/2024/12/Fundaciones-AFE_Fundacion-Colombina-scaled.webp" alt="Fundación Colombina" decoding="async" referrerpolicy="no-referrer"></div>
-        <div class="institutional-banner__logo"><img src="https://pbs.twimg.com/profile_images/1603399918420463618/jVRCQAD8.jpg" alt="Misión de Verificación de las Naciones Unidas en Colombia" decoding="async" referrerpolicy="no-referrer"></div>
-        <div class="institutional-banner__logo"><img src="https://www.ejercito.mil.co/enio/recurso_user/img_contenido_pagina_web/800130633_4/603406/ejc2022.jpeg" alt="Ejército Nacional de Colombia" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="institutional-banner__logo"><img src="https://colombia.un.org/sites/default/files/styles/featured_image/public/2023-02/Vertical_nuevo_0.jpg?itok=eeTdC2zz" onerror="this.onerror=null;this.src='https://ingo.work/img/logos/unvmc.png';" alt="Misión de Verificación de las Naciones Unidas en Colombia" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="institutional-banner__logo"><img src="https://www.ejercito.mil.co/recurso_user/img_contenido_pagina_web/800130633_4/78408/029b7c6508cd04940e896dac0f45531f.jpg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/7/76/Escudo_Ej%C3%A9rcito_Colombiano.svg';" alt="Ejército Nacional de Colombia" decoding="async" referrerpolicy="no-referrer"></div>
         <div class="institutional-banner__logo"><img src="https://i1.sndcdn.com/artworks-3JJxkoDQpj9AzXAY-pe0tAg-t500x500.jpg" alt="Emcaservicios" decoding="async" referrerpolicy="no-referrer"></div>
         <div class="institutional-banner__logo"><img src="https://popayan.gov.co/SiteAssets/PopayanObservatorio/assets/img/LOGO-ALCALDIA-POPAYAN.png" alt="Alcaldía de Popayán – Secretaría de Desarrollo Municipal" decoding="async" referrerpolicy="no-referrer"></div>
       </div>
