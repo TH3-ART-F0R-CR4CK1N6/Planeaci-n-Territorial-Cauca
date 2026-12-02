@@ -297,7 +297,7 @@
     if(!localBeforeCloud)localBeforeCloud=previous;
     window.__plannerCloudMode=true;
     try {
-      appState=cloneData(data.data);
+      appState=normalizeLegacyPlan(cloneData(data.data));
       cancelarEdicionAliado(); cancelarEdicionEmp(); cancelarEdicionMomento(); renderAll();
     } catch(e) {
       appState=previous;renderAll();throw Error('No se pudo aplicar el respaldo.');
