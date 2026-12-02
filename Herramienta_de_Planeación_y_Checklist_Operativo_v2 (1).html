@@ -1784,7 +1784,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
               <input type="number" id="param-mesas-log" min="0" max="20" value="4" oninput="actualizarParamCalc()">
             </div>
             <div class="form-field">
-              <label for="param-publico">Público flotante / SENA</label>
+              <label for="param-publico">Público Flotante</label>
               <input type="number" id="param-publico" min="0" max="500" value="25" oninput="actualizarParamCalc()">
             </div>
             <div class="form-field">
@@ -1949,7 +1949,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
         { id: `chk-3`, fase: `antes`, tarea: `Confirmar apoyo de transporte comunitario y delegaciones rurales desde municipios`, responsable: `Comité de Cafeteros - FNC`, prioridad: `Alta`, estado: `pendiente` },
         { id: `chk-4`, fase: `antes`, tarea: `Generar códigos QR personales para marcación automática de ingreso y salida por bloque`, responsable: `UNAD`, prioridad: `Media`, estado: `pendiente` },
         { id: `chk-5`, fase: `antes`, tarea: `Confirmar moderador experto y comunidad líder para Sala A (Caso de Éxito) y Sala B (${temaSalaB})`, responsable: `Smurfit Westrock`, prioridad: `Alta`, estado: `progreso` },
-        { id: `chk-6`, fase: `durante`, tarea: `Recepción, montaje de stands (mesas, sillas, manteles) y verificación de 2 participantes por stand`, responsable: `SENA`, prioridad: `Alta`, estado: `pendiente` },
+        { id: `chk-6`, fase: `durante`, tarea: `Recepción, montaje de stands (mesas, sillas, manteles) y verificación de 2 participantes por stand`, responsable: `Por confirmar`, prioridad: `Alta`, estado: `pendiente` },
         { id: `chk-7`, fase: `durante`, tarea: `Instalación de sonido central, consola, 2 micrófonos inalámbricos y kits de audio para Salas A y B`, responsable: `Ejército Nacional`, prioridad: `Alta`, estado: `pendiente` },
         { id: `chk-8`, fase: `durante`, tarea: `Pruebas de videobeam, pantallas de proyección y puntos eléctricos en tarima y 2 salas temáticas`, responsable: `UNAD`, prioridad: `Alta`, estado: `pendiente` },
         { id: `chk-9`, fase: `durante`, tarea: `Distribución de catering, refrigerios AM/PM y puntos de hidratación para expositores y delegados`, responsable: `Emcaservicios`, prioridad: `Alta`, estado: `pendiente` },
@@ -1962,8 +1962,8 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
     function createBaseCronograma(temaSalaB, liderSalaA, modSalaA, modSalaB) {
       return [
-        { id: `cr-1`, horaInicio: `08:00`, horaFin: `08:30`, momento: `Llegada de delegaciones y montaje de stands`, tipo: `Registro / Logística`, lugar: `Zona de Stands y Acceso`, responsable: `UNAD · SENA · Expositores`, descripcion: `Acreditación con QR personal, asignación de stands y verificación de mínimo 2 participantes por emprendimiento.` },
-        { id: `cr-2`, horaInicio: `08:30`, horaFin: `09:30`, momento: `Bienvenida y Apertura Institucional`, tipo: `Bienvenida`, lugar: `Auditorio / Tarima Central`, responsable: `UNAD · Comité de Cafeteros - FNC · Aliados`, descripcion: `Himno Nacional, saludos de bienvenida (UNAD, FNC, Smurfit Westrock, Misión ONU, SENA, Secretarías Municipales) y encuadre de la jornada.` },
+        { id: `cr-1`, horaInicio: `08:00`, horaFin: `08:30`, momento: `Llegada de delegaciones y montaje de stands`, tipo: `Registro / Logística`, lugar: `Zona de Stands y Acceso`, responsable: `UNAD · Expositores · Apoyo logístico por confirmar`, descripcion: `Acreditación con QR personal, asignación de stands y verificación de mínimo 2 participantes por emprendimiento.` },
+        { id: `cr-2`, horaInicio: `08:30`, horaFin: `09:30`, momento: `Bienvenida y Apertura Institucional`, tipo: `Bienvenida`, lugar: `Auditorio / Tarima Central`, responsable: `UNAD · Comité de Cafeteros - FNC · Aliados`, descripcion: `Himno Nacional, saludos de bienvenida (UNAD, FNC, Smurfit Westrock, Misión ONU, Secretarías Municipales) y saludo al Público Flotante, seguido del encuadre de la jornada.` },
         { id: `cr-3`, horaInicio: `09:30`, horaFin: `11:00`, momento: `Exposición libre de saberes y emprendimientos`, tipo: `Exposición libre`, lugar: `Corredor de Stands`, responsable: `Comunidades expositoras · Red de Aliados`, descripcion: `Recorrido abierto por los stands sociales y cafeteros, intercambio de saberes, muestras productivas y articulación de redes.` },
         { id: `cr-4`, horaInicio: `11:00`, horaFin: `11:30`, momento: `Actos culturales e interculturalidad`, tipo: `Actos culturales`, lugar: `Tarima Central`, responsable: `Fundación Colombina (Orquesta Tinka) · Grupos comunitarios`, descripcion: `Muestra artística y cultural territorial para fortalecer el tejido intercultural entre municipios del Cauca.` },
         { id: `cr-5`, horaInicio: `11:30`, horaFin: `12:00`, momento: `2 Salas Temáticas Simultáneas (30 minutos)`, tipo: `Salas temáticas (30 min)`, lugar: `Sala A (Caso de Éxito) y Sala B (${temaSalaB})`, responsable: `${liderSalaA} (${modSalaA}) / ${modSalaB}`, descripcion: `Sesiones paralelas de 30 minutos lideradas por las comunidades con moderador experto.` },
@@ -2026,7 +2026,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
           aliados: [
             { id: `al-b1`, nombre: `UNAD`, representacion: `Equipo ZCSUR CEAD Popayán · ECAPMA / ECACEN`, rol: `Co-organizador`, cupos: 10, asistentes: 8, estado: `Confirmado`, notas: `Acompañamiento técnico y registros` },
             { id: `al-b2`, nombre: `Comité de Cafeteros - FNC`, representacion: `Extensión Rural Sur del Cauca`, rol: `Co-organizador`, cupos: 8, asistentes: 7, estado: `Confirmado`, notas: `Convocatoria caficultores Patía y Mercaderes` },
-            { id: `al-b3`, nombre: `SENA`, representacion: `Instructores Agroindustria y Calidad`, rol: `Aliado técnico`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Asesoría técnica en BPM e INVIMA` },
+
             { id: `al-b4`, nombre: `Misión ONU`, representacion: `Equipo territorial Sur del Cauca`, rol: `Acompañante / Verificación`, cupos: 4, asistentes: 3, estado: `Confirmado`, notas: `Seguimiento a proyectos comunitarios` },
             { id: `al-b5`, nombre: `Emcaservicios`, representacion: `Programa Aguas Cauca`, rol: `Aliado técnico`, cupos: 4, asistentes: 3, estado: `En gestión`, notas: `Agua segura e hidratación` },
             { id: `al-b6`, nombre: `Secretaría de Desarrollo Municipal`, representacion: `Alcaldía de Patía — El Bordo`, rol: `Ente territorial invitado`, cupos: 6, asistentes: 4, estado: `Por confirmar`, notas: `Gestión de espacio y sonido local` }
@@ -2034,7 +2034,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
           emprendimientos: [
             { id: `eb-1`, nombre: `Asociación Dulce Vivir`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `El Bordo (Patía)`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Consuelo Conu`, rol: `Líder de producción` }, { nombre: `Adriana Bolaños`, rol: `Empaque y BMP` }] },
             { id: `eb-2`, nombre: `Café Patía Aroma del Valle`, tipo: `Cafetero / Derivados`, categoria: `Café Especial y Derivados`, municipio: `El Bordo (Patía)`, entidadAcompana: `Comité de Cafeteros - FNC`, participantes: [{ nombre: `Hernán Gómez`, rol: `Caficultor` }, { nombre: `Yésica Ordoñez`, rol: `Control calidad` }] },
-            { id: `eb-3`, nombre: `Frutos y Subproductos de La Sierra`, tipo: `Mixto Intercultural`, categoria: `Economía Circular y Subproductos`, municipio: `La Sierra`, entidadAcompana: `SENA`, participantes: [{ nombre: `Fabián Dorado`, rol: `Transformación` }, { nombre: `Sandra Majín`, rol: `Trazabilidad` }] },
+            { id: `eb-3`, nombre: `Frutos y Subproductos de La Sierra`, tipo: `Mixto Intercultural`, categoria: `Economía Circular y Subproductos`, municipio: `La Sierra`, entidadAcompana: `Público Flotante`, participantes: [{ nombre: `Fabián Dorado`, rol: `Transformación` }, { nombre: `Sandra Majín`, rol: `Trazabilidad` }] },
             { id: `eb-4`, nombre: `Artesanías Las Carmelitas`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Timbío`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Alicia Velasco`, rol: `Artesana` }, { nombre: `Paola Hurtado`, rol: `Ventas` }] },
             { id: `eb-5`, nombre: `Bebidas Ancestrales del Sur`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `El Bordo (Patía)`, entidadAcompana: `Misión ONU`, participantes: [{ nombre: `Marleny Riascos`, rol: `Sabedora` }, { nombre: `Jhonny Montaño`, rol: `Logística` }] }
           ],
@@ -2044,7 +2044,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
           },
           cronograma: createBaseCronograma(`INVIMA y requisitos BMP`, `Asociación Dulce Vivir`, `Danilo Vivas (FNC)`, `Jonathan Bermúdez (INVIMA)`),
           checklist: createBaseChecklist(`El Bordo (Patía)`, `INVIMA y requisitos BMP`),
-          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 30, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 12, esEspacioAbierto: true }
+          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 35, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 12, esEspacioAbierto: true }
         },
         santander: {
           id: `santander`,
@@ -2053,7 +2053,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
           fecha: `2027-09-24`,
           fechaDisplay: `24 de septiembre de 2027`,
           mesIndex: 8,
-          sedeFisica: `Instalaciones "La Casona" SENA Santander de Quilichao`,
+          sedeFisica: `Espacio por confirmar — Santander de Quilichao`,
           ejeCentral: `Ejemplos de vida · Transformación y Calidad`,
           temaSalaB: `Formación en transformación, calidad, industrialización y subproductos`,
           metaEmprendimientos: 50,
@@ -2061,7 +2061,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
           aliados: [
             { id: `as-1`, nombre: `UNAD`, representacion: `Carlos Andrés Rojas · Néstor Vallejo · CEAD Santander`, rol: `Co-organizador`, cupos: 14, asistentes: 12, estado: `Confirmado`, notas: `Coordinación general y registro QR` },
             { id: `as-2`, nombre: `Comité de Cafeteros - FNC`, representacion: `Alejandra Buitrón · Marian Meneses · Gerardo Bonilla`, rol: `Co-organizador`, cupos: 10, asistentes: 8, estado: `Confirmado`, notas: `Logística de espacio y caficultores norte` },
-            { id: `as-3`, nombre: `SENA`, representacion: `Claudia Nieto · Jenny Navia · Mauricio Hoyos`, rol: `Co-organizador`, cupos: 12, asistentes: 10, estado: `Confirmado`, notas: `Anfitrión La Casona y asistencia de aprendices` },
+
             { id: `as-4`, nombre: `Smurfit Westrock`, representacion: `Juan Camilo Garrido · Ana Gómez · Dixón Aranda`, rol: `Aliado técnico`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Acompañamiento a stands del norte del Cauca` },
             { id: `as-5`, nombre: `Fundación Colombina`, representacion: `Orquesta Fundación Tinka — Colombina S.A.`, rol: `Apoyo logístico / Cultural`, cupos: 16, asistentes: 14, estado: `Confirmado`, notas: `Presentación cultural de apertura` },
             { id: `as-6`, nombre: `Misión ONU`, representacion: `Fernando Madrilejos · Equipo Norte Cauca`, rol: `Acompañante / Verificación`, cupos: 4, asistentes: 4, estado: `Confirmado`, notas: `Visibilización y redes de paz` },
@@ -2069,24 +2069,56 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
             { id: `as-8`, nombre: `Ejército Nacional`, representacion: `Unidad de Acción Integral Norte del Cauca`, rol: `Apoyo logístico / Cultural`, cupos: 6, asistentes: 5, estado: `Confirmado`, notas: `Acompañamiento y sonido` }
           ],
           emprendimientos: [
-            { id: `es-1`, nombre: `Hilos Con Historia`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Santander de Quilichao`, entidadAcompana: `SENA`, participantes: [{ nombre: `Margarita Herrera Vargas`, rol: `Líder textil` }, { nombre: `Yohana Hernández`, rol: `Diseño` }] },
-            { id: `es-2`, nombre: `Apiario Las Reinas`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Caldono`, entidadAcompana: `SENA`, participantes: [{ nombre: `Nellys Sofía Suárez Balanta`, rol: `Apicultora` }, { nombre: `Héctor Favio Dicué Rengifo`, rol: `Envasado` }] },
-            { id: `es-3`, nombre: `Multitienda Salud y Vida`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Caldono`, entidadAcompana: `SENA`, participantes: [{ nombre: `Flor Menza`, rol: `Coordinadora` }, { nombre: `Yamileth Orozco`, rol: `Promotora` }] },
-            { id: `es-4`, nombre: `La Casa del Violín Caucano`, tipo: `Social / Comunitario`, categoria: `Saberes Culturales y Educación`, municipio: `Santander de Quilichao`, entidadAcompana: `SENA`, participantes: [{ nombre: `María Deyanira Bocanegra`, rol: `Sabedora cultural` }, { nombre: `Diana Perlaza`, rol: `Gestión cultural` }] },
+            { id: `es-1`, nombre: `Hilos Con Historia`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Santander de Quilichao`, entidadAcompana: `Público Flotante`, participantes: [{ nombre: `Margarita Herrera Vargas`, rol: `Líder textil` }, { nombre: `Yohana Hernández`, rol: `Diseño` }] },
+            { id: `es-2`, nombre: `Apiario Las Reinas`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Caldono`, entidadAcompana: `Público Flotante`, participantes: [{ nombre: `Nellys Sofía Suárez Balanta`, rol: `Apicultora` }, { nombre: `Héctor Favio Dicué Rengifo`, rol: `Envasado` }] },
+            { id: `es-3`, nombre: `Multitienda Salud y Vida`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Caldono`, entidadAcompana: `Público Flotante`, participantes: [{ nombre: `Flor Menza`, rol: `Coordinadora` }, { nombre: `Yamileth Orozco`, rol: `Promotora` }] },
+            { id: `es-4`, nombre: `La Casa del Violín Caucano`, tipo: `Social / Comunitario`, categoria: `Saberes Culturales y Educación`, municipio: `Santander de Quilichao`, entidadAcompana: `Público Flotante`, participantes: [{ nombre: `María Deyanira Bocanegra`, rol: `Sabedora cultural` }, { nombre: `Diana Perlaza`, rol: `Gestión cultural` }] },
             { id: `es-5`, nombre: `FUNTESU Tejidos en Mimbre`, tipo: `Social / Comunitario`, categoria: `Artesanías y Tejidos`, municipio: `Santander de Quilichao`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Edilma Zambrano`, rol: `Artesana` }, { nombre: `Keily Julieth Carrillo`, rol: `Tejido y ventas` }] },
             { id: `es-6`, nombre: `Chips La Bendición`, tipo: `Social / Comunitario`, categoria: `Agroindustria y Alimentos`, municipio: `Miranda`, entidadAcompana: `UNAD`, participantes: [{ nombre: `Ángela María Riascos`, rol: `Transformación` }, { nombre: `Valerye Noriana Lozada`, rol: `Empaque` }] },
             { id: `es-7`, nombre: `Cafinorte Especiales`, tipo: `Cafetero / Derivados`, categoria: `Café Especial y Derivados`, municipio: `Santander de Quilichao`, entidadAcompana: `Comité de Cafeteros - FNC`, participantes: [{ nombre: `Nelson Alirio López`, rol: `Catador` }, { nombre: `Alexis Riascos Montaño`, rol: `Tostión` }] },
             { id: `es-8`, nombre: `Derivados y Subproductos del Café`, tipo: `Cafetero / Derivados`, categoria: `Economía Circular y Subproductos`, municipio: `Caldono`, entidadAcompana: `Ejército Nacional`, participantes: [{ nombre: `Elvia Rosales`, rol: `Innovación` }, { nombre: `Duván Zapata Gómez`, rol: `Abonos y derivados` }] }
           ],
           salasTematicas: {
-            salaA: { titulo: `Caso de Éxito: De la unidad familiar a la transformación asociativa`, liderComunitario: `Apiario Las Reinas y Hilos Con Historia`, moderadorExperto: `Carlos Andrés Rojas (UNAD Santander)`, duracion: `30 min`, ubicacion: `Salón La Casona 1`, capacidad: 60 },
-            salaB: { titulo: `Transformación, calidad, procesos y aprovechamiento de subproductos`, liderComunitario: `Colectivo Cafinorte y Derivados`, moderadorExperto: `Claudia Nieto (SENA) y H. Eduardo Ariza (UNAD)`, duracion: `30 min`, ubicacion: `Salón La Casona 2`, capacidad: 60 }
+            salaA: { titulo: `Caso de Éxito: De la unidad familiar a la transformación asociativa`, liderComunitario: `Apiario Las Reinas y Hilos Con Historia`, moderadorExperto: `Carlos Andrés Rojas (UNAD Santander)`, duracion: `30 min`, ubicacion: `Salón 1 (por confirmar)`, capacidad: 60 },
+            salaB: { titulo: `Transformación, calidad, procesos y aprovechamiento de subproductos`, liderComunitario: `Colectivo Cafinorte y Derivados`, moderadorExperto: `H. Eduardo Ariza (UNAD) · Apoyo experto por confirmar`, duracion: `30 min`, ubicacion: `Salón 2 (por confirmar)`, capacidad: 60 }
           },
-          cronograma: createBaseCronograma(`Transformación y subproductos`, `Apiario Las Reinas`, `Carlos Andrés Rojas (UNAD)`, `Claudia Nieto (SENA)`),
+          cronograma: createBaseCronograma(`Transformación y subproductos`, `Apiario Las Reinas`, `Carlos Andrés Rojas (UNAD)`, `Moderador por confirmar`),
           checklist: createBaseChecklist(`Santander de Quilichao`, `Transformación y subproductos`),
-          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 40, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 10, esEspacioAbierto: true }
+          calcParams: { mesasPorStand: 1, sillasPorStand: 2, mesasLogistica: 4, publicoFlotante: 50, refrigeriosPorPersona: 2, contingenciaRefrigeriosPct: 10, esEspacioAbierto: true }
         }
       };
+    }
+
+    // Normaliza respaldos anteriores sin modificar otros registros ni guardar automáticamente.
+    function normalizeLegacyPlan(state) {
+      const legacy = /\bSEN[A]\b|Servicio Nacional de Aprendizaje/iu;
+      const globalLegacy = /\bSEN[A]\b|Servicio Nacional de Aprendizaje/giu;
+      const hasLegacy = value => typeof value === 'string' && legacy.test(value);
+      const rewrite = value => typeof value === 'string' ? value.replace(globalLegacy, 'Público Flotante') : value;
+      for (const sede of Object.values(state.sedes || {})) {
+        if (!sede || !Array.isArray(sede.aliados)) continue;
+        const removed = sede.aliados.filter(a => hasLegacy(a.nombre));
+        const moved = removed.filter(a => a.estado !== 'No asiste').reduce((n,a)=>n+(Number(a.asistentes)||0),0);
+        if (removed.length && sede.calcParams) {
+          sede.calcParams.publicoFlotante = (Number(sede.calcParams.publicoFlotante)||0)+moved;
+          sede.aliados = sede.aliados.filter(a=>!hasLegacy(a.nombre));
+        }
+        if (hasLegacy(sede.sedeFisica)) sede.sedeFisica = 'Espacio por confirmar — '+sede.nombre;
+        for (const e of sede.emprendimientos || []) if(hasLegacy(e.entidadAcompana)) e.entidadAcompana = 'Público Flotante';
+        for (const item of [...(sede.checklist || []),...(sede.cronograma || [])]) {
+          if(hasLegacy(item.responsable)) item.responsable = item.responsable.split('·').filter(p=>!hasLegacy(p)).map(p=>p.trim()).filter(Boolean).join(' · ') || 'Por confirmar';
+        }
+        for (const room of Object.values(sede.salasTematicas || {})) {
+          if(hasLegacy(room.moderadorExperto)) room.moderadorExperto='Moderador por confirmar';
+          if(removed.length && /La Casona/i.test(room.ubicacion||'')) room.ubicacion='Salón por confirmar';
+        }
+      }
+      function walk(v) {
+        if(Array.isArray(v)) return v.map(walk);
+        if(v && typeof v === 'object') {for(const k of Object.keys(v))v[k]=walk(v[k]);return v;}
+        return rewrite(v);
+      }
+      return walk(state);
     }
 
     let appState = {
@@ -2524,7 +2556,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       const sede = getActiveSede();
       const baseEntities = [
         `UNAD`, `Comité de Cafeteros - FNC`, `Smurfit Westrock`, `Fundación Colombina`,
-        `Misión ONU`, `Ejército Nacional`, `Emcaservicios`, `SENA`,
+        `Misión ONU`, `Ejército Nacional`, `Emcaservicios`, `Público Flotante`, `Por confirmar`,
         `Secretaría de Desarrollo Municipal`, `Expositores / Comunidad`, `Independiente`
       ];
       const allyNames = sede.aliados.map(function(a) { return a.nombre; });
@@ -3289,7 +3321,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       const aforoBars = [
         { label: `Emprendedores`, value: m.participantesEmpCalculados, color: `var(--data-1)` },
         { label: `Delegados Aliados`, value: m.totalAsistentesAliados, color: `var(--data-2)` },
-        { label: `Público / SENA`, value: m.publicoFlotante, color: `var(--data-4)` }
+        { label: `Público Flotante`, value: m.publicoFlotante, color: `var(--data-4)` }
       ];
       const maxAforo = Math.max(1, m.participantesEmpCalculados, m.totalAsistentesAliados, m.publicoFlotante);
 
@@ -3407,7 +3439,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
         try {
           const saved = await window.notebookAppApi.getAppState();
           if (saved && saved.sedes && saved.activeSedeId) {
-            appState = saved;
+            appState = normalizeLegacyPlan(saved);
             updateSaveBadge(`Sesión restaurada`);
           }
         } catch (err) {
