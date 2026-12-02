@@ -1,0 +1,18 @@
+/* V7: halo de cursor y luz interactiva en los aliados. */
+.pt-cursor-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none!important;z-index:120;display:block;contain:strict}
+.pt-effects-button{display:inline-flex;align-items:center;gap:6px;border:1px solid #dbe2ce;background:#fffefa;color:#14432a;border-radius:99px;padding:7px 10px;font:500 .76rem var(--font-body);cursor:pointer;white-space:nowrap}
+.pt-effects-button[aria-pressed=true]{background:#e7efcf;border-color:#c8d8a5}
+.pt-effects-button:focus-visible{outline:3px solid #80a83c;outline-offset:2px}
+.pt-effects-button svg{flex:none}
+.pt-ally-shell .pt-ally-card{overflow:hidden;isolation:isolate}
+.pt-ally-card::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(circle at var(--pt-lx,50%) var(--pt-ly,50%),#d8f29aaf 0%,#eaf4ce70 36%,transparent 76%);transition:opacity .24s;pointer-events:none}
+.pt-ally-card::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 25%,#faffea90 47%,transparent 67%);transform:translateX(-125%);opacity:0;pointer-events:none}
+.pt-ally-card.pt-lit,.pt-ally-card:focus-visible{border-color:#96bd4c!important;box-shadow:0 0 0 2px #b7d95455,0 6px 22px #8bbd4240!important}
+.pt-ally-card.pt-lit::before,.pt-ally-card:focus-visible::before{opacity:1}
+.pt-ally-card.pt-lit::after{animation:pt-logo-sheen .72s ease-out 1}
+.pt-ally-card.pt-lit img,.pt-ally-card:focus-visible img{filter:drop-shadow(0 0 6px #a2d34c99) drop-shadow(0 0 12px #c8eb7966);transform:scale(1.055)}
+.pt-ally-card img{transition:transform .25s,filter .25s}
+@keyframes pt-logo-sheen{0%{transform:translateX(-125%);opacity:0}22%{opacity:.7}100%{transform:translateX(125%);opacity:0}}
+@media(max-width:480px){.pt-effects-button{padding:6px 8px}.pt-effects-button span{display:none}.pt-effects-button svg{width:17px;height:17px}}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.pt-cursor-canvas,.pt-effects-button{display:none!important}.pt-ally-card::before,.pt-ally-card::after{animation:none!important;transition:none!important}.pt-ally-card.pt-lit img,.pt-ally-card:focus-visible img{transform:none;filter:none}}
+@media print{.pt-cursor-canvas,.pt-effects-button{display:none!important}}
