@@ -9,7 +9,8 @@ create table if not exists public.pt_branding (
 );
 alter table public.pt_branding enable row level security;
 revoke all on public.pt_branding from public,anon,authenticated;
-grant select(id,logos) on public.pt_branding to anon,authenticated;
+grant select(id,logos) on public.pt_branding to anon;
+grant select on public.pt_branding to authenticated;
 grant insert,update on public.pt_branding to authenticated;
 drop policy if exists pt_branding_public_read on public.pt_branding;
 create policy pt_branding_public_read on public.pt_branding for select to anon,authenticated using (id='main');
