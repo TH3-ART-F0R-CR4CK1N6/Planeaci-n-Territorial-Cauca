@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id), banner=$('pt-brand-banner');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const officialSites=new Map([
  ['UNAD','https://www.unad.edu.co/'],
+ ['Pavco Wavin','https://pavcowavin.com.co/'],
+ ['Válvulas Apolo','https://apolo.net.co/'],
  ['Comité de Cafeteros del Cauca – FNC','https://cauca.federaciondecafeteros.org/quienes-somos/'],
  ['Smurfit Westrock','https://www.smurfitkappa.com/co/locations/colombia'],
  ['Fundación Colombina','https://fundacioncolombina.com/'],
@@ -14,6 +16,9 @@ const officialSites=new Map([
 ]);
 const defaults=[...banner.querySelectorAll('img')].map(im=>({name:im.alt,src:im.getAttribute('src'),fallback:im.getAttribute('onerror')?.match(/this\.src='([^']+)'/)?.[1]||'',website:officialSites.get(im.alt)||''}));
 const clone=v=>JSON.parse(JSON.stringify(v));
+const newAllies=defaults.filter(l=>l.name==='Pavco Wavin'||l.name==='Válvulas Apolo');
+function missingAllies(){return newAllies.filter(b=>!draft.some(a=>a.name.toLowerCase().includes(b.name==='Pavco Wavin'?'pavco':'apolo')));}
+
 let published=clone(defaults),draft=[],ready=false,active=false,busy=false,dirty=false,epoch=0;
 const cfg=window.PLANNER_SUPABASE||{};
 let reader=null;
@@ -22,7 +27,7 @@ const safeUrl=v=>{
  if(/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v))return v.length<=180000;
  try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&v.length<=2048;}catch{return false;}
 };
-function validLogo(l){return l&&typeof l.name==='string'&&l.name.trim()&&l.name.length<=150&&safeUrl(l.src);}
+function validLogo(l){return l&&typeof l.name==='string'&&l.name.trim()&&l.name.length<=150&&(l.src===''||safeUrl(l.src));}
 function websiteUrl(v){
  if(typeof v!=='string'||v.length>2048||!/^https:\/\//i.test(v))return '';
  try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname?u.href:'';}catch{return '';}
@@ -30,6 +35,7 @@ function websiteUrl(v){
 function sanitize(list){if(!Array.isArray(list)||list.length>24||!list.every(validLogo))throw Error('La configuración de logos contiene datos no válidos.');return list.map(l=>({name:l.name,src:l.src,fallback:safeUrl(l.fallback)?l.fallback:'',website:websiteUrl(Object.hasOwn(l,'website')?l.website:officialSites.get(l.name))}));}
 function message(text,error=false){$('pt-brand-status').textContent=text;$('pt-brand-status').classList.toggle('is-error',error);}
 function image(l,publicView){
+ if(l.src===''){const name=el('span',l.name,'pt-logo-fallback');name.style.cssText='font-weight:700;text-align:center;color:#14432a;font-size:1rem';return name;}
  const img=el('img');img.alt=l.name;img.decoding='async';img.referrerPolicy='no-referrer';
  let tried=false;
  img.addEventListener('error',()=>{if(!tried&&l.fallback&&l.fallback!==l.src){tried=true;img.src=l.fallback;}else{img.hidden=true;if(publicView){img.parentElement?.classList.add('pt-logo-missing');img.parentElement?.prepend(el('span',l.name,'pt-logo-fallback'));}else img.parentElement?.append(el('small','Imagen no disponible'));}});
@@ -49,7 +55,7 @@ function renderBanner(list){
 function button(label,action,cls='btn-secondary'){const b=el('button',label,'btn btn-sm '+cls);b.type='button';b.addEventListener('click',action);b.disabled=busy||!ready;return b;}
 function markDirty(){dirty=true;message('Cambios sin publicar. Guarda para aplicarlos a todos los visitantes.');renderEditor();}
 function swap(i,j){if(j<0||j>=draft.length)return;[draft[i],draft[j]]=[draft[j],draft[i]];markDirty();}
-function setControls(){['pt-brand-add','pt-brand-save','pt-brand-reload','pt-brand-reset','pt-brand-file','pt-brand-name','pt-brand-url','pt-brand-website'].forEach(id=>{if($(id))$(id).disabled=busy||(!ready&&id!=='pt-brand-reload');});$('pt-brand-save').disabled=busy||!ready||!dirty;}
+function setControls(){['pt-brand-add','pt-brand-save','pt-brand-reload','pt-brand-reset','pt-brand-file','pt-brand-name','pt-brand-url','pt-brand-website','pt-brand-add-new-allies'].forEach(id=>{if($(id))$(id).disabled=busy||(!ready&&id!=='pt-brand-reload');});$('pt-brand-save').disabled=busy||!ready||!dirty;const add=$('pt-brand-add-new-allies');if(add)add.disabled=busy||!ready||!missingAllies().length||draft.length+missingAllies().length>24;}
 function renderEditor(){
  const root=$('pt-brand-list');root.replaceChildren();$('pt-brand-count').textContent=draft.length+' / 24 logos';
  if(!draft.length)root.append(el('p','Sin logos. El banner se ocultará al publicar.'));
@@ -90,7 +96,7 @@ async function reload(){
 }
 async function operate(fn){
  if(busy||!ready||!active)return;busy=true;const token=epoch;renderEditor();
- try{await fn();}catch(e){if(token===epoch)message(e.message||'No se pudo completar la operación.',true);}
+ try{await fn();}catch(e){if(token===epoch)message(e.code==='42501'?'Permisos insuficientes. Ejecuta supabase/fix-branding-permissions.sql en Supabase y vuelve a guardar.':(e.message||'No se pudo completar la operación.'),true);}
  finally{busy=false;if(active)renderEditor();}
 }
 $('pt-brand-form').addEventListener('submit',e=>{e.preventDefault();const token=epoch;operate(async()=>{
@@ -110,8 +116,9 @@ $('pt-brand-save').addEventListener('click',()=>{const token=epoch;operate(async
  const {error}=await c.from('pt_branding').upsert({id:'main',logos:payload,updated_by:user.user.id,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;
  published=payload;renderBanner(published);if(token!==epoch||!active)return;dirty=false;message('Cambios publicados. Los visitantes verán los nuevos logos al cargar la página.');
  });});
+$('pt-brand-add-new-allies')?.addEventListener('click',()=>{if(!ready||busy)return;const missing=missingAllies();if(!missing.length)return;if(draft.length+missing.length>24){message('Máximo 24 logos.',true);return;}draft.push(...clone(missing));markDirty();});
 $('pt-brand-reload').addEventListener('click',()=>{if(!busy&&(!dirty||confirm('¿Descartar los cambios sin publicar?')))reload();});
-$('pt-brand-reset').addEventListener('click',()=>{if(!busy&&ready&&confirm('¿Restaurar los ocho logos originales en el borrador?')){draft=clone(defaults);markDirty();}});
+$('pt-brand-reset').addEventListener('click',()=>{if(!busy&&ready&&confirm('¿Restaurar todos los logos originales en el borrador?')){draft=clone(defaults);markDirty();}});
 function syncAdmin(){
  const now=window.PTCloud?.isAdmin()===true;
  $('pt-brand-lock').hidden=now;$('pt-brand-work').hidden=!now;
