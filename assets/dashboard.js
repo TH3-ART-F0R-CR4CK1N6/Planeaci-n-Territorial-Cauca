@@ -236,6 +236,7 @@
         if(claims.role !== 'anon') throw Error('Usa únicamente la clave pública anon o publishable.');
       } else if(!config.publishableKey.startsWith('sb_publishable_')) throw Error('Usa una clave pública publishable válida.');
       client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'pt-territorial-admin'}});
+      client.auth.getUser().then(async ({data:{user}})=>{if(!user)return;try{adminUser=await verifyAdmin(user);setAdminView();}catch{await client.auth.signOut();}}).catch(()=>{});
       client.auth.onAuthStateChange((event)=>{
         if (event==='SIGNED_OUT') { adminUser=null;resetCloudView();setAdminView(); }
       });
