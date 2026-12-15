@@ -56,5 +56,5 @@ $('ev-dialog').addEventListener('click',e=>{if(e.target===$('ev-dialog'))$('ev-d
 $('ev-theme').addEventListener('click',()=>{const next=document.documentElement.dataset.ptTheme==='dark'?'light':'dark';document.documentElement.dataset.ptTheme=next;try{localStorage.setItem('pt-theme-v9',next)}catch{}});
 $('ev-form').addEventListener('submit',save);$('ev-cancel').addEventListener('click',resetForm);
 try{if(cfg.url&&cfg.publishableKey&&window.supabase)reader=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'pt-territorial-admin'}})}catch(e){console.warn(e)}
-selected=today;syncAdmin();load();
+selected=initial.event_date;syncAdmin();load();
 })();
