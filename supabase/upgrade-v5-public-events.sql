@@ -52,4 +52,11 @@ insert into public.pt_events (id,title,event_date,start_time,end_time,modality,l
  'En el marco del programa de acompañamiento y fortalecimiento a los emprendimientos sociales del departamento del Cauca, se extiende una invitación al ingeniero Fernando Sánchez Sánchez para abordar la importancia del ciclo del agua y su relación con los emprendimientos sociales y el territorio. El espacio propone reflexionar sobre la gestión del recurso hídrico y la sostenibilidad de las iniciativas territoriales.',
  'Ingeniero Fernando Sánchez Sánchez, invitado como conferencista. Su trayectoria y vinculación institucional están pendientes de confirmación con la organización.',true)
 on conflict (id) do nothing;
+insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types) values ('pt-event-banners','pt-event-banners',true,4194304,array['image/jpeg','image/png','image/webp']) on conflict (id) do update set public=true,file_size_limit=4194304,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+drop policy if exists pt_event_banners_public on storage.objects;
+create policy pt_event_banners_public on storage.objects for select to anon,authenticated using (bucket_id='pt-event-banners');
+drop policy if exists pt_event_banners_admin_insert on storage.objects;
+create policy pt_event_banners_admin_insert on storage.objects for insert to authenticated with check (bucket_id='pt-event-banners' and exists(select 1 from public.planner_admins where user_id=(select auth.uid())));
+drop policy if exists pt_event_banners_admin_delete on storage.objects;
+create policy pt_event_banners_admin_delete on storage.objects for delete to authenticated using (bucket_id='pt-event-banners' and exists(select 1 from public.planner_admins where user_id=(select auth.uid())));
 commit;
