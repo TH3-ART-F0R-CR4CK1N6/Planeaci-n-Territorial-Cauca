@@ -14,7 +14,7 @@ const initial = {
  speaker_source:'',banner_url:'',highlighted:true,
  invitation_status:'Conferencista invitado; participación por confirmar'
 };
-let events=[initial],month=new Date().getMonth(),year=new Date().getFullYear(),selected='',admin=false,client=null,reader=null,busy=false,cloudReady=false;
+let events=[initial],month=1,year=2027,selected='',admin=false,client=null,reader=null,busy=false,cloudReady=false;
 const cfg=window.PLANNER_SUPABASE||{};
 const dateOnly=d=>{const [y,m,day]=d.split('-').map(Number);return new Date(y,m-1,day,12);};
 const isoLocal=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
