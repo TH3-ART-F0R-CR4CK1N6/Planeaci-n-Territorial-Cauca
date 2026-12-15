@@ -18,7 +18,7 @@ let events=[initial],month=1,year=2027,selected='',admin=false,client=null,reade
 const cfg=window.PLANNER_SUPABASE||{};
 const dateOnly=d=>{const [y,m,day]=d.split('-').map(Number);return new Date(y,m-1,day,12);};
 const isoLocal=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-const today=isoLocal(new Date());
+const today=(()=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t).value;return get('year')+'-'+get('month')+'-'+get('day')})();
 const formatDate=d=>new Intl.DateTimeFormat('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateOnly(d));
 const shortDate=d=>new Intl.DateTimeFormat('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'long',year:'numeric'}).format(dateOnly(d));
 const formatHour=t=>new Intl.DateTimeFormat('es-CO',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2000-01-01T'+t.slice(0,5)+':00Z'));
