@@ -235,7 +235,7 @@
         const claims=JSON.parse(atob(config.publishableKey.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
         if(claims.role !== 'anon') throw Error('Usa únicamente la clave pública anon o publishable.');
       } else if(!config.publishableKey.startsWith('sb_publishable_')) throw Error('Usa una clave pública publishable válida.');
-      client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
+      client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'pt-territorial-admin'}});
       client.auth.onAuthStateChange((event)=>{
         if (event==='SIGNED_OUT') { adminUser=null;resetCloudView();setAdminView(); }
       });
