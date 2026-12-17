@@ -1,29 +1,83 @@
 (() => {
-'use strict';
-const $=id=>document.getElementById(id);
-const ring=$('pt-overall-ring'), pct=$('pt-overall-ring-number'), source=$('pt-global-check'), banner=$('pt-brand-banner'), allyHead=$('pt-ally-head'), count=$('pt-ally-count');
-function updateRing(){
- const n=Number(source.textContent.replace('%','').trim());
- if(!Number.isFinite(n))return;
- const v=Math.max(0,Math.min(100,n));
- ring.setAttribute('stroke-dasharray',v+' 100');
- ring.style.strokeDasharray=v+' 100';
- pct.textContent=v+'%';
-}
-function updateAllies(){
- const n=banner.children.length;
- allyHead.hidden=banner.hidden||n===0;
- count.textContent=n+(n===1?' institución':' instituciones');
-}
-new MutationObserver(updateRing).observe(source,{childList:true,characterData:true,subtree:true});
-new MutationObserver(updateAllies).observe(banner,{childList:true,attributes:true,attributeFilter:['hidden']});
-updateRing();updateAllies();
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-const views=[...document.querySelectorAll('[data-pt-view]')];
-const obs=new MutationObserver(records=>{
- if(reduce.matches)return;
- for(const {target} of records){if(!target.hidden){target.classList.remove('pt-view-enter');void target.offsetWidth;target.classList.add('pt-view-enter');}}
-});
-views.forEach(v=>{obs.observe(v,{attributes:true,attributeFilter:['hidden']});v.addEventListener('animationend',e=>{if(e.target===v&&e.animationName==='pt-view-in')v.classList.remove('pt-view-enter');});});
-document.querySelectorAll('[data-pt-quick]').forEach(b=>b.addEventListener('click',()=>window.PTShowView(b.dataset.ptQuick)));
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const banner = $('pt-brand-banner');
+  function countPartners() {
+    const total = banner.children.length;
+    banner.closest('.pt-partners').hidden = banner.hidden || !total;
+    $('pt-ally-count').textContent = total + (total === 1 ? ' institución' : ' instituciones');
+  }
+  new MutationObserver(countPartners).observe(banner,{childList:true,attributes:true,attributeFilter:['hidden']});
+  countPartners();
+
+  const finder = $('pt-finder'), query = $('pt-query'), results = $('pt-results');
+  const aliases = {
+    'mod-inicio':'inicio resumen panorama indicadores',
+    'mod-aliados':'aliados confirmaciones delegaciones asistentes',
+    'mod-emprendimientos':'stands participantes',
+    'mod-cronograma':'salas agenda horarios',
+    'mod-checklist':'checklist pendientes responsables',
+    'mod-calculadora':'calculadora mesas sillas refrigerios logística',
+    'mod-encuestas':'encuestas importar csv resultados',
+    'mod-admin':'iniciar sesión cuenta logos respaldos nube guardar'
+  };
+  const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  function search() {
+    const words = normalize(query.value).split(/\s+/);
+    const matches = [];
+    for (const link of document.querySelectorAll('.pt-sidebar nav a')) {
+      const id = link.dataset.ptLink;
+      const terms = normalize(link.textContent+' '+(aliases[id] || ''));
+      if (!words.every(w => terms.includes(w))) continue;
+      const item = link.cloneNode(true);
+      item.removeAttribute('aria-current');
+      item.addEventListener('click', e => {
+        finder.close();
+        if (id) {
+          e.preventDefault();
+          window.PTShowView(id);
+        }
+      });
+      matches.push(item);
+    }
+    if(query.value.trim()){
+      for(const {value,text} of $('pt-scope').options){
+        if(!value || !words.every(w=>normalize(text+' sede plan exportar csv descargar').includes(w))) continue;
+        const item=document.createElement('a');
+        item.className='pt-find-site';
+        item.href='#mod-inicio';
+        item.dataset.summary=value;
+        item.append(document.querySelector('.pt-select svg').cloneNode(true),'Plan de '+text);
+        matches.push(item);
+      }
+    }
+    results.replaceChildren(...matches);
+    $('pt-no-results').hidden = matches.length > 0;
+    results.scrollTop = 0;
+  }
+  function openFinder() {
+    if(document.body.classList.contains('pt-menu-open')) $('pt-close-menu').click();
+    query.value = '';
+    search();
+    finder.showModal();
+    query.focus();
+  }
+  $('pt-search').addEventListener('click',openFinder);
+  $('pt-close-search').addEventListener('click',()=>finder.close());
+  finder.addEventListener('click',e=>{ if(e.target===finder) finder.close(); });
+  query.addEventListener('input',search);
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+      e.preventDefault();
+      if(!finder.open) openFinder();
+    }
+    if(!finder.open) return;
+    if(e.key==='Enter'&&e.target===query) results.firstElementChild?.click();
+    if(!['ArrowDown','ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const nodes = [query,...results.children];
+    const index = nodes.indexOf(document.activeElement);
+    const offset = e.key==='ArrowDown'?1:-1;
+    nodes[(index+offset+nodes.length)%nodes.length].focus();
+  });
 })();

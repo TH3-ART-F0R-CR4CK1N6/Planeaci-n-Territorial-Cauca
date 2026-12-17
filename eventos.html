@@ -5,20 +5,40 @@
 <meta name="description" content="Agenda pública de encuentros, conferencias y actividades de Planeación Territorial Cauca.">
 <title>Eventos y calendario | Planeación Territorial Cauca</title>
 <script>try{document.documentElement.dataset.ptTheme=localStorage.getItem('pt-theme-v9')==='dark'?'dark':'light'}catch{document.documentElement.dataset.ptTheme='light'}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Literata:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/eventos.css">
+<link rel="icon" type="image/svg+xml" href="assets/cauca.svg">
+<link rel="stylesheet" href="assets/territorio.css">
+<link rel="stylesheet" href="assets/eventos.css?v=12">
 </head>
 <body>
-<header class="ev-header"><a class="ev-brand" href="index.html#mod-inicio"><span class="ev-brand-mark">PT</span><span>Planeación Territorial <small>CAUCA · AGENDA PÚBLICA</small></span></a><nav aria-label="Navegación"><a href="#proximos">Próximos eventos</a><a href="#calendario">Calendario</a><a href="#archivo">Todos los eventos</a><a href="#gestion" id="ev-manage-link">Administrar agenda</a><a href="index.html#mod-inicio">Ir al planeador</a></nav><button id="ev-theme" type="button">Cambiar tema</button></header>
+<header class="ev-header">
+  <a class="ev-brand" href="index.html#mod-inicio"><img src="assets/cauca.svg" width="42" height="42" alt=""><span>Planeación Territorial<small>Cauca</small></span></a>
+  <nav aria-label="Navegación">
+    <a href="#proximos">Próximos eventos</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#archivo">Todos los eventos</a>
+    <a href="#gestion" id="ev-manage-link">Administrar agenda</a>
+  </nav>
+  <div class="ev-tools">
+    <a href="index.html#mod-inicio">← Ir al planeador</a>
+    <button id="ev-theme" type="button">Cambiar tema</button>
+  </div>
+</header>
 <main>
-<section class="ev-intro"><span class="ev-eyebrow">TERRITORIO · CONOCIMIENTO · COMUNIDAD</span><h1>Encuentros que transforman <em>el Cauca.</em></h1><p>Conoce las próximas jornadas, conferencias y espacios de articulación para fortalecer los emprendimientos sociales y el desarrollo territorial.</p><div class="ev-intro-actions"><a class="ev-btn primary" href="#proximos">Explorar agenda</a><a class="ev-btn outline" href="#calendario">Ver calendario</a></div><div id="ev-summary" class="ev-summary" aria-live="polite"></div></section>
-<section id="proximos" class="ev-section"><div class="ev-section-head"><div><span class="ev-eyebrow">NO TE LO PIERDAS</span><h2>Próximos eventos</h2><p>Actividades próximas y conferencias destacadas.</p></div></div><div id="ev-featured" class="ev-featured"></div><div id="ev-upcoming" class="ev-cards"></div></section>
-<section id="calendario" class="ev-section"><div class="ev-section-head"><div><span class="ev-eyebrow">PLANIFICA TU PARTICIPACIÓN</span><h2>Calendario de actividades</h2><p>Selecciona un día señalado para consultar sus eventos.</p></div></div><div class="ev-calendar-layout"><div class="ev-calendar"><div class="ev-calendar-head"><button id="ev-prev" type="button" aria-label="Mes anterior">‹</button><h3 id="ev-month"></h3><button id="ev-next" type="button" aria-label="Mes siguiente">›</button><button id="ev-today" class="ev-today" type="button">Hoy</button></div><div id="ev-weekdays" class="ev-weekdays"></div><div id="ev-days" class="ev-days"></div></div><aside class="ev-day-events"><span class="ev-eyebrow">FECHA SELECCIONADA</span><h3 id="ev-selected-date"></h3><div id="ev-selected-events" aria-live="polite"></div></aside></div></section>
-<section id="archivo" class="ev-section"><div class="ev-section-head"><div><span class="ev-eyebrow">AGENDA TERRITORIAL</span><h2>Todos los eventos</h2></div><label class="ev-filter">Filtrar <select id="ev-filter"><option value="all">Todos</option><option value="upcoming">Próximos</option><option value="past">Anteriores</option></select></label></div><div id="ev-list" class="ev-cards"></div></section>
+<section class="pt-cover">
+  <span class="pt-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Cauca, Colombia</span>
+  <h1>Agenda de eventos</h1>
+  <p id="ev-summary" aria-live="polite"></p>
+  <div class="pt-cover-actions">
+    <a href="#calendario"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15h1m3 0h1m3 0h1"/></svg> Ver calendario</a>
+    <a href="#proximos">Próximos eventos</a>
+  </div>
+</section>
+<section id="proximos" class="ev-section"><div class="ev-section-head"><div><h2>Próximos eventos</h2></div></div><div id="ev-featured" class="ev-featured"></div><div id="ev-upcoming" class="ev-cards"></div></section>
+<section id="calendario" class="ev-section"><div class="ev-section-head"><div><h2>Calendario</h2><p>Selecciona un día señalado para consultar sus eventos.</p></div></div><div class="ev-calendar-layout"><div class="ev-calendar"><div class="ev-calendar-head"><button id="ev-prev" type="button" aria-label="Mes anterior">‹</button><h3 id="ev-month"></h3><button id="ev-next" type="button" aria-label="Mes siguiente">›</button><button id="ev-today" class="ev-today" type="button">Hoy</button></div><div id="ev-weekdays" class="ev-weekdays"></div><div id="ev-days" class="ev-days"></div></div><aside class="ev-day-events"><span class="ev-eyebrow">FECHA SELECCIONADA</span><h3 id="ev-selected-date"></h3><div id="ev-selected-events" aria-live="polite"></div></aside></div></section>
+<section id="archivo" class="ev-section"><div class="ev-section-head"><div><h2>Todos los eventos</h2></div><label class="ev-filter">Filtrar <select id="ev-filter"><option value="all">Todos</option><option value="upcoming">Próximos</option><option value="past">Anteriores</option></select></label></div><div id="ev-list" class="ev-cards"></div></section>
 <section class="ev-admin" id="gestion"><div><span class="ev-eyebrow">GESTIÓN DE LA AGENDA</span><h2>Publicación de eventos</h2><p>Los administradores autorizados pueden crear, modificar o retirar anuncios, y cargar su banner promocional. Los cambios publicados son visibles para todos los visitantes.</p></div><p id="ev-admin-status" role="status">Consulta pública disponible.</p><a id="ev-login-link" class="ev-btn outline" href="index.html#mod-admin">Iniciar sesión como administrador</a><div id="ev-admin-list"></div><form id="ev-form" hidden><h3 id="ev-form-title">Crear nuevo evento</h3><p>Completa los campos obligatorios. Los datos del ponente y el banner son opcionales.</p><input id="ev-id" type="hidden"><div class="ev-form-grid"><label class="wide">Título del evento * <input id="ev-title" required maxlength="180"></label><label>Fecha * <input id="ev-date" type="date" required></label><label>Hora de inicio * <input id="ev-start" type="time" required></label><label>Hora de finalización * <input id="ev-end" type="time" required></label><label>Modalidad <select id="ev-mode"><option>Presencial</option><option>Virtual</option><option>Híbrida</option></select></label><label>Lugar o enlace de reunión * <input id="ev-place" maxlength="240" required></label><label>Ponente <input id="ev-speaker" maxlength="140"></label><label>Organizador <input id="ev-organizer" maxlength="180"></label><label class="wide">Público <input id="ev-audience" maxlength="300"></label><label class="wide">Descripción * <textarea id="ev-description" rows="4" maxlength="4000" required></textarea></label><label class="wide">Perfil del ponente <textarea id="ev-bio" rows="3" maxlength="2000"></textarea></label><label class="wide">URL HTTPS de fuente profesional verificada <input id="ev-source" type="url" placeholder="https://..."></label><label class="wide">URL HTTPS de banner <input id="ev-banner" type="url" placeholder="https://..."></label><label class="wide">O subir banner (JPG, PNG o WEBP, máximo 4 MB) <input id="ev-banner-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="ev-check"><input id="ev-highlight" type="checkbox"> Destacar en portada</label></div><div id="ev-banner-preview" hidden><p>Vista previa del banner</p><img alt="Vista previa del banner"></div><div class="ev-form-actions"><button class="ev-btn primary" type="submit">Publicar evento</button><button class="ev-btn outline" id="ev-cancel" type="button">Limpiar formulario</button></div></form></section>
 </main><footer class="ev-footer"><strong>Planeación Territorial Cauca</strong><span>Agenda de encuentros, formación y emprendimientos sociales · Cauca, Colombia</span><a href="index.html#mod-inicio">Volver al planeador</a></footer>
-<dialog id="ev-dialog"><button id="ev-close" type="button" class="ev-dialog-close" aria-label="Cerrar">×</button><div id="ev-dialog-content"></div></dialog>
+<dialog id="ev-dialog" aria-label="Detalles del evento"><button id="ev-close" type="button" class="ev-dialog-close" aria-label="Cerrar">×</button><div id="ev-dialog-content"></div></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="assets/supabase-config.js"></script><script defer src="assets/eventos.js"></script>
+<script defer src="assets/supabase-config.js"></script><script defer src="assets/eventos.js?v=12"></script>
 </body></html>

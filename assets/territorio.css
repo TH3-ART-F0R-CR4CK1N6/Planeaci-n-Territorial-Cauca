@@ -1,0 +1,72 @@
+/* Identidad común del planeador, la agenda y las encuestas. */
+@font-face{
+  font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;
+  src:url("fonts/dm-sans.woff2") format("woff2");
+}
+:root{
+  color-scheme:light;
+  --font-body:"DM Sans",system-ui,sans-serif;--font-headline:var(--font-body);--font-label:var(--font-body);
+  --paper:#f5f8f8;--surface:#fff;--ink:#162f35;--muted:#546971;--line:#dde7e7;
+  --green:#057565;--pale:#e2f4ee;--cream:#fff0d9;--gold:#985609;
+  --soft:#f1f6f6;--hover:#e5efee;--edge:#c9d7d7;--inverse:#fff;
+  --lavender:#efedff;--violet:#6655bd;--water:#e6f2ff;--blue:#326eb8;
+  --bar-one:#24a38b;--bar-two:#e9a045;--bar-three:#8186d9;
+  --error:#b33136;--on-error:#fff;--error-container:#ffebea;--on-error-container:#9b2a2c;
+  --shadow:0 2px 5px #153d4305,0 4px 14px #153d4303;
+  --cover:#e4f4ed;--cover-ink:#103d3a;--cover-accent:#087467;
+}
+html[data-pt-theme=dark]{
+  color-scheme:dark;
+  --paper:#0e1b20;--surface:#17292f;--ink:#edf7f6;--muted:#b2c9cc;--line:#30464c;
+  --green:#78dec5;--pale:#1c433f;--cream:#4a3724;--gold:#ffcb83;
+  --soft:#1e343a;--hover:#284348;--edge:#426067;--inverse:#0c3229;
+  --lavender:#343353;--violet:#c6bdff;--water:#243d58;--blue:#9bcbff;
+  --bar-one:#53c5ae;--bar-two:#f2b062;--bar-three:#a4a7ff;
+  --error:#ffaca9;--on-error:#4e1619;--error-container:#4c2a2b;--on-error-container:#ffbfba;
+  --shadow:0 4px 18px #0001;
+  --cover:#153d3d;--cover-ink:#f3faf8;--cover-accent:#9fead4;
+}
+body{background:var(--paper);color:var(--ink);font:1rem/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button,a,summary,select{touch-action:manipulation}
+:where(a,button,summary,select,input,textarea):focus-visible{outline:3px solid var(--green);outline-offset:3px}
+[hidden]{display:none!important}
+.pt-brand,.ev-brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-size:1rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+:is(.pt-brand,.ev-brand) small{display:block;color:var(--green);font-size:.75rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.pt-cover{background:var(--cover);position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:clamp(24px,2.55vw,40px)}
+.pt-cover::before{
+  content:"";position:absolute;inset:0 0 0 35%;z-index:-1;
+  background:url("valle.svg") right 35%/cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent 0%,#0001 19%,#000 52%);
+}
+[data-pt-theme=dark] .pt-cover::before{filter:brightness(.69) saturate(.92);opacity:.9}
+.pt-cover h1{font:750 clamp(1.8rem,2.87vw,2.95rem)/1.1 var(--font-body);color:var(--cover-ink);letter-spacing:-.046em;margin:14px 0 22px}
+.pt-cover h1 span{display:block;color:var(--cover-accent)}
+.pt-eyebrow{display:flex;align-items:center;gap:7px;color:var(--cover-accent);font-size:.745rem;font-weight:800;text-transform:uppercase;letter-spacing:.095em}
+.pt-eyebrow i{width:4px;height:4px;border-radius:50%;background:currentColor;margin:0 3px}
+.pt-cover-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.pt-cover-actions :is(a,button){
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;
+  font:700 .9rem/1.2 var(--font-body);text-decoration:none;border:1px solid #14675d38;
+  padding:10px 17px;background:var(--surface);color:var(--cover-ink);border-radius:10px;cursor:pointer;
+  transition:background-color .18s,transform .18s;
+}
+.pt-cover-actions :first-child:is(a,button){background:#076f61;color:white;border-color:#076f61}
+.pt-cover-actions :is(a,button):hover{background:var(--pale)}
+.pt-cover-actions :first-child:is(a,button):hover{background:#06594d}
+@media(min-width:1550px){.pt-cover{padding:46px}.pt-cover::before{left:35%}}
+@media(max-width:1100px){.pt-cover::before{mask-image:linear-gradient(90deg,transparent 1%,#0001 21%,#000 61%)}}
+@media(max-width:720px){
+  .pt-cover{border-radius:17px;padding:23px 20px clamp(125px,35vw,190px)}
+  .pt-cover::before{inset:auto 0 0;height:clamp(152px,40vw,232px);mask-image:linear-gradient(transparent,#000 36%);background-position:center 65%}
+  .pt-cover h1{font-size:clamp(1.65rem,5.85vw,2.15rem);margin:12px 0 17px;text-wrap:balance}
+  .pt-eyebrow{font-size:.68rem;letter-spacing:.075em;gap:5px}
+  .pt-cover-actions{gap:8px}
+  .pt-cover-actions :is(a,button){font-size:.81rem;padding:9px 12px;gap:6px}
+}
+@media(max-width:380px){
+  .pt-cover{padding-inline:15px}
+  .pt-cover-actions :is(a,button){font-size:.77rem;padding:9px}
+  .pt-cover-actions :nth-child(2) svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

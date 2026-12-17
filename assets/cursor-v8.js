@@ -2,8 +2,8 @@
 'use strict';
 const button=document.getElementById('pt-effects-toggle'),banner=document.getElementById('pt-brand-banner');
 if(!button||!banner)return;
-let enabled=true;
-// Activado en cada carga. Solo el usuario puede apagarlo mediante el botón.
+let enabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Respeta la preferencia de movimiento y permite cambiarla durante la sesión.
 const layer=document.createElement('div');layer.className='pt-cursor-layer';layer.setAttribute('aria-hidden','true');
 const halo=document.createElement('div');halo.className='pt-cursor-halo';layer.append(halo);
 const pool=Array.from({length:22},()=>{const node=document.createElement('div');node.className='pt-cursor-particle';layer.append(node);return {node,x:0,y:0,t:-1};});

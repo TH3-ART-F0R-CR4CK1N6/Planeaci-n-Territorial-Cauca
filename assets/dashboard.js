@@ -191,8 +191,10 @@
   const setAdminView = () => {
     $('admin-login').hidden = !!adminUser || !client;
     $('admin-workspace').hidden = !adminUser;
-    $('admin-unconfigured').hidden = !!client;
-    txt('admin-indicator',adminUser?'Administrador conectado':client?'Acceso administrativo':'Supabase sin configurar');
+    const configured = !!(config.url && config.publishableKey);
+    $('admin-unconfigured').hidden = !!client || configured;
+    $('pt-access-intro').hidden = !!adminUser;
+    txt('admin-indicator',adminUser?'Administrador conectado':client?'Acceso administrativo':configured?'Conexión no disponible':'Supabase sin configurar');
     txt('admin-user',adminUser ? adminUser.email || 'Administrador' : '');
     ['admin-login-btn','admin-save','admin-load','admin-signout'].forEach(id=>$(id).disabled=busy);
     window.dispatchEvent(new CustomEvent('pt-admin-change'));
@@ -236,13 +238,13 @@
         if(claims.role !== 'anon') throw Error('Usa únicamente la clave pública anon o publishable.');
       } else if(!config.publishableKey.startsWith('sb_publishable_')) throw Error('Usa una clave pública publishable válida.');
       client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'pt-territorial-admin'}});
-      client.auth.getUser().then(async ({data:{user}})=>{if(!user)return;try{adminUser=await verifyAdmin(user);setAdminView();}catch{await client.auth.signOut();}}).catch(()=>{});
+      client.auth.getUser().then(async ({data:{user}})=>{if(!user)return;try{adminUser=await verifyAdmin(user);setAdminView();message('admin-status','Sesión restaurada. Guarda los cambios en la nube cuando termines.');}catch{await client.auth.signOut();}}).catch(()=>{});
       client.auth.onAuthStateChange((event)=>{
         if (event==='SIGNED_OUT') { adminUser=null;resetCloudView();setAdminView(); }
       });
-      message('admin-status','Inicia sesión con una cuenta autorizada.');
+      message('admin-status','Para consultar el plan puedes continuar sin iniciar sesión.');
     } else if (config.url && config.publishableKey) {
-      message('admin-status','No se cargó Supabase. Comprueba tu conexión y recarga.',true);
+      message('admin-status','No se pudo conectar al panel. Comprueba tu conexión y recarga la página.',true);
     }
   } catch(e) { message('admin-status',e.message,true); }
   setAdminView();

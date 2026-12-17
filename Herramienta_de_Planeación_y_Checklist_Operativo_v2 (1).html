@@ -5,72 +5,13 @@
   <script>try{document.documentElement.dataset.ptTheme=localStorage.getItem("pt-theme-v9")==="dark"?"dark":"light";}catch{document.documentElement.dataset.ptTheme="light";}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="canopy">
-  <title>Planeador Operativo — Encuentros de Saberes y Emprendimientos Sociales 2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Planeación Territorial Cauca · Encuentros 2027</title>
+  <link rel="icon" href="assets/cauca.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     :root {
       color-scheme: light;
 
-      /* 1. Canopy palette (earth strata) */
-      --background: #faf6ef;
-      --surface-container-low: #f0eae0;
-      --surface-container: #e8e0d2;
-      --surface-container-high: #ddd3c2;
-
-      /* Ink */
-      --on-surface: #2a302b;
-      --on-surface-variant: #4a524b;
-
-      /* Lines */
-      --outline: #737872;
-      --outline-variant: #cbc5b8;
-
-      /* Accents */
-      --primary: #366948;
-      --on-primary: #ffffff;
-      --primary-container: #d8efe0;
-      --on-primary-container: #1f4d30;
-      --secondary: #5c635c;
-      --tertiary: #8f5822;
-      --tertiary-container: #f2d4a7;
-      --on-tertiary-container: #6e3f0c;
-      --error: #b83230;
-      --on-error: #ffffff;
-      --error-container: #f9dedc;
-      --on-error-container: #7c1d1b;
-
-      /* Data series */
-      --data-1: #366948;
-      --data-2: #8f5822;
-      --data-3: #a85438;
-      --data-4: #4b6b78;
-      --data-context: #b5b0a3;
-
-      /* Fonts */
-      --font-headline: 'Literata', serif;
-      --font-body: 'Nunito Sans', sans-serif;
-      --font-label: 'Geist Mono', monospace;
-
-      /* Shape */
-      --rounded: 0.625rem;
-      --rounded-lg: 1rem;
-      --rounded-full: 9999px;
-
-      /* Effects */
-      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
-      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
-      --border-soft: 1px solid rgb(203 197 184 / 0.65);
-      --border-input: 1px solid var(--outline);
-      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
-      --surface-input: #fffdf9;
-
-      /* 3. Shared tokens */
-      --positive: #366948;
-      --warning: #8f5822;
-      --focus: #366948;
-
-      /* Type scale (Focused Tool) */
       --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -106,7 +47,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
+
 
     .page-grid {
       display: grid;
@@ -204,175 +145,6 @@
     }
     @media print {
       .institutional-banner { grid-template-columns: repeat(4, minmax(0, 1fr)); break-inside: avoid; }
-    }
-
-    /* Header & Almanac Strip */
-    .hero-block {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--border-soft);
-    }
-    .hero-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-md);
-    }
-    .hero-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      flex: 1 1 520px;
-    }
-    .hero-subtitle {
-      color: var(--on-surface-variant);
-      font-size: 1rem;
-      line-height: 1.55;
-      margin-top: var(--space-xs);
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-
-    /* Almanac 2027 Cycle Strip */
-    .season-strip {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-sm) var(--space-md);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-    .season-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .season-cells {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      align-items: center;
-    }
-    .season-cell {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      min-width: 30px;
-      height: 30px;
-      padding: 0 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 6px;
-      background: var(--surface-container-high);
-      color: var(--secondary);
-      border: 0;
-      cursor: default;
-      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-    }
-    .season-cell.is-prep {
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      font-weight: 600;
-    }
-    .season-cell.is-peak {
-      background: var(--primary);
-      color: var(--on-primary);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .season-cell.is-peak:hover {
-      transform: translateY(-2px);
-    }
-    .season-cell.is-active-sede {
-      outline: 2px solid var(--on-surface);
-      outline-offset: 2px;
-    }
-
-    /* Sede Selector Pills & Quick Nav */
-    .sede-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .sede-btn {
-      text-align: left;
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      border: 0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      color: var(--on-surface);
-      font-family: inherit;
-      box-shadow: var(--shadow-soft);
-      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-    }
-    .sede-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-soft-hover);
-      background: var(--surface-container);
-    }
-    .sede-btn.is-active {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-    .sede-btn.is-active .mono-label,
-    .sede-btn.is-active .sede-sub {
-      color: var(--primary-container);
-    }
-    .sede-btn-title {
-      font-family: var(--font-headline);
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-    .sede-sub {
-      font-size: 0.85rem;
-      color: var(--on-surface-variant);
-    }
-
-    .jump-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-      padding: var(--space-sm) 0;
-    }
-    .jump-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 var(--space-md);
-      border-radius: var(--rounded-full);
-      border: 0;
-      background: var(--surface-container);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .jump-pill:hover {
-      background: var(--surface-container-high);
-      transform: translateY(-1px);
-    }
-    .jump-num {
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      color: var(--tertiary);
-      font-weight: 600;
     }
 
     /* Cards & Summary Strip */
@@ -924,30 +696,6 @@
         scroll-behavior: auto !important;
       }
     }
-  
-    /* Refinamiento visual del planeador: preserva datos, eventos y almacenamiento. */
-    :root {
-      --background: #f3f5f1;
-      --surface-container-low: #ffffff;
-      --surface-container: #eef2eb;
-      --surface-container-high: #dfe7dc;
-      --on-surface: #23362d;
-      --on-surface-variant: #4b5d53;
-      --secondary: #52665b;
-      --outline: #a1afa3;
-      --outline-variant: #d6e1d7;
-      --primary: #265b43;
-      --primary-container: #e1f1e5;
-      --on-primary-container: #19472e;
-      --tertiary: #885b28;
-      --border-soft: 1px solid #dce5dc;
-      --surface-input: #fff;
-      --shadow-soft: 0 3px 12px rgb(26 54 39 / 0.05);
-      --shadow-soft-hover: 0 7px 22px rgb(26 54 39 / 0.10);
-      --font-headline: 'Nunito Sans', system-ui, sans-serif;
-      --display-size: clamp(1.85rem, 1.2rem + 1.7vw, 2.65rem);
-      --headline-size: clamp(1.3rem, 1.1rem + .65vw, 1.7rem);
-    }
     html { scroll-behavior: smooth; }
     body { background: var(--background); }
     .page-grid {
@@ -955,28 +703,6 @@
       padding: clamp(16px, 3vw, 42px);
       gap: 24px;
     }
-    .hero-block {
-      border: var(--border-soft);
-      border-radius: 22px;
-      background: #fff;
-      padding: clamp(14px, 2.4vw, 30px);
-      box-shadow: var(--shadow-soft);
-      gap: 18px;
-    }
-    .hero-top-row {
-      background: linear-gradient(125deg, #153e2e 0%, #265b43 70%, #347455 100%);
-      border-radius: 16px;
-      padding: clamp(20px, 3.1vw, 38px);
-      gap: 20px;
-      align-items: center;
-    }
-    .hero-title-wrap { gap: 8px; }
-    .hero-top-row h1 { color: #fff; font-weight: 800; letter-spacing: -.025em; }
-    .hero-top-row .kicker { color: #f1d3a5; }
-    .hero-subtitle { color: #e3eee7; max-width: 75ch; }
-    .hero-actions { align-self: flex-start; }
-    .hero-actions .btn-secondary { background: #fff; color: #204b36; }
-    .hero-actions .btn-danger:not(.is-armed) { background: #fce9e5; }
     .institutional-banner {
       background: #fff;
       border-color: #dce5dc;
@@ -990,16 +716,6 @@
       border-radius: 10px;
     }
     .institutional-banner__logo img { max-width: 100%; max-height: 100%; }
-    .season-strip, .filter-bar { background: #f4f7f3; border: var(--border-soft); padding: 14px; }
-    .season-cells { gap: 6px; }
-    .season-cell { min-width: 35px; }
-    .sede-bar { gap: 12px; }
-    .sede-btn { border: var(--border-soft); background: #f5f8f4; padding: 16px 18px; }
-    .sede-btn.is-active { border-color: var(--primary); box-shadow: 0 5px 16px rgb(38 91 67 / 0.17); }
-    .jump-nav { gap: 8px; padding: 0; }
-    .jump-pill { background: #f5f8f4; border: var(--border-soft); border-radius: 9px; flex: 1 1 auto; justify-content: center; }
-    .jump-pill:hover { background: var(--primary-container); }
-    .jump-num { color: var(--primary); }
     .kpi-grid { gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
     .card, .form-panel, .emp-card, .sala-card, .calc-card, .chart-box {
       border: var(--border-soft);
@@ -1062,11 +778,7 @@
     }
     @media (max-width: 640px) {
       .page-grid { padding: 12px; gap: 16px; }
-      .hero-block, .module-section { padding: 14px; border-radius: 15px; }
-      .hero-top-row { padding: 18px; }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn { flex: 1 1 140px; }
-      .jump-pill { justify-content: flex-start; flex-basis: 100%; }
+      .module-section { padding: 14px; border-radius: 15px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .kpi-grid .card { padding: 12px; }
       #mod-aliados .form-grid { grid-template-columns: 1fr; }
@@ -1078,27 +790,13 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
-      body, .hero-block, .module-section { background: #fff; box-shadow: none; }
-      .hero-top-row { background: #fff; border: 1px solid #dce5dc; }
-      .hero-top-row h1, .hero-top-row .kicker, .hero-subtitle { color: #23362d; }
+      body, .module-section { background: #fff; box-shadow: none; }
       #mod-aliados table { min-width: 0; }
       .table-wrap { overflow: visible; }
     }
 
   
-    /* Dashboard: navegación persistente, encuestas y panel administrativo. */
     [hidden] { display:none !important; }
-    .dashboard-nav { position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid #dce5dc; box-shadow:0 2px 12px #153e2e0b; }
-    .dashboard-nav-inner { max-width:1500px; margin:auto; padding:10px clamp(12px,3vw,42px); display:flex; align-items:center; gap:20px; }
-    .dashboard-brand { display:flex; align-items:center; gap:9px; color:#234a36; font-weight:800; white-space:nowrap; text-decoration:none; line-height:1.2; }
-    .dashboard-brand small { display:block; color:#52665b; font-weight:600; font-size:.72rem; margin-top:3px; }
-    .brand-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:#265b43; color:#fff; letter-spacing:.03em; }
-    .dashboard-links { display:flex; align-items:center; gap:3px; overflow-x:auto; flex:1; justify-content:flex-end; padding:3px; scrollbar-width:thin; }
-    .dashboard-links a { white-space:nowrap; text-decoration:none; color:#41574b; font-size:.84rem; font-weight:700; padding:8px 10px; border-radius:8px; }
-    .dashboard-links a:hover,.dashboard-links a[aria-current] { background:#e1f1e5; color:#19472e; }
-    .dashboard-links .dashboard-admin-link { background:#265b43; color:white; }
-    .dashboard-links .dashboard-admin-link:hover,.dashboard-links .dashboard-admin-link[aria-current] { background:#153e2e; color:#fff; }
-    #inicio,.module-section { scroll-margin-top:84px; }
     .survey-controls { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; }
     .survey-drop { border:2px dashed #a8c3ad; background:#f5faf5; border-radius:14px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:#265b43; }
     .survey-drop.is-dragging { background:#e1f1e5; border-color:#265b43; }
@@ -1135,10 +833,7 @@
     .admin-layout p { margin-top:5px; }
     .admin-layout a { color:#265b43; font-weight:700; }
     input[type="email"],input[type="password"] { width:100%; min-height:44px; padding:.55rem .75rem; border:1px solid #c9d6cb; border-radius:9px; font:inherit; background:#fff; color:#23362d; }
-    @media(max-width:1200px) { .dashboard-links { justify-content:flex-start; } }
     @media(max-width:850px) {
-      .dashboard-nav-inner { flex-direction:column; gap:4px; align-items:stretch; }
-      .dashboard-links { margin:0 -4px; }
       #inicio,.module-section { scroll-margin-top:120px; }
       .survey-results,.survey-controls,.admin-layout { grid-template-columns:1fr; }
     }
@@ -1146,79 +841,152 @@
     @media print { .dashboard-nav,.survey-controls,#mod-admin,#survey-clear,#survey-export { display:none !important; } }
 
   
-/* Workspace 2027: interfaz de módulos independientes */
-:root{--pt-sidebar:258px;--pt-bg:#f3f6f4;--pt-ink:#183d2b}
-html,body{background:var(--pt-bg)}
-.pt-sidebar{position:fixed;inset:0 auto 0 0;width:var(--pt-sidebar);background:linear-gradient(170deg,#153e2e,#102e23);color:#fff;z-index:105;display:flex;flex-direction:column;overflow-y:auto;padding:20px 13px}
-.pt-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white;font-weight:800;line-height:1.2;font-size:15px;margin:0 4px 23px}
-.pt-brand small{display:block;color:#a9d0b6;font-size:10px;letter-spacing:1.2px;margin-top:6px}
-.pt-brand-mark{display:grid;place-items:center;background:#e6f3e9;color:#153e2e;border-radius:11px;width:40px;height:40px;flex:none;font-weight:900}
-.pt-nav-group{margin:0 0 17px}.pt-nav-heading{color:#a9cbb6;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:8px 10px}
-.pt-sidebar nav a{display:flex;align-items:center;gap:10px;color:#dbe9df;text-decoration:none;font-size:14px;font-weight:600;padding:10px;border-radius:8px;margin:2px 0}
-.pt-sidebar nav a svg{flex:none;color:#b2d3be}.pt-sidebar nav a:hover,.pt-sidebar nav a[aria-current]{background:#34664c;color:#fff}.pt-sidebar nav a[aria-current]{box-shadow:inset 3px 0 #b6d8b9}
-.pt-sidebar-foot{margin-top:auto;border-top:1px solid #446452;padding:16px 8px 0;color:#d2e7d7;font-size:12px;display:flex;align-items:center;gap:7px}.pt-session-dot{width:8px;height:8px;border-radius:50%;background:#9cd2aa;flex:none}
-.pt-topbar{position:sticky;top:0;z-index:100;margin-left:var(--pt-sidebar);display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #dde6de;padding:13px clamp(14px,2.5vw,32px);min-height:66px}
-.pt-topbar small{display:block;font-size:10px;font-weight:800;color:#63786b;letter-spacing:1px}.pt-topbar strong{font-size:17px;color:var(--pt-ink)}.pt-top-tag{margin-left:auto;border-radius:8px;background:#e8f2e8;color:#265b43;padding:6px 12px;font-weight:800;font-size:12px}
-.pt-menu-btn,.pt-overlay{display:none}.page-grid{margin:0 0 0 var(--pt-sidebar);max-width:none;padding:clamp(14px,2.4vw,32px);gap:20px;overflow:visible}
-.hero-block{gap:12px;padding:16px}.hero-top-row{padding:clamp(18px,2.7vw,32px);border-radius:14px}.hero-top-row h1{max-width:850px}.hero-actions{align-self:center}
-body:not(.pt-home) .hero-top-row,body:not(.pt-home) .institutional-banner,body:not(.pt-home) .season-strip{display:none}
-body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:none;border:none}
-.sede-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sede-btn{padding:10px 12px;box-shadow:none}.sede-btn-title{font-size:1rem}
-.pt-executive,.pt-module-stack{display:flex;flex-direction:column;gap:16px}
-.pt-section-title p{color:#52665b;font-size:.91rem}.pt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pt-kpi{border-top:3px solid #91b29c;display:flex;flex-direction:column;gap:7px;padding:18px}.pt-kpi strong{font-size:clamp(1.6rem,2.8vw,2.35rem);line-height:1.15;color:#194b34;font-variant-numeric:tabular-nums}.pt-kpi small{font-size:.8rem;color:#617367}
-.pt-exec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.pt-chart{display:flex;flex-direction:column;gap:12px}.pt-chart h3{font-size:1.1rem}
-.pt-metric-row{margin:10px 0 14px}.pt-metric-label{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;margin-bottom:6px;overflow-wrap:anywhere}.pt-metric-label strong{white-space:nowrap}.pt-track{height:11px;background:#e7efe7;border-radius:20px;overflow:hidden}.pt-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#286849,#7eac89);transition:width .25s}
 .pt-resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pt-mini{background:#f2f7f2;border:1px solid #e0e9e0;border-radius:9px;padding:11px;display:flex;flex-direction:column;gap:4px}.pt-mini span{font-size:.85rem}.pt-mini strong{font-size:1.3rem;color:#265b43}
 .pt-task{padding:10px 0;border-bottom:1px solid #e2e9e2;display:flex;flex-direction:column;gap:4px}.pt-task strong{font-size:.86rem}.pt-task small,.pt-record small{color:#63756a;font-size:.78rem}
 .pt-locked{padding:24px;border:1px dashed #b1c7b6;background:#f4f8f4;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .pt-question{border:1px solid #d4e2d6;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px;margin:0}.pt-question legend{font-size:.8rem;font-weight:800;color:#265b43}.pt-question button{align-self:flex-end}.pt-record{border-bottom:1px solid #e1e8e1;padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere}.pt-record>div:first-child{display:flex;flex-direction:column;gap:4px;flex:1 1 160px}.pt-record a{text-decoration:none}.pt-result-card{border:1px solid #dfe8df;border-radius:10px;padding:12px}
-[data-pt-view][hidden]{display:none!important}.module-section{scroll-margin-top:80px}.institutional-banner{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(min-width:1450px){.institutional-banner{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media(max-width:1100px){.pt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-exec-grid{grid-template-columns:1fr}.sede-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:850px){.pt-sidebar{transform:translateX(-100%);transition:transform .2s ease}.pt-menu-open .pt-sidebar{transform:translateX(0)}.pt-menu-open .pt-overlay{display:block;position:fixed;inset:0;border:0;background:#0e251c88;z-index:104}.pt-menu-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dce5dc;background:white;color:#265b43;border-radius:9px;cursor:pointer}.page-grid,.pt-topbar{margin-left:0}.sede-bar{grid-template-columns:1fr}.sede-btn{padding:9px 12px}.hero-block{padding:12px}}
-@media(max-width:480px){.institutional-banner{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-kpi{padding:12px}.pt-kpis{gap:8px}.pt-top-tag{display:none}.pt-metric-label{flex-wrap:wrap}.pt-record .btn-row{width:100%}}
-@media print{.pt-sidebar,.pt-topbar,.pt-overlay{display:none!important}.page-grid{margin:0;padding:0}}
-
-  .pt-sidebar nav a.pt-events-link,.pt-sidebar nav a.pt-events-link span{color:#f4faed!important;font-weight:700}.pt-sidebar nav a.pt-events-link svg{color:#c8e68b;flex:none}.pt-sidebar nav a.pt-events-link:hover{background:#285b3d}.pt-admin-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 18px}.pt-admin-shortcuts a{display:block;padding:16px;border:1px solid var(--outline-variant);border-radius:12px;background:var(--surface-container-low);color:var(--on-surface);text-decoration:none}.pt-admin-shortcuts a:hover{border-color:var(--primary)}.pt-admin-shortcuts small{display:block;margin-top:5px;color:var(--on-surface-variant)}
-</style>
-  <link rel="stylesheet" href="assets/theme-v4.css">
-  <link rel="stylesheet" href="assets/visual-v5.css">
+  </style>
   <link rel="stylesheet" href="assets/partners-v6.css">
-  <link rel="stylesheet" href="assets/cursor-v8.css">
-  <link rel="stylesheet" href="assets/dark-v9.css">
+  <link rel="stylesheet" href="assets/cursor-v8.css?v=12">
+  <link rel="stylesheet" href="assets/territorio.css">
+  <link rel="stylesheet" href="assets/planeador.css">
 </head>
-<body>
-  <aside class="pt-sidebar" aria-label="Menú principal"><a href="#mod-inicio" class="pt-brand" data-pt-link="mod-inicio" data-title="Vista general"><span class="pt-brand-mark">PT</span><span>Planeación Territorial<small>CAUCA · 2027</small></span></a><nav><div class="pt-nav-group"><div class="pt-nav-heading">GENERAL</div><a class="pt-events-link" href="eventos.html" aria-label="Abrir agenda pública de eventos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg><span>Eventos y calendario</span></a><a href="#mod-inicio" data-pt-link="mod-inicio" data-title="Vista general"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Vista general</span></a></div><div class="pt-nav-group"><div class="pt-nav-heading">PLANEACIÓN</div><a href="#mod-aliados" data-pt-link="mod-aliados" data-title="Instituciones"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13 M8 21v-5h8v5 M3 21h18"/></svg><span>Instituciones</span></a><a href="#mod-emprendimientos" data-pt-link="mod-emprendimientos" data-title="Emprendimientos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3z M8 7V3h8v4 M3 12h18"/></svg><span>Emprendimientos</span></a><a href="#mod-cronograma" data-pt-link="mod-cronograma" data-title="Cronograma"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18"/></svg><span>Cronograma</span></a><a href="#mod-checklist" data-pt-link="mod-checklist" data-title="Checklist"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12 M9 12h12 M9 18h12 M3 6l1 1 2-2 M3 12l1 1 2-2 M3 18l1 1 2-2"/></svg><span>Checklist</span></a><a href="#mod-calculadora" data-pt-link="mod-calculadora" data-title="Recursos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4z M7 7h10 M8 12h1 M15 12h1 M8 16h1 M15 16h1"/></svg><span>Recursos</span></a></div><div class="pt-nav-group"><div class="pt-nav-heading">GESTIÓN Y ANÁLISIS</div><a href="#mod-encuestas" data-pt-link="mod-encuestas" data-title="Análisis de Excel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V7 M17 17V4"/></svg><span>Análisis de Excel</span></a><a href="#mod-crear-encuestas" data-pt-link="mod-crear-encuestas" data-title="Crear encuestas"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"/></svg><span>Crear encuestas</span></a><a href="#mod-evidencias" data-pt-link="mod-evidencias" data-title="Evidencias"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/></svg><span>Evidencias</span></a></div><div class="pt-nav-group"><div class="pt-nav-heading">CONFIGURACIÓN</div><a href="#mod-admin" data-pt-link="mod-admin" data-title="Administración"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><span>Administración</span></a></div></nav><div class="pt-sidebar-foot"><span class="pt-session-dot"></span><span id="pt-session">Modo consulta local</span></div></aside><button type="button" class="pt-overlay" id="pt-overlay" aria-label="Cerrar menú"></button><div class="pt-topbar"><button type="button" id="pt-menu" class="pt-menu-btn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18 M3 12h18 M3 18h18"/></svg></button><div><small>ESPACIO DE TRABAJO</small><strong id="pt-view-title">Vista general</strong></div><span class="pt-top-tag">Ciclo 2027</span><button class="pt-effects-button" id="pt-effects-toggle" type="button" aria-pressed="true" aria-label="Desactivar iluminación del cursor" title="Desactivar iluminación del cursor"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 14v6m-3-3h6M5 16v4m-2-2h4"/></svg><span>Efectos: ON</span></button><button id="pt-theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><svg class="pt-theme-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="pt-theme-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span>Modo oscuro</span></button></div>
-  <div class="page-grid" id="inicio">
-    <!-- HEADER & ALMANAC -->
-    <header class="hero-block">
-      <div class="hero-top-row">
-        <div class="hero-title-wrap">
-          <span class="kicker">Planeación Territorial Cauca · Ciclo 2027</span>
-          <h1>Encuentros de Saberes y Emprendimientos Sociales</h1>
-          <p class="hero-subtitle">
-            Herramienta operativa y calculadora en tiempo real para coordinar delegaciones, caracterización de emprendimientos (mínimo 2 participantes), salas temáticas simultáneas y logística por sede en Popayán, El Bordo y Santander de Quilichao.
-          </p>
+<body class="pt-home">
+  <a class="pt-skip" href="#inicio">Saltar al contenido</a>
+  <aside class="pt-sidebar" id="pt-sidebar" aria-label="Menú principal">
+    <div class="pt-brand-row">
+      <a href="#mod-inicio" class="pt-brand" data-pt-link="mod-inicio" data-title="Vista general"><img src="assets/cauca.svg" width="42" height="42" alt=""><span>Planeación Territorial<small>Cauca</small></span></a>
+      <button type="button" id="pt-close-menu" aria-label="Cerrar menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <nav aria-label="Secciones">
+      <div class="pt-nav-group">
+        <div class="pt-nav-heading">General</div>
+        <a href="#mod-inicio" data-pt-link="mod-inicio" data-title="Vista general"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Vista general</span></a>
+        <a class="pt-events-link" href="eventos.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg><span>Eventos y calendario</span></a>
+      </div>
+      <div class="pt-nav-group">
+        <div class="pt-nav-heading">Planeación</div>
+        <a href="#mod-aliados" data-pt-link="mod-aliados" data-title="Instituciones"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6H3ZM5 12v6m5-6v6m4-6v6m5-6v6M3 21h18"/></svg><span>Instituciones</span></a>
+        <a href="#mod-emprendimientos" data-pt-link="mod-emprendimientos" data-title="Emprendimientos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3z M8 7V3h8v4 M3 12h18"/></svg><span>Emprendimientos</span></a>
+        <a href="#mod-cronograma" data-pt-link="mod-cronograma" data-title="Cronograma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2"/></svg><span>Cronograma</span></a>
+        <a href="#mod-checklist" data-pt-link="mod-checklist" data-title="Tareas"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12 M9 12h12 M9 18h12 M3 6l1 1 2-2 M3 12l1 1 2-2 M3 18l1 1 2-2"/></svg><span>Tareas</span></a>
+        <a href="#mod-calculadora" data-pt-link="mod-calculadora" data-title="Recursos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5ZM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg><span>Recursos</span></a>
+      </div>
+      <div class="pt-nav-group">
+        <div class="pt-nav-heading">Gestión y análisis</div>
+        <a href="#mod-encuestas" data-pt-link="mod-encuestas" data-title="Análisis de Excel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V7 M17 17V4"/></svg><span>Análisis de Excel</span></a>
+        <a href="#mod-crear-encuestas" data-pt-link="mod-crear-encuestas" data-title="Crear encuestas"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"/></svg><span>Crear encuestas</span></a>
+        <a href="#mod-evidencias" data-pt-link="mod-evidencias" data-title="Evidencias"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/></svg><span>Evidencias</span></a>
+      </div>
+      <div class="pt-nav-group">
+        <div class="pt-nav-heading">Configuración</div>
+        <a href="#mod-admin" data-pt-link="mod-admin" data-title="Administración"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><span>Administración</span></a>
+      </div>
+    </nav>
+    <div class="pt-sidebar-foot"><span class="pt-session-dot"></span><span id="pt-session">Modo local</span></div>
+  </aside>
+  <button type="button" id="pt-overlay" tabindex="-1" aria-label="Cerrar menú"></button>
+  <div class="pt-topbar">
+    <button type="button" id="pt-menu" aria-controls="pt-sidebar" aria-label="Abrir menú" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <button type="button" id="pt-collapse" aria-controls="pt-sidebar" aria-label="Ocultar menú" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"/></svg></button>
+    <strong id="pt-view-title">Vista general</strong>
+    <button type="button" id="pt-search" aria-label="Buscar sección" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><span>Buscar sección…</span><kbd>Ctrl K</kbd></button>
+    <button class="pt-effects-button" id="pt-effects-toggle" type="button" aria-pressed="true" aria-label="Desactivar iluminación del cursor" title="Desactivar iluminación del cursor"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 14v6m-3-3h6M5 16v4m-2-2h4"/></svg><span>Efectos: ON</span></button>
+    <button id="pt-theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><svg class="pt-theme-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="pt-theme-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span>Modo oscuro</span></button>
+  </div>
+  <dialog id="pt-finder" aria-label="Buscar sección">
+    <div class="pt-find-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input type="search" placeholder="Buscar sección o acción" aria-label="Buscar sección o acción" id="pt-query" autofocus>
+      <button id="pt-close-search" type="button" aria-label="Cerrar buscador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <nav id="pt-results" aria-label="Resultados"></nav>
+    <p id="pt-no-results" role="status" hidden>Sin coincidencias. Prueba con “tareas” o “eventos”.</p>
+  </dialog>
+  <main class="page-grid" id="inicio" tabindex="-1">
+    <div id="pt-context" hidden>
+      <div><strong id="pt-meeting"></strong><span id="pt-venue"></span></div>
+      <label class="pt-select"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg>
+            <select id="pt-active-site" aria-label="Cambiar sede de trabajo"></select>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+    </div>
+    <section id="mod-inicio" data-pt-view aria-label="Vista general">
+      <header class="pt-cover">
+        <span class="pt-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Cauca, Colombia <i></i> Ciclo 2027</span>
+        <h1>Encuentros de Saberes <span>y Emprendimientos Sociales</span></h1>
+        <div class="pt-cover-actions">
+          <a href="eventos.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15h1m3 0h1m3 0h1"/></svg> Ver eventos</a>
+          <button type="button" data-pt-quick="mod-cronograma">Ver cronograma <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </div>
-        <svg class="pt-hero-art" viewBox="0 0 300 255" fill="none" aria-hidden="true" focusable="false">
-<defs><linearGradient id="pt-land-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ebf2d0"/><stop offset="1" stop-color="#b7d954"/></linearGradient><clipPath id="pt-land-clip"><circle cx="150" cy="127" r="102"/></clipPath><linearGradient id="pt-land-green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#497f4b"/><stop offset="1" stop-color="#14432a"/></linearGradient></defs>
-<circle cx="150" cy="127" r="116" stroke="#e7efdc" stroke-opacity=".3" stroke-dasharray="3 7"/>
-<g class="pt-hero-orbit"><circle cx="150" cy="127" r="119" stroke="#b7d954" stroke-opacity=".18"/><circle cx="269" cy="127" r="4" fill="#b7d954"/><circle cx="31" cy="127" r="3" fill="#e7efdc"/></g>
-<g class="pt-hero-land"><circle cx="150" cy="127" r="102" fill="url(#pt-land-sky)"/><g clip-path="url(#pt-land-clip)"><circle cx="199" cy="83" r="26" fill="#fff4d9"/><path d="M34 166L91 82l26 29 29-49 72 100z" fill="#83a978"/><path d="M73 175l66-85 28 35 33-41 64 91z" fill="#4e8451"/><path d="M34 173q53-45 106-13t128-13v91H34z" fill="url(#pt-land-green)"/><path d="M38 210q65-54 131-30t99-5v54H38z" fill="#b7d954"/><path d="M32 227q76-45 128-17t112-9v52H32z" fill="#386b42"/><path d="M55 228q57-25 102-20M75 244q50-24 104-18M172 200q47 12 86-7" stroke="#dcebb5" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/><path d="M150 168c-10-8-15-17-15-25a15 15 0 1 1 30 0c0 8-5 17-15 25z" fill="#fffefa" stroke="#14432a" stroke-width="2"/><circle cx="150" cy="143" r="5" fill="#14432a"/></g><circle cx="150" cy="127" r="102" stroke="#d5e6aa" stroke-width="2"/></g>
-<g class="pt-hero-spark"><path d="M45 48v16m-8-8h16" stroke="#d4e99f" stroke-width="2" stroke-linecap="round"/></g><g class="pt-hero-spark"><path d="M260 63v12m-6-6h12" stroke="#d4e99f" stroke-width="2" stroke-linecap="round"/></g><circle cx="252" cy="216" r="3" fill="#b7d954"/><circle cx="48" cy="201" r="3" fill="#e7efdc"/>
-</svg>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-secondary" onclick="exportarResumenCSV()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Exportar Plan (.CSV)
-          </button>
-          <button type="button" id="btn-reset-sede" class="btn btn-danger" onclick="resetearSedeActual(this)">
-            Restablecer sede
-          </button>
+      </header>
+      <div class="pt-summary-head">
+        <h2 id="pt-summary-title" aria-live="polite">Resumen territorial</h2>
+        <label class="pt-select"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg>
+            <select id="pt-scope" aria-label="Filtrar resumen por sede"></select>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+      </div>
+      <div id="pt-local-info" hidden>
+        <div><strong id="pt-exec-sede"></strong><p id="pt-exec-venue"></p></div>
+        <button type="button" class="btn btn-secondary" onclick="exportarResumenCSV()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M12 3v13m-5-5 5 5 5-5"/></svg> Exportar plan CSV</button>
+      </div>
+      <div class="pt-kpis">
+          <div class="card pt-kpi">
+            <span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4 M16 3a4 4 0 0 1 0 8"/></svg></span>
+            <div><span>Aforo proyectado</span><strong id="pt-global-personas">—</strong></div>
+            <small id="pt-caption-personas"></small>
+          </div>
+          <div class="card pt-kpi">
+            <span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z M5 14v7h14v-7 M10 21v-5h4v5"/></svg></span>
+            <div><span>Stands registrados</span><strong id="pt-global-stands">—</strong></div>
+            <small id="pt-caption-stands"></small>
+          </div>
+          <div class="card pt-kpi">
+            <span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18 M5 21V8l7-5 7 5v13 M9 12h6 M9 16h6"/></svg></span>
+            <div><span>Delegaciones</span><strong id="pt-global-aliados">—</strong></div>
+            <small id="pt-caption-aliados"></small>
+          </div>
+          <div class="card pt-kpi">
+            <span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v17h14V4h-3 M8 4V2h8v4H8z M8 13l3 3 5-6"/></svg></span>
+            <div><span>Avance de tareas</span><strong id="pt-global-check">—</strong></div>
+            <small id="pt-caption-check"></small>
+          </div>
+      </div>
+      <div id="pt-overview" class="pt-exec-grid">
+        <div class="card pt-chart">
+          <div class="pt-panel-head"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15h1m3 0h1m3 0h1"/></svg> Encuentros por sede</h3><small>2027</small></div>
+          <div id="sede-bar"></div>
+        </div>
+        <div class="card pt-chart">
+          <div class="pt-panel-head">
+            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5M13 16V5M18 16V9"/></svg> Comparar sedes</h3>
+            <div role="group" aria-label="Indicador por sede" class="pt-segment">
+              <button type="button" aria-pressed="true" aria-controls="pt-site-chart">Aforo</button>
+              <button type="button" aria-pressed="false" aria-controls="pt-progress-chart">Tareas</button>
+            </div>
+          </div>
+          <div id="pt-site-chart" aria-label="Aforo proyectado por sede"></div>
+          <div class="pt-progress-layout" id="pt-progress-chart" hidden>
+            <div class="pt-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="49"/><circle id="pt-overall-ring" cx="60" cy="60" r="49" pathLength="100" stroke-dasharray="0 100"/></svg>
+              <strong id="pt-overall-ring-number">—</strong>
+            </div>
+            <div id="pt-site-progress"></div>
+          </div>
         </div>
       </div>
+      <div id="pt-site-detail" class="pt-exec-grid" hidden>
+        <div class="card pt-chart"><h3>Recursos previstos</h3><div id="pt-resources" class="pt-resource-grid"></div>
+          <button type="button" class="btn btn-secondary" data-pt-quick="mod-calculadora">Abrir calculadora</button></div>
+        <div class="card pt-chart"><h3>Tareas prioritarias</h3><div id="pt-pending"></div>
+          <button type="button" class="btn btn-secondary" data-pt-quick="mod-checklist">Ver todas las tareas</button></div>
+      </div>
+  <div class="pt-quick-section"><h3>Accesos rápidos</h3><div class="pt-quick-grid"><button type="button" class="pt-quick-link" data-pt-quick="mod-aliados"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18 M5 21V8l7-5 7 5v13 M9 12h6 M9 16h6"/></svg></span><strong>Instituciones<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Delegaciones y confirmaciones</small></button><button type="button" class="pt-quick-link" data-pt-quick="mod-checklist"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v17h14V4h-3 M8 4V2h8v4H8z M8 13l3 3 5-6"/></svg></span><strong>Tareas<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Tareas y seguimiento</small></button><button type="button" class="pt-quick-link" data-pt-quick="mod-crear-encuestas"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"/></svg></span><strong>Encuestas<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Crear y ver resultados</small></button><button type="button" class="pt-quick-link" data-pt-quick="mod-evidencias"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z"/></svg></span><strong>Evidencias<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Fotografías y documentos</small></button></div></div>
 
+      <details id="pt-reset" hidden><summary>Restablecer sede</summary>
+        <p>Se perderán los cambios del plan de <strong id="pt-reset-name"></strong>. Pulsa dos veces para volver a los datos iniciales.</p>
+        <button type="button" id="btn-reset-sede" class="btn btn-danger" onclick="resetearSedeActual(this)">Restablecer sede</button>
+      </details>
+      <div class="pt-partners">
       <!-- Logos institucionales. UNAD: Universidad Nacional Abierta y a Distancia,
            fuente: https://commons.wikimedia.org/wiki/File:Logo_de_la_UNAD.svg
            CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ (sin modificación).
@@ -1238,40 +1006,22 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       </div>
 
       <div class="pt-carousel-controls" id="pt-carousel-controls" hidden><div class="pt-carousel-nav"><button type="button" class="pt-carousel-button" id="pt-carousel-prev" aria-label="Instituciones anteriores">‹</button><span class="pt-carousel-progress" id="pt-carousel-status"></span><button type="button" class="pt-carousel-button" id="pt-carousel-next" aria-label="Instituciones siguientes">›</button></div><button type="button" class="pt-carousel-play" id="pt-carousel-play" aria-pressed="false">▷ Reproducir</button></div></div>
-      <!-- La agenda publica tiene un calendario exclusivo en eventos.html. -->
-      <!-- Sede Switcher -->
-      <div class="sede-bar" id="sede-bar" role="tablist" aria-label="Seleccionar sede 2027"></div>
-
-    </header>
-
-    <!-- LIVE EXECUTIVE SUMMARY STRIP (1 Pale-leaf highlight card) -->
-
-    <section id="mod-inicio" data-pt-view aria-label="Resumen ejecutivo" class="pt-executive">
-  <div class="pt-section-title"><div><span class="kicker">Vista ejecutiva · Todas las sedes</span><h2>Panorama territorial</h2><p>Indicadores calculados a partir del plan actual; no representan asistencia verificada.</p></div></div>
-  <div class="pt-kpis">
-    <div class="card pt-kpi"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4 M16 3a4 4 0 0 1 0 8"/></svg></span><span class="mono-label">Aforo proyectado</span><strong id="pt-global-personas">—</strong><small>Total de las tres sedes</small></div><div class="card pt-kpi"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z M5 14v7h14v-7 M10 21v-5h4v5"/></svg></span><span class="mono-label">Stands registrados</span><strong id="pt-global-stands">—</strong><small>Emprendimientos</small></div><div class="card pt-kpi"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18 M5 21V8l7-5 7 5v13 M9 12h6 M9 16h6"/></svg></span><span class="mono-label">Delegaciones confirmadas</span><strong id="pt-global-aliados">—</strong><small>Registros por sede</small></div><div class="card pt-kpi"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v17h14V4h-3 M8 4V2h8v4H8z M8 13l3 3 5-6"/></svg></span><span class="mono-label">Avance operativo</span><strong id="pt-global-check">—</strong><small>Tareas completadas / total</small></div>
-  </div>
-  <div class="pt-exec-grid"><div class="card pt-chart"><h3>Aforo proyectado por sede</h3><p class="survey-muted">Comparación de la capacidad prevista.</p><div id="pt-site-chart"></div></div><div class="card pt-chart"><h3>Cumplimiento de alistamiento</h3><p class="survey-muted">Porcentaje de tareas completadas.</p><div class="pt-progress-layout"><div class="pt-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="pt-ring-track" cx="60" cy="60" r="49" pathLength="100"/><circle id="pt-overall-ring" class="pt-ring-value" cx="60" cy="60" r="49" pathLength="100" stroke-dasharray="0 100"/></svg><div class="pt-ring-center"><strong id="pt-overall-ring-number">—</strong><small>avance total</small></div></div><div id="pt-progress-chart"></div></div></div></div>
-  <div class="pt-quick-section"><h3>Accesos rápidos</h3><div class="pt-quick-grid"><button type="button" class="pt-quick-link" data-pt-quick="mod-aliados"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18 M5 21V8l7-5 7 5v13 M9 12h6 M9 16h6"/></svg></span><strong>Instituciones<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Delegaciones y confirmaciones</small></button><button type="button" class="pt-quick-link" data-pt-quick="mod-checklist"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v17h14V4h-3 M8 4V2h8v4H8z M8 13l3 3 5-6"/></svg></span><strong>Checklist<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Tareas y seguimiento</small></button><button type="button" class="pt-quick-link" data-pt-quick="mod-crear-encuestas"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"/></svg></span><strong>Encuestas<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Diseña formularios y analiza resultados</small></button><button type="button" class="pt-quick-link" data-pt-quick="mod-evidencias"><span class="pt-kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z"/></svg></span><strong>Evidencias<span aria-hidden="true" class="pt-quick-arrow">→</span></strong><small>Fotografías y documentos</small></button></div></div>
-  <div class="pt-section-title"><div><span class="kicker">Sede seleccionada</span><h2 id="pt-exec-sede">—</h2></div></div>
-  <div class="kpi-grid" id="top-kpi-grid"></div>
-  <div class="pt-exec-grid"><div class="card pt-chart"><h3>Recursos previstos</h3><div id="pt-resources" class="pt-resource-grid"></div><button type="button" class="btn btn-secondary" onclick="scrollToModule('mod-calculadora')">Ver calculadora</button></div><div class="card pt-chart"><h3>Tareas pendientes prioritarias</h3><div id="pt-pending"></div><button type="button" class="btn btn-secondary" onclick="scrollToModule('mod-checklist')">Abrir checklist</button></div></div>
-</section>
+      </div>
+    </section>
 
     <!-- MÓDULO 1: DELEGACIONES Y ASISTENTES POR ALIADO -->
-    <section class="module-section" data-pt-view id="mod-aliados">
+    <section class="module-section" data-pt-view hidden id="mod-aliados">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="kicker">Módulo 01 · Articulación Interinstitucional</span>
-          <h2>Control de Delegaciones y Asistentes por Aliado</h2>
-          <p class="section-desc">
-            Cree, edite o actualice manualmente cada institución aliada, su vocero o representación, cupos asignados, asistentes confirmados y estado de confirmación. Los cambios actualizan automáticamente la calculadora de insumos y la lista de responsables del checklist.
-          </p>
+          <h2>Instituciones y delegaciones</h2>
+          <p class="section-desc">Registra los cupos y asistentes de cada institución. Los cambios actualizan los recursos y los responsables de las tareas.</p>
         </div>
       </div>
 
       <div class="workspace-split">
         <!-- Form: Create / Edit Ally -->
+        <details class="pt-editor" id="aliado-editor">
+          <summary><span aria-hidden="true">+</span> <span class="pt-add">Agregar institución</span><span class="pt-hide">Ocultar formulario</span></summary>
         <form class="form-panel" id="aliado-form" onsubmit="guardarAliado(event)" novalidate>
           <div class="form-panel-header">
             <h3 id="aliado-form-title">Agregar nuevo aliado</h3>
@@ -1333,6 +1083,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
             <button type="submit" id="aliado-submit-btn" class="btn btn-primary">Guardar aliado</button>
           </div>
         </form>
+        </details>
 
         <!-- List & Filter: Allies -->
         <div style="display: flex; flex-direction: column; gap: var(--space-md);">
@@ -1371,21 +1122,18 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
     </section>
 
     <!-- MÓDULO 2: CARACTERIZACIÓN DE EMPRENDIMIENTOS -->
-    <section class="module-section" data-pt-view id="mod-emprendimientos">
+    <section class="module-section" data-pt-view hidden id="mod-emprendimientos">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="kicker">Módulo 02 · Tejido Productivo y Comunitario</span>
-          <h2>Caracterización de Emprendimientos (Mínimo 2 Participantes)</h2>
-          <p class="section-desc">
-            Configure dinámicamente la meta de stands y administre los emprendimientos sociales y cafeteros con su categoría productiva, municipio de origen y al menos dos participantes obligatorios por iniciativa.
-          </p>
+          <h2>Emprendimientos</h2>
+          <p class="section-desc">Define la meta de stands y registra al menos dos participantes por emprendimiento.</p>
         </div>
       </div>
 
       <!-- Dynamic Stand Count Configurator -->
       <div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-lg); align-items: end;">
         <div class="form-field">
-          <label for="meta-stands-input">Meta configurable de emprendimientos (stands proyectados)</label>
+          <label for="meta-stands-input">Meta de stands</label>
           <div style="display: flex; gap: var(--space-sm); align-items: center;">
             <button type="button" class="btn btn-secondary btn-sm" onclick="ajustarMetaStands(-1)" aria-label="Disminuir meta en 1">−1</button>
             <input type="number" id="meta-stands-input" min="1" max="150" value="30" oninput="actualizarMetaStands(this.value)">
@@ -1415,6 +1163,8 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
       <div class="workspace-split">
         <!-- Form: Add / Edit Emprendimiento -->
+        <details class="pt-editor" id="emp-editor">
+          <summary><span aria-hidden="true">+</span> <span class="pt-add">Agregar emprendimiento</span><span class="pt-hide">Ocultar formulario</span></summary>
         <form class="form-panel card-wrapper" id="emp-form" onsubmit="guardarEmprendimiento(event)" novalidate>
           <div class="form-panel-header">
             <h3 id="emp-form-title">Registrar emprendimiento</h3>
@@ -1492,6 +1242,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
             <button type="button" class="btn btn-tertiary btn-sm" onclick="generarCuposRapidos(5)">+5 stands de muestra</button>
           </div>
         </form>
+        </details>
 
         <!-- Emprendimientos Filter + Cards -->
         <div style="display: flex; flex-direction: column; gap: var(--space-md);">
@@ -1529,14 +1280,11 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
     </section>
 
     <!-- MÓDULO 3: CRONOGRAMA POR MOMENTOS Y 2 SALAS TEMÁTICAS -->
-    <section class="module-section" data-pt-view id="mod-cronograma">
+    <section class="module-section" data-pt-view hidden id="mod-cronograma">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="kicker">Módulo 03 · Estructura de la Jornada</span>
-          <h2>Cronograma por Momentos y Salas Temáticas Simultáneas (30 min)</h2>
-          <p class="section-desc">
-            Gestione los momentos clave del evento: Bienvenida, Exposición libre de stands, Actos culturales y las 2 Salas Temáticas simultáneas de 30 minutos lideradas por las comunidades con moderador experto.
-          </p>
+          <h2>Cronograma del encuentro</h2>
+          <p class="section-desc">Organiza las actividades de la jornada y las dos salas simultáneas de 30 minutos.</p>
         </div>
       </div>
 
@@ -1605,6 +1353,8 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
       <!-- Editable Timeline + Form -->
       <div class="workspace-split">
+        <details class="pt-editor" id="crono-editor">
+          <summary><span aria-hidden="true">+</span> <span class="pt-add">Agregar actividad</span><span class="pt-hide">Ocultar formulario</span></summary>
         <form class="form-panel" id="crono-form" onsubmit="guardarMomento(event)" novalidate>
           <div class="form-panel-header">
             <h3 id="crono-form-title">Agregar momento a la agenda</h3>
@@ -1656,24 +1406,22 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
             <button type="submit" id="crono-submit-btn" class="btn btn-primary">Guardar momento</button>
           </div>
         </form>
+        </details>
 
         <div class="timeline-list" id="timeline-list"></div>
       </div>
     </section>
 
     <!-- MÓDULO 4: CHECKLIST DINÁMICO Y OPERATIVO -->
-    <section class="module-section" data-pt-view id="mod-checklist">
+    <section class="module-section" data-pt-view hidden id="mod-checklist">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="kicker">Módulo 04 · Control de Ejecución por Fases</span>
-          <h2>Checklist Operativo Parametrizado por Responsables</h2>
-          <p class="section-desc">
-            Seguimiento integral de tareas para Antes (publicidad e invitaciones), Durante (mobiliario, sonido, microfonía, proyección y refrigerios) y Después (agradecimientos, constancias en 5 días y evaluación).
-          </p>
+          <h2>Tareas del encuentro</h2>
+          <p class="section-desc">Filtra por fase o responsable y marca las tareas que ya terminaste.</p>
         </div>
         <div style="min-width: 240px;">
           <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-            <span class="mono-label">Avance total del checklist</span>
+            <span class="mono-label">Avance de tareas</span>
             <span id="check-progress-pct" class="tabular-fig">0%</span>
           </div>
           <div class="progress-track">
@@ -1710,6 +1458,8 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
       <div class="workspace-split">
         <!-- Form: Add Checklist Task -->
+        <details class="pt-editor" id="check-editor">
+          <summary><span aria-hidden="true">+</span> <span class="pt-add">Agregar tarea</span><span class="pt-hide">Ocultar formulario</span></summary>
         <form class="form-panel" id="check-form" onsubmit="guardarTareaChecklist(event)" novalidate>
           <h3 id="check-form-title">Agregar tarea operativa</h3>
           <div class="form-grid">
@@ -1740,9 +1490,10 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
           </div>
           <div id="check-msg" class="inline-msg" role="status" aria-live="polite"></div>
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary">Añadir al checklist</button>
+            <button type="submit" class="btn btn-primary">Guardar tarea</button>
           </div>
         </form>
+        </details>
 
         <!-- Checklist items -->
         <div class="check-list-items" id="check-list-items"></div>
@@ -1750,14 +1501,11 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
     </section>
 
     <!-- MÓDULO 5: CALCULADORA DE RECURSOS E INSUMOS EN TIEMPO REAL -->
-    <section class="module-section" data-pt-view id="mod-calculadora">
+    <section class="module-section" data-pt-view hidden id="mod-calculadora">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="kicker">Módulo 05 · Dimensionamiento Logístico Automático</span>
-          <h2>Calculadora de Recursos e Insumos en Tiempo Real</h2>
-          <p class="section-desc">
-            Los requerimientos de mobiliario, refrigerios, sonido, microfonía, proyección y acreditación QR se recalculan instantáneamente a partir de los aliados y emprendimientos configurados en los módulos 01 y 02.
-          </p>
+          <h2>Calculadora de recursos</h2>
+          <p class="section-desc">Ajusta las cantidades por persona y por stand. Los totales se actualizan con los datos de la sede.</p>
         </div>
       </div>
 
@@ -1821,11 +1569,10 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
     </section>
 
 
-    <section class="module-section" data-pt-view id="mod-encuestas" aria-labelledby="survey-heading">
+    <section class="module-section" data-pt-view hidden id="mod-encuestas" aria-labelledby="survey-heading">
       <div class="section-header"><div class="section-title-group">
-        <span class="kicker">Módulo 06 · Inteligencia de datos</span>
         <h2 id="survey-heading">Análisis de encuestas</h2>
-        <p class="section-desc">Importa las respuestas de una encuesta, selecciona una pregunta y visualiza la distribución de respuestas sin configurar una base de datos.</p>
+          <p class="section-desc">Carga un archivo de Excel o CSV y elige una pregunta para ver sus resultados.</p>
       </div><button class="btn btn-secondary" id="survey-clear" type="button">Limpiar análisis</button></div>
       <div class="survey-controls">
         <div class="survey-drop" id="survey-drop">
@@ -1856,20 +1603,19 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
         </div>
       </div>
     </section>
-    <section class="module-section" data-pt-view id="mod-admin" aria-labelledby="admin-heading">
+    <section class="module-section" data-pt-view hidden id="mod-admin" aria-labelledby="admin-heading">
       <div class="section-header"><div class="section-title-group">
-        <span class="kicker">Módulo 07 · Gestión segura</span>
-        <h2 id="admin-heading">Administración del planeador</h2>
-        <p class="section-desc">Acceso reservado a administradores autorizados. Gestiona los respaldos de las tres sedes y personaliza los logos de la página.</p>
+        <h2 id="admin-heading">Administración</h2>
+          <p class="section-desc">Gestiona las copias de seguridad, los eventos y los contenidos del sitio.</p>
       </div><span class="tag tag-neutral" id="admin-indicator">Comprobando configuración</span></div>
-      <div class="pt-admin-shortcuts" aria-label="Accesos de gestión"><a href="eventos.html#gestion"><strong>Gestionar eventos</strong><small>Publicar, editar y retirar actividades de la agenda.</small></a><a href="#mod-crear-encuestas"><strong>Gestionar encuestas</strong><small>Crear formularios y consultar respuestas.</small></a><a href="#mod-evidencias"><strong>Gestionar evidencias</strong><small>Subir y consultar documentos por sede.</small></a><a href="#pt-brand-name" onclick="document.querySelector('.pt-brand-panel').scrollIntoView({block:'start'});return false"><strong>Logos institucionales</strong><small>Personalizar las imágenes y enlaces del inicio.</small></a></div><div class="admin-layout">
-        <div class="card admin-intro">
+      <div hidden class="pt-admin-shortcuts" aria-label="Accesos de gestión"><a href="eventos.html#gestion"><strong>Gestionar eventos</strong><small>Publicar, editar y retirar actividades de la agenda.</small></a><a href="#mod-crear-encuestas"><strong>Gestionar encuestas</strong><small>Crear formularios y consultar respuestas.</small></a><a href="#mod-evidencias"><strong>Gestionar evidencias</strong><small>Subir y consultar documentos por sede.</small></a><a href="#pt-brand-name" onclick="document.querySelector('.pt-brand-panel').scrollIntoView({block:'start'});return false"><strong>Logos institucionales</strong><small>Personalizar las imágenes y enlaces del inicio.</small></a></div><div class="admin-layout">
+        <div class="card admin-intro" id="pt-access-intro">
           <span class="admin-lock" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/></svg></span>
-          <h3>Acceso institucional</h3><p>Autenticación por correo y contraseña mediante Supabase. Las políticas de acceso de la base de datos restringen la lectura y escritura a usuarios autorizados.</p>
-          <p>El planeador local y las encuestas siguen disponibles sin sesión. Los archivos de encuestas no se incluyen en los respaldos.</p>
+          <h3>Acceso institucional</h3><p>Usa el correo y la contraseña de tu cuenta de administrador para publicar cambios y guardar el plan en la nube.</p>
+          <p>Puedes consultar el plan y analizar archivos sin iniciar sesión. Los archivos de encuestas no se incluyen en los respaldos.</p>
         </div>
         <div class="card">
-          <div id="admin-unconfigured"><h3>Conexión pendiente</h3><p>Configura el proyecto de Supabase, ejecuta el esquema SQL y registra un administrador. No existe una contraseña predeterminada ni un acceso simulado.</p><p class="survey-muted">Consulta <a href="https://github.com/TH3-ART-F0R-CR4CK1N6/Planeaci-n-Territorial-Cauca/blob/main/SUPABASE.md" target="_blank" rel="noopener noreferrer">la guía de configuración</a> del repositorio.</p></div>
+          <div id="admin-unconfigured" hidden><h3>Conexión pendiente</h3><p>Configura el proyecto de Supabase, ejecuta el esquema SQL y registra un administrador. No existe una contraseña predeterminada ni un acceso simulado.</p><p class="survey-muted">Consulta <a href="https://github.com/TH3-ART-F0R-CR4CK1N6/Planeaci-n-Territorial-Cauca/blob/main/SUPABASE.md" target="_blank" rel="noopener noreferrer">la guía de configuración</a> del repositorio.</p></div>
           <form id="admin-login" class="admin-form" hidden>
             <h3>Iniciar sesión</h3>
             <div class="form-field"><label for="admin-email">Correo electrónico</label><input id="admin-email" type="email" autocomplete="username" required placeholder="correo@institucion.edu.co"></div>
@@ -1877,14 +1623,14 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
             <button type="submit" id="admin-login-btn" class="btn btn-primary">Ingresar al panel</button>
           </form>
           <div id="admin-workspace" class="admin-form" hidden>
-            <h3>Panel de respaldo</h3><p id="admin-user"></p>
+            <h3>Copias de seguridad</h3><p id="admin-user"></p>
             <p>Guarda el plan actual de todas las sedes o restaura el último respaldo compartido. Cargar un respaldo reemplaza los datos de la sesión actual. Al cerrar sesión se restaura la vista local anterior.</p>
             <div class="btn-row"><button type="button" class="btn btn-primary" id="admin-save">Guardar en la nube</button><button type="button" class="btn btn-secondary" id="admin-load">Cargar respaldo</button><button type="button" class="btn btn-danger" id="admin-signout">Cerrar sesión</button></div>
           </div>
-          <p class="dashboard-status" id="admin-status" role="status" aria-live="polite">Configuración pendiente.</p>
+          <p class="dashboard-status" id="admin-status" role="status" aria-live="polite">Comprobando la conexión…</p>
         </div>
       </div>
-      <div class="card pt-brand-panel">
+      <div class="card pt-brand-panel" hidden>
         <div class="pt-brand-heading"><div><span class="kicker">Personalización del sitio</span><h3>Logos institucionales</h3><p>Administra las imágenes que aparecen en el inicio. Configura el nombre, la imagen y el enlace al sitio oficial de cada institución.</p></div><span class="pt-brand-count" id="pt-brand-count">0 / 24 logos</span></div>
         <div class="pt-locked" id="pt-brand-lock"><strong>Inicia sesión como administrador</strong><p>Una vez conectado podrás modificar y publicar el banner para todos los visitantes.</p></div>
         <div id="pt-brand-work" hidden class="pt-module-stack">
@@ -1906,7 +1652,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       </div>
     </section>
 
-<section class="module-section" data-pt-view id="mod-crear-encuestas" aria-labelledby="pt-builder-heading">
+<section class="module-section" data-pt-view hidden id="mod-crear-encuestas" aria-labelledby="pt-builder-heading">
   <div class="section-header"><div><span class="kicker">Gestión y análisis</span><h2 id="pt-builder-heading">Creador de encuestas</h2><p class="section-desc">Diseña formularios de selección única, publica un enlace y consulta los resultados.</p></div></div>
   <div class="pt-locked" id="pt-survey-lock"><h3>Acceso administrativo requerido</h3><p>Inicia sesión para crear o publicar encuestas.</p><button type="button" class="btn btn-primary" onclick="scrollToModule('mod-admin')">Ir a administración</button></div>
   <div id="pt-survey-work" hidden class="pt-module-stack">
@@ -1915,7 +1661,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
     <p id="pt-survey-status" class="dashboard-status" role="status">Crea una encuesta o selecciona sus resultados.</p><div class="card pt-module-stack" id="pt-survey-results"><h3>Resultados de encuestas</h3><p>Selecciona Resultados en una encuesta guardada.</p></div>
   </div>
 </section>
-<section class="module-section" data-pt-view id="mod-evidencias" aria-labelledby="pt-evidence-heading">
+<section class="module-section" data-pt-view hidden id="mod-evidencias" aria-labelledby="pt-evidence-heading">
   <div class="section-header"><div><span class="kicker">Gestión documental</span><h2 id="pt-evidence-heading">Gestor de evidencias</h2><p class="section-desc">Organiza fotografías y documentos PDF por sede y categoría en un almacenamiento privado.</p></div></div>
   <div class="pt-locked" id="pt-evidence-lock"><h3>Acceso administrativo requerido</h3><p>Inicia sesión para consultar o cargar archivos.</p><button type="button" class="btn btn-primary" onclick="scrollToModule('mod-admin')">Ir a administración</button></div>
   <div id="pt-evidence-work" hidden class="pt-module-stack">
@@ -1927,9 +1673,9 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       <div>
         <strong>Fuentes base del planificador:</strong> Informes de Evaluación I–VI Encuentros de Saberes y Emprendimientos Sociales (FEDECAFE – UNAD ZCSUR, 2024–2026), registros de asistencia por stands y Acta de Reunión de Aliados del 13 de noviembre de 2026 (Proyección Plan de Capacitación y Encuentros 2027).
       </div>
-      <div class="mono-label" id="save-status-badge">Estado sincronizado</div>
+      <div class="mono-label" id="save-status-badge">Modo local</div>
     </footer>
-  </div>
+  </main>
 
   <api-shim></api-shim>
   <script>
@@ -2193,7 +1939,9 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
     function seleccionarSede(sedeId) {
       if (!appState.sedes[sedeId]) return;
+      if (sedeId === appState.activeSedeId) return;
       appState.activeSedeId = sedeId;
+      document.querySelectorAll('.pt-editor').forEach(panel => panel.open = false);
       cancelarEdicionAliado();
       cancelarEdicionEmp();
       cancelarEdicionMomento();
@@ -2203,7 +1951,8 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
     function resetearSedeActual(btn) {
       if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
+      if (btn.dataset.armed !== `true` || btn.dataset.site !== appState.activeSedeId) {
+        btn.dataset.site = appState.activeSedeId;
         btn.dataset.armed = `true`;
         btn.classList.add(`is-armed`);
         btn.textContent = `¿Confirmar reinicio?`;
@@ -2228,49 +1977,6 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       cancelarEdicionMomento();
       renderAll();
       persistState();
-    }
-
-    /* =========================================================================
-       RENDER HEADER, ALMANAC & TOP KPIs
-       ========================================================================= */
-    function renderAlmanacAndSedes() {
-      const cellsWrap = document.getElementById(`season-cells`);
-      const sedeBar = document.getElementById(`sede-bar`);
-      const activeSede = getActiveSede();
-
-      const peakMap = { 2: `popayan`, 5: `elbordo`, 8: `santander` };
-      const prepMonths = [1, 4, 7, 10]; // Feb, May, Ago, Nov (reunión aliados)
-
-      if (cellsWrap) {
-        cellsWrap.innerHTML = MESES_ES.map(function(m, idx) {
-          const peakSede = peakMap[idx];
-          if (peakSede) {
-            const isSel = peakSede === activeSede.id ? `is-active-sede` : ``;
-            const label = appState.sedes[peakSede].nombre;
-            return `<button type="button" class="season-cell is-peak ${isSel}" title="Cambiar a ${escapeHtml(label)}" onclick="seleccionarSede('${peakSede}')">${m}</button>`;
-          }
-          const isPrep = prepMonths.indexOf(idx) !== -1 ? `is-prep` : ``;
-          return `<span class="season-cell ${isPrep}">${m}</span>`;
-        }).join(``);
-      }
-
-      if (sedeBar) {
-        const order = [`popayan`, `elbordo`, `santander`];
-        sedeBar.innerHTML = order.map(function(id) {
-          const s = appState.sedes[id];
-          const isAct = id === activeSede.id ? `is-active` : ``;
-          const totalEmps = s.emprendimientos.length;
-          const confirmados = s.aliados.filter(function(a) { return a.estado === `Confirmado`; }).length;
-          return `
-            <button type="button" class="sede-btn ${isAct}" role="tab" aria-selected="${id === activeSede.id}" onclick="seleccionarSede('${id}')">
-              <span class="mono-label">${escapeHtml(s.encuentroNum)} · ${escapeHtml(s.fechaDisplay)}</span>
-              <span class="sede-btn-title">${escapeHtml(s.nombre)}</span>
-              <span class="sede-sub">${escapeHtml(s.sedeFisica)}</span>
-              <span class="sede-sub" style="margin-top: 4px;">${confirmados}/${s.aliados.length} aliados confirmados · ${totalEmps} stands caracterizados</span>
-            </button>
-          `;
-        }).join(``);
-      }
     }
 
     function computeMetrics(sede) {
@@ -2348,34 +2054,14 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
     }
 
     function renderTopKPIs() {
-      if (window.PTRenderExecutive) window.PTRenderExecutive();
-      const container = document.getElementById(`top-kpi-grid`);
-      if (!container) return;
-      const sede = getActiveSede();
-      const m = computeMetrics(sede);
+      window.PTRenderExecutive?.();
+    }
 
-      container.innerHTML = `
-        <div class="card is-leaf-highlight">
-          <span class="mono-label">Aforo Total Proyectado</span>
-          <div class="kpi-value">${m.totalPersonas}</div>
-          <div class="kpi-caption">${m.participantesEmpCalculados} emprendedores · ${m.totalAsistentesAliados} delegados · ${m.publicoFlotante} público</div>
-        </div>
-        <div class="card">
-          <span class="mono-label">Delegaciones Aliadas</span>
-          <div class="kpi-value">${m.aliadosConfirmadosCount} / ${sede.aliados.length}</div>
-          <div class="kpi-caption">${m.totalAsistentesAliados} asistentes en ${m.totalCuposAliados} cupos asignados</div>
-        </div>
-        <div class="card">
-          <span class="mono-label">Emprendimientos (Stands)</span>
-          <div class="kpi-value">${m.numEmpsRegistrados} / ${sede.metaEmprendimientos}</div>
-          <div class="kpi-caption">${m.participantesEmpRegistrados} participantes asignados (≥2 c/u)</div>
-        </div>
-        <div class="card">
-          <span class="mono-label">Alistamiento Operativo</span>
-          <div class="kpi-value">${m.checkPct}%</div>
-          <div class="kpi-caption">${m.checkDone} de ${m.checkTotal} tareas del checklist completadas</div>
-        </div>
-      `;
+    function openEditor(name) {
+      const panel = document.getElementById(name + '-editor');
+      panel.open = true;
+      panel.scrollIntoView({ block: 'start' });
+      panel.querySelector('input:not([type=hidden])')?.focus({ preventScroll: true });
     }
 
     /* =========================================================================
@@ -2399,7 +2085,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
         tbody.innerHTML = `
           <tr>
             <td colspan="4" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">
-              No hay aliados que coincidan con el filtro actual. Agregue uno desde el panel izquierdo o limpie la búsqueda.
+              No hay aliados que coincidan con el filtro actual. Agregue uno desde el formulario o limpie la búsqueda.
             </td>
           </tr>
         `;
@@ -2497,7 +2183,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       document.getElementById(`aliado-form-title`).textContent = `Editando aliado: ${ally.nombre}`;
       document.getElementById(`aliado-submit-btn`).textContent = `Actualizar aliado`;
       document.getElementById(`aliado-cancel-btn`).style.display = `inline-flex`;
-      scrollToModule(`mod-aliados`);
+      openEditor('aliado');
     }
 
     function cancelarEdicionAliado(keepMsg) {
@@ -2825,7 +2511,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       document.getElementById(`emp-form-title`).textContent = `Editando: ${emp.nombre}`;
       document.getElementById(`emp-submit-btn`).textContent = `Actualizar emprendimiento`;
       document.getElementById(`emp-cancel-btn`).style.display = `inline-flex`;
-      scrollToModule(`mod-emprendimientos`);
+      openEditor('emp');
     }
 
     function cancelarEdicionEmp(keepMsg) {
@@ -2949,7 +2635,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       });
 
       if (ordenados.length === 0) {
-        list.innerHTML = `<div class="empty-state"><h3>Agenda sin momentos</h3><p>Agregue los momentos del evento desde el formulario lateral.</p></div>`;
+        list.innerHTML = `<div class="empty-state"><h3>Agenda sin momentos</h3><p>Agregue los momentos del evento desde el formulario.</p></div>`;
         return;
       }
 
@@ -3027,6 +2713,7 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
       document.getElementById(`crono-form-title`).textContent = `Editando momento`;
       document.getElementById(`crono-submit-btn`).textContent = `Actualizar momento`;
       document.getElementById(`crono-cancel-btn`).style.display = `inline-flex`;
+      openEditor('crono');
     }
 
     function cancelarEdicionMomento(keepMsg) {
@@ -3423,7 +3110,6 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
        MASTER RENDER & INIT
        ========================================================================= */
     function renderAll() {
-      renderAlmanacAndSedes();
       renderTopKPIs();
       renderAliados();
       renderEmprendimientos();
@@ -3456,15 +3142,15 @@ body:not(.pt-home) .hero-block{padding:10px;background:transparent;box-shadow:no
 
     initApp();
   </script>
-  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="assets/workspace.js?v=12"></script>
+  <script src="assets/visual-v5.js?v=12"></script>
+  <script src="assets/theme-v9.js"></script>
+  <script src="assets/cursor-v8.js?v=12"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/supabase-config.js"></script>
-  <script defer src="assets/dashboard.js"></script>
-  <script defer src="assets/workspace.js"></script>
+  <script defer src="assets/dashboard.js?v=12"></script>
   <script defer src="assets/branding.js?v=11"></script>
-  <script defer src="assets/visual-v5.js"></script>
   <script defer src="assets/partners-v6.js"></script>
-  <script defer src="assets/cursor-v8.js?v=10"></script>
-  <script defer src="assets/theme-v9.js"></script>
+  <script async src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </body>
 </html>
